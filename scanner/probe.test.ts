@@ -91,3 +91,14 @@ test('a name that does not resolve is "unreachable"', async () => {
   assert.equal(result.status, 'unreachable');
   assert.ok(result.error);
 });
+
+test('scan.ts --host reports input that cannot be a hostname as "invalid" without probing it', () => {
+  // Only invalid values, so nothing is looked up or connected to.
+  const out = execFileSync(process.execPath, [
+    path.join(import.meta.dirname, 'scan.ts'), '--host', 'not_a_host', 'example.com:8443',
+  ], { encoding: 'utf8' });
+  assert.deepEqual(out.trim().split('\n'), [
+    `${'invalid'.padEnd(11)} not_a_host  not a public hostname`,
+    `${'invalid'.padEnd(11)} example.com:8443  not a public hostname`,
+  ]);
+});

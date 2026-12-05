@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { probeHost, type ProbeResult } from './probe.ts';
+import { normalizeHost } from './host.ts';
 
 interface Site { name: string; host: string }
 interface Sector { id: string; name: string; sites: Site[] }
@@ -32,7 +33,12 @@ async function main() {
     // Everything after --host, up to the next flag, is a host to check.
     const hosts = args.slice(hostFlag + 1).filter((a, i, rest) => rest.slice(0, i + 1).every((x) => !x.startsWith('--')));
     if (hosts.length === 0) throw new Error('Usage: node scanner/scan.ts --host example.com [another.com ...]');
-    for (const host of hosts) {
+    for (const input of hosts) {
+      const host = normalizeHost(input);
+      if (host === null) {
+        console.log(`${'invalid'.padEnd(11)} ${input}  not a public hostname`);
+        continue;
+      }
       const r = await probeHost({ host });
       const detail = r.status === 'pq' ? r.groups.join(', ') : r.status === 'classical' ? `${r.protocol}, hybrid attempt: ${r.refusal}` : r.error;
       console.log(`${r.status.padEnd(11)} ${host}  ${detail}`);
