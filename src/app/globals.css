@@ -332,3 +332,243 @@ td:nth-child(2) { color: var(--ash); }
   .layers b { font-size: 0.8125rem; }
   .prose { padding-top: 28px; }
 }
+
+/* ---------------------------------------------------------------------------
+   /explained
+   Pearl keeps one meaning across the site. Here it marks the post-quantum
+   half of the exchange and nothing else: the classical key is bone.
+--------------------------------------------------------------------------- */
+.ex { padding-top: 40px; }
+.ex-hero .lede { max-width: 52ch; margin-top: 14px; }
+
+/* Who is asking */
+.ex-who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+.ex-who-q { margin-right: 6px; font-size: 0.9375rem; color: var(--ash); }
+.ex-who-btn,
+.ex-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.ex-who-btn:hover, .ex-btn:hover { border-color: var(--bone-2); color: var(--bone); }
+.ex-who-btn[aria-pressed='true'] { background: var(--bone); border-color: var(--bone); color: var(--bg); font-weight: 600; }
+.ex-btn { border-color: var(--bone-2); color: var(--bone); font-weight: 600; }
+.ex-btn.is-quiet { border-color: var(--line-2); color: var(--bone-2); font-weight: 400; }
+.ex-btn:disabled { opacity: 0.35; cursor: default; }
+.ex-btn:disabled:hover { border-color: var(--line-2); }
+
+/* The five steps */
+.ex-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  gap: 24px 56px;
+  align-items: center;
+  margin-top: 56px;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ex-step-copy { display: flex; flex-direction: column; min-height: 400px; }
+.ex-num {
+  margin: 0;
+  font-family: var(--font-dots), var(--font-sans), sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.ex-num i { font-size: 1.5rem; color: var(--ash); }
+.ex-step-copy h2 { margin: 18px 0 0; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.ex-body { margin: 16px 0 0; max-width: 56ch; color: var(--bone-2); }
+.ex-foryou { margin: 16px 0 0; max-width: 56ch; padding-left: 14px; border-left: 2px solid var(--line-2); color: var(--bone); }
+.ex-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 28px; }
+.ex-dots { display: flex; margin-left: 8px; }
+.ex-dot { appearance: none; position: relative; width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ex-dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border: 1px solid var(--ash); border-radius: 50%; }
+.ex-dot.is-on::after { background: var(--bone); border-color: var(--bone); }
+.ex-dot:hover::after { border-color: var(--bone); }
+
+/* The diagram */
+.ex-scene { display: block; width: 100%; height: auto; }
+.ex-node { fill: var(--raised); stroke: var(--line-2); stroke-width: 1; }
+.ex-label { fill: var(--ash); font-size: 13px; }
+.ex-cap { fill: var(--bone); font-size: 13.5px; }
+.ex-tiny { fill: var(--ash); font-size: 11px; }
+.ex-tap { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 4; }
+.ex-wire { stroke: var(--ash); stroke-width: 1.2; }
+.ex-wire.is-open { stroke-dasharray: 1 5; stroke-linecap: round; }
+.ex-wire.is-locked { stroke: var(--bone-2); stroke-width: 3; stroke-dasharray: 3 3; animation: ex-flow 1.2s linear infinite; }
+.ex-wire.is-pq { stroke: url(#ex-pearl-wire); stroke-width: 3; stroke-dasharray: 3 3; animation: ex-flow 1.2s linear infinite; }
+.ex-msg { fill: var(--bone-2); }
+.ex-half { fill: var(--bg); stroke: var(--bone); stroke-width: 1.4; }
+.ex-key { fill: var(--bone); }
+.ex-key.is-pq { fill: url(#ex-pearl); }
+.ex-glyph circle { fill: url(#ex-pearl); }
+.ex-glyph.is-dark circle { fill: var(--bg); }
+.ex-strike { stroke: var(--bone); stroke-width: 1.6; stroke-linecap: round; }
+.ex-blocks rect { fill: var(--line-2); }
+.ex-blocks.is-readable rect, .ex-blocks.ex-crack rect { fill: var(--bone-2); }
+.ex-phase-a { opacity: 0; }
+
+.ex-move-r { animation: ex-move-r 3s linear infinite; }
+.ex-move-l { animation: ex-move-l 3s linear infinite; }
+.ex-swap-r { animation: ex-swap-r 6s ease-in-out infinite; }
+.ex-swap-l { animation: ex-swap-l 6s ease-in-out infinite; }
+.ex-after-swap { animation: ex-after-swap 6s linear infinite; }
+.ex-copies { animation: ex-copies 6s linear infinite; }
+.ex-fill-in rect { animation: ex-fill-in 500ms ease both; }
+.ex-crack rect { animation: ex-crack 8s linear infinite backwards; }
+.ex-phase-a { animation: ex-phase-a 8s linear infinite; }
+.ex-phase-b { animation: ex-phase-b 8s linear infinite; }
+
+@keyframes ex-flow { to { stroke-dashoffset: -12; } }
+@keyframes ex-move-r { from { transform: translateX(0); } to { transform: translateX(166px); } }
+@keyframes ex-move-l { from { transform: translateX(0); } to { transform: translateX(-166px); } }
+@keyframes ex-swap-r { 0%, 8% { transform: translateX(0); } 38%, 100% { transform: translateX(172px); } }
+@keyframes ex-swap-l { 0%, 8% { transform: translateX(0); } 38%, 100% { transform: translateX(-172px); } }
+@keyframes ex-after-swap { 0%, 42% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes ex-copies { 0%, 20% { opacity: 0; } 28%, 100% { opacity: 1; } }
+@keyframes ex-fill-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ex-crack { 0%, 46% { fill: var(--line-2); } 54%, 100% { fill: var(--bone-2); } }
+@keyframes ex-phase-a { 0%, 44% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ex-phase-b { 0%, 50% { opacity: 0; } 56%, 100% { opacity: 1; } }
+
+/* The lattice you can poke */
+.ex-lattice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 32px 56px; align-items: start; }
+.ex-prose p { margin: 0 0 14px; max-width: 58ch; color: var(--bone-2); }
+.ex-prose .fine { margin-top: 0; }
+.ex-toy { border: 1px solid var(--line); background: var(--raised); }
+.ex-toy svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.ex-pt { cursor: pointer; }
+.ex-pt-dot { fill: var(--ash); transition: r 140ms ease, fill 140ms ease; }
+.ex-pt:hover .ex-pt-dot { fill: var(--bone); }
+.ex-pt-dot.is-origin { fill: url(#ex-toy-pearl); }
+.ex-pt-dot.is-wrong { fill: none; stroke: var(--bone-2); stroke-width: 1.4; }
+.ex-pt-line { stroke: var(--bone-2); stroke-width: 1; stroke-dasharray: 2 3; }
+.ex-nudged { fill: var(--bone); pointer-events: none; }
+.ex-nudged-ring { fill: none; stroke: var(--bone); stroke-width: 1.2; pointer-events: none; }
+.ex-toy-side { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+.ex-toy-say { margin: 0; min-height: 3.2em; color: var(--bone); }
+.ex-slider { display: grid; gap: 8px; margin-top: 14px; font-size: 0.875rem; color: var(--ash); }
+.ex-slider input { width: 100%; height: 28px; margin: 0; accent-color: var(--bone); }
+.ex-toy-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* The lane for whoever is asking */
+.ex-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 30px 0 0; }
+.ex-points div { padding: 18px 0; border-top: 1px solid var(--line); }
+.ex-points dt { font-weight: 600; }
+.ex-points dd { margin: 6px 0 0; max-width: 56ch; color: var(--bone-2); }
+.ex-doskip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; margin-top: 12px; padding-top: 26px; border-top: 1px solid var(--line-2); }
+.ex-doskip h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+.ex-doskip ul { margin: 0; padding-left: 1.1em; color: var(--bone-2); }
+.ex-doskip li { max-width: 56ch; }
+.ex-doskip li + li { margin-top: 8px; }
+.ex-doskip li::marker { color: var(--ash); }
+.ex-doskip ul.is-code { padding: 0; list-style: none; }
+.ex-doskip code {
+  display: block;
+  overflow-x: auto;
+  padding: 12px 14px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* What people say */
+.ex-myths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; }
+.ex-myths div { padding: 18px 0; border-top: 1px solid var(--line); }
+.ex-myths dt { font-weight: 600; }
+.ex-myths dd { margin: 6px 0 0; max-width: 56ch; color: var(--bone-2); }
+
+/* Back to the tracker */
+.ex-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: 40px 0; border-top: 1px solid var(--line-2); }
+.ex-cta-count {
+  margin: 0;
+  font-family: var(--font-dots), var(--font-sans), sans-serif;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.ex-cta-count i { font-size: 0.45em; color: var(--ash); }
+.ex-cta .block-title { margin-bottom: 6px; }
+.ex-cta .lede { margin: 0 0 18px; }
+.ex-cta p { margin: 0; }
+
+/* Footnote numbers, and the list they point to */
+.cite { margin-left: 2px; font-size: 0.75rem; line-height: 0; white-space: nowrap; }
+.cite a {
+  display: inline-block;
+  padding: 3px 1px;
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.cite a + a::before { content: ','; padding-right: 2px; }
+.cite a:hover { color: var(--bone); text-decoration: underline; }
+.sources ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: source; columns: 2; column-gap: 56px; }
+.sources li {
+  position: relative;
+  break-inside: avoid;
+  padding: 14px 0 14px 34px;
+  border-top: 1px solid var(--line);
+  counter-increment: source;
+  scroll-margin-top: 24px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.sources li::before {
+  content: counter(source);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  color: var(--ash);
+  font-variant-numeric: tabular-nums;
+}
+.sources li:target { border-top-color: var(--bone); }
+.sources li:target::before { color: var(--bone); }
+.sources li a { font-weight: 600; overflow-wrap: anywhere; }
+.sources-by, .sources-used { display: block; margin-top: 4px; font-size: 0.8125rem; color: var(--ash); }
+.prose .sources ol { columns: 1; }
+.prose .sources li { max-width: none; margin-top: 0; }
+
+.hero-more { margin: 14px 0 0; font-size: 0.9375rem; color: var(--bone-2); }
+
+@media (max-width: 980px) {
+  .ex-steps, .ex-lattice { grid-template-columns: minmax(0, 1fr); }
+  .ex-step-copy { min-height: 0; }
+  /* Picture first, so pressing Next changes what is right above the words. */
+  .ex-scene { order: -1; max-width: 540px; }
+  .ex-toy { max-width: 560px; }
+}
+
+@media (max-width: 760px) {
+  .ex { padding-top: 20px; }
+  .ex-steps { margin-top: 36px; padding: 28px 0; }
+  .ex-num { font-size: 2.75rem; }
+  .ex-points, .ex-doskip, .ex-myths { grid-template-columns: minmax(0, 1fr); }
+  .sources ol { columns: 1; }
+  .ex-who-q { flex-basis: 100%; }
+  /* The drawing shrinks with the screen. Its lettering should not. */
+  .ex-label { font-size: 15px; }
+  .ex-cap { font-size: 16px; }
+  .ex-tiny { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ex-scene *, .ex-pt-dot, .ex-who-btn, .ex-btn { animation: none !important; transition: none !important; }
+}

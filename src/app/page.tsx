@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import Lattice3D from './Lattice3D';
+import { Cite, SourceList } from './Sources';
 import { describe, explainRefusal, formatScanTime, getSnapshot, trackedCount } from '@/lib/data';
 import { REPO_URL } from '@/lib/site';
+import type { SourceId } from '@/lib/sources';
+
+/** The sources this page cites, in the order they are numbered at the foot of it. */
+const HOME_SOURCES: SourceId[] = ['rfc-10024', 'fips-203', 'nsa-advisory', 'joint-statement'];
 
 export default function Home() {
   const snap = getSnapshot();
@@ -38,6 +43,9 @@ export default function Home() {
             exchange. Every point in the lattice is one site. The ones that shimmer said yes.
           </p>
           <p className="stamp">Last scan {formatScanTime(snap.scannedAt)}</p>
+          <p className="hero-more">
+            New to this? <Link href="/explained">Post-quantum encryption, explained without the math</Link>.
+          </p>
         </div>
         <Lattice3D
           layers={snap.sectors.map((sector) => ({
@@ -132,6 +140,7 @@ export default function Home() {
         <p className="fine">
           Three key exchange methods were offered, one at a time. Each pairs a classical exchange
           with ML-KEM, the post-quantum method NIST standardized.
+          <Cite ids={['rfc-10024', 'fips-203']} order={HOME_SOURCES} />
         </p>
       </section>
 
@@ -188,17 +197,20 @@ export default function Home() {
         <section>
           <h2>Why track this now</h2>
           <p>
-            On December 2, 2026, the NSA told operators of U.S. national security systems to speed
-            up their move to post-quantum cryptography, after AI companies disclosed findings that
-            affect some cryptography in use today. U.S. agencies said those findings are not an
-            immediate and widespread threat.
+            On December 2, 2026, the NSA told the owners, operators and vendors of U.S. national
+            security systems to immediately accelerate their move to post-quantum cryptography.
+            <Cite ids={['nsa-advisory']} order={HOME_SOURCES} /> The same day, three U.S. agencies
+            said American AI companies had disclosed discoveries that affect the security of some
+            cryptography in use today, and that these do not present an immediate and widespread
+            threat.
+            <Cite ids={['joint-statement']} order={HOME_SOURCES} />
           </p>
           <p>
-            The advice to everyone else was the same: start moving. This page records who has, at
-            the one place anyone can check from outside.
+            Their statement called on industry and government to upgrade quickly. This page records
+            who has, at the one place anyone can check from outside.
           </p>
           <p>
-            Reporting:{' '}
+            News coverage:{' '}
             <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">
               NBC News
             </a>
@@ -210,6 +222,8 @@ export default function Home() {
           </p>
         </section>
       </div>
+
+      <SourceList order={HOME_SOURCES} />
     </div>
   );
 }

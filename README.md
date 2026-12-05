@@ -23,9 +23,19 @@ So this shows who has started moving at the front door. It does not show who is 
 
 This is a short list of named organizations, checked daily. For the view across millions of sites, see [Cloudflare Radar](https://radar.cloudflare.com/post-quantum) and F5 Labs' yearly [State of PQC on the Web](https://www.f5.com/labs/articles/2026-state-of-pqc-on-the-web).
 
+## Where the facts come from
+
+The scan results are this repo's own measurements, and every one is a commit under `data/`. Everything else the site states about the outside world carries a numbered footnote to a source, and the full list lives in one file: [`src/lib/sources.ts`](src/lib/sources.ts). The ones the scanner itself rests on:
+
+- [RFC 10024](https://www.rfc-editor.org/info/rfc10024/) defines the three hybrid key exchange methods the scanner offers.
+- [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) defines ML-KEM, the post-quantum half of each.
+- [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) sets the transition dates and explains why key exchange moves first.
+
+A test fails if a page cites a source it does not list, or lists one it does not cite.
+
 ## Run it
 
-Needs Node 22.18 or newer. Older versions ship an OpenSSL that cannot speak ML-KEM.
+Needs Node 22.20 or newer on the 22 line, or 24.5 or newer. Older versions ship an OpenSSL that cannot speak ML-KEM.
 
 ```bash
 node scanner/scan.ts --host example.com   # check one address, or several
