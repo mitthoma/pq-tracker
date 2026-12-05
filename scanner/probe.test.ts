@@ -67,6 +67,8 @@ test('a TLS 1.3 server with classical groups only is "classical"', async () => {
   assert.equal(result.status, 'classical');
   assert.deepEqual(result.groups, []);
   assert.equal(result.protocol, 'TLSv1.3');
+  // The server answered with a TLS alert. That is a refusal, not a network failure.
+  assert.match(result.refusal ?? '', /ALERT/);
 });
 
 test('a TLS 1.2 server is "classical" and its version is recorded', async () => {

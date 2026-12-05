@@ -24,6 +24,8 @@ export interface ProbeResult {
   groups: string[];
   /** Highest TLS version seen, or null if nothing connected. */
   protocol: string | null;
+  /** How the first hybrid attempt failed. Null unless status is "classical". */
+  refusal: string | null;
   /** Why it could not connect. Null unless status is "unreachable". */
   error: string | null;
 }
@@ -64,6 +66,9 @@ export function handshake(
   });
 }
 
+/** True when the server itself said no, as opposed to the network losing the question. */
+const isTlsAlert = (code: string) => code.startsWith('ERR_SSL_') && code.includes('ALERT');
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function probeHost(target: Target, timeoutMs: number = TIMEOUT_MS): Promise<ProbeResult> {
@@ -77,21 +82,29 @@ export async function probeHost(target: Target, timeoutMs: number = TIMEOUT_MS):
 
   // A name that does not resolve will not resolve three more times.
   if (!classical.ok && (classical.error === 'ENOTFOUND' || classical.error === 'EAI_AGAIN')) {
-    return { status: 'unreachable', groups: [], protocol: null, error: classical.error };
+    return { status: 'unreachable', groups: [], protocol: null, refusal: null, error: classical.error };
   }
 
-  // 2. One attempt per hybrid group, one at a time.
+  // 2. One hybrid group at a time. A TLS alert is the server answering "no".
+  //    Anything else (a timeout, a reset) gets one more try, because a dropped
+  //    packet should not decide which column an organization lands in.
   const accepted: string[] = [];
+  const refusals: string[] = [];
   for (const group of HYBRID_GROUPS) {
-    const attempt = await handshake(target, group, 'TLSv1.3', timeoutMs);
+    let attempt = await handshake(target, group, 'TLSv1.3', timeoutMs);
+    if (!attempt.ok && classical.ok && !isTlsAlert(attempt.error)) {
+      await sleep(500);
+      attempt = await handshake(target, group, 'TLSv1.3', timeoutMs);
+    }
     if (attempt.ok) accepted.push(group);
+    else refusals.push(attempt.error);
   }
 
   if (accepted.length > 0) {
-    return { status: 'pq', groups: accepted, protocol: 'TLSv1.3', error: null };
+    return { status: 'pq', groups: accepted, protocol: 'TLSv1.3', refusal: null, error: null };
   }
   if (classical.ok) {
-    return { status: 'classical', groups: [], protocol: classical.protocol, error: null };
+    return { status: 'classical', groups: [], protocol: classical.protocol, refusal: refusals[0] ?? null, error: null };
   }
-  return { status: 'unreachable', groups: [], protocol: null, error: classical.error };
+  return { status: 'unreachable', groups: [], protocol: null, refusal: null, error: classical.error };
 }

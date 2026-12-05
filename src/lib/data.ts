@@ -11,6 +11,7 @@ export interface Row {
   status: Status;
   groups: string[];
   protocol: string | null;
+  refusal?: string | null;
   error: string | null;
 }
 
