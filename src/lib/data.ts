@@ -1,5 +1,6 @@
 import sitesFile from '../../data/sites.json';
 import latestFile from '../../data/latest.json';
+import { HYBRID_GROUPS } from '../../scanner/groups.ts';
 
 export type Status = 'pq' | 'classical' | 'unreachable';
 
@@ -22,6 +23,7 @@ interface Latest {
 export interface SectorView {
   id: string;
   name: string;
+  short: string;
   total: number;
   pq: number;
   rows: Row[];
@@ -34,6 +36,8 @@ export interface Snapshot {
   pq: number;
   classical: number;
   unreachable: number;
+  /** How many sites completed a handshake with each hybrid group. */
+  byGroup: Array<{ group: string; accepted: number }>;
   sectors: SectorView[];
 }
 
@@ -48,7 +52,7 @@ export function getSnapshot(): Snapshot {
     const mine = rows
       .filter((r) => r.sector === sector.id)
       .sort((a, b) => ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name));
-    return { id: sector.id, name: sector.name, total: mine.length, pq: count(mine, 'pq'), rows: mine };
+    return { id: sector.id, name: sector.name, short: sector.short, total: mine.length, pq: count(mine, 'pq'), rows: mine };
   });
 
   return {
@@ -58,9 +62,16 @@ export function getSnapshot(): Snapshot {
     pq: count(rows, 'pq'),
     classical: count(rows, 'classical'),
     unreachable: count(rows, 'unreachable'),
+    byGroup: HYBRID_GROUPS.map((group) => ({
+      group,
+      accepted: rows.filter((r) => r.groups.includes(group)).length,
+    })),
     sectors,
   };
 }
+
+/** The widest sector, so every row of the lattice has the same number of columns. */
+export const widestSector = Math.max(...sitesFile.sectors.map((s) => s.sites.length));
 
 export const trackedCount = sitesFile.sectors.reduce((n, s) => n + s.sites.length, 0);
 

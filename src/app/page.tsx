@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import Lattice from './Lattice';
 import SectorBlock from './SectorBlock';
-import { describe, formatScanTime, getSnapshot, trackedCount } from '@/lib/data';
+import { describe, formatScanTime, getSnapshot, trackedCount, widestSector } from '@/lib/data';
 import { REPO_URL } from '@/lib/site';
 
 export default function Home() {
@@ -19,24 +20,41 @@ export default function Home() {
 
   return (
     <div className="wrap">
-      <h1 className="headline">
-        {snap.pq} of {snap.total} tracked sites accept a <span className="nowrap">post-quantum</span> key exchange.
-      </h1>
-      <p className="lede">
-        Each site below was offered a secure connection that only works with post-quantum key
-        exchange. A filled name accepted it. Last scan: {formatScanTime(snap.scannedAt)}.
-      </p>
-
-      <ul className="legend" aria-label="Legend">
-        <li><span className="swatch is-pq" />Accepts post-quantum key exchange</li>
-        <li><span className="swatch is-classical" />Classical only</li>
-        <li><span className="swatch is-unreachable" />Could not connect</li>
-      </ul>
+      <div className="hero">
+        <div>
+          <h1 className="headline">
+            {snap.pq} of {snap.total} tracked sites accept a{' '}
+            <span className="nowrap">post-quantum</span> key exchange.
+          </h1>
+          <p className="lede">
+            Each site was offered a secure connection that only works with post-quantum key
+            exchange. A lit mark accepted it.
+          </p>
+          <dl className="asked">
+            {snap.byGroup.map(({ group, accepted }) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd>{accepted} accepted</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="stamp">Last scan {formatScanTime(snap.scannedAt)}</p>
+        </div>
+        <div>
+          <Lattice sectors={snap.sectors} columns={widestSector} />
+          <ul className="legend" aria-label="Legend">
+            <li><span className="cell is-pq" />Accepts</li>
+            <li><span className="cell is-classical" />Classical only</li>
+            <li><span className="cell is-unreachable" />Could not connect</li>
+          </ul>
+        </div>
+      </div>
 
       <div className="sectors">
         {snap.sectors.map((sector) => (
           <SectorBlock
             key={sector.id}
+            id={sector.id}
             name={sector.name}
             total={sector.total}
             pq={sector.pq}

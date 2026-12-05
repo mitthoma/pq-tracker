@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Archivo } from 'next/font/google';
+import { Hanken_Grotesk, Martian_Mono } from 'next/font/google';
 import { REPO_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-archivo' });
+// Mono for anything a machine said: counts, hosts, key exchange names, the headline.
+// Sans for anything a person is meant to read at length.
+const mono = Martian_Mono({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-mono' });
+const sans = Hanken_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 
 const DESCRIPTION =
   'Which banks, exchanges, agencies and tech companies accept a post-quantum key exchange on their public websites. Scanned daily, with the data in the open.';
@@ -17,15 +20,18 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SITE_NAME, description: DESCRIPTION },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#090c11' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${mono.variable} ${sans.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="top">
-          <Link href="/" className="brand">{SITE_NAME}</Link>
+          <Link href="/" className="brand">
+            <span className="brand-mark" aria-hidden="true" />
+            {SITE_NAME}
+          </Link>
           <nav aria-label="Primary">
             <Link href="/method">How it works</Link>
             <a href={REPO_URL}>Code and data</a>

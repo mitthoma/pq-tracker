@@ -4,6 +4,7 @@
     {
       "id": "banks",
       "name": "Banks and brokerages",
+      "short": "Banks",
       "sites": [
         { "name": "JPMorgan Chase", "host": "www.chase.com" },
         { "name": "Bank of America", "host": "www.bankofamerica.com" },
@@ -30,6 +31,7 @@
     {
       "id": "crypto",
       "name": "Crypto exchanges and wallets",
+      "short": "Crypto",
       "sites": [
         { "name": "Coinbase", "host": "www.coinbase.com" },
         { "name": "Kraken", "host": "www.kraken.com" },
@@ -55,6 +57,7 @@
     {
       "id": "gov",
       "name": "U.S. federal government",
+      "short": "Federal",
       "sites": [
         { "name": "NSA", "host": "www.nsa.gov" },
         { "name": "CISA", "host": "www.cisa.gov" },
@@ -81,6 +84,7 @@
     {
       "id": "payments",
       "name": "Payments and fintech",
+      "short": "Payments",
       "sites": [
         { "name": "Visa", "host": "usa.visa.com" },
         { "name": "Mastercard", "host": "www.mastercard.com" },
@@ -103,6 +107,7 @@
     {
       "id": "cloud",
       "name": "Cloud and big tech",
+      "short": "Cloud",
       "sites": [
         { "name": "Google", "host": "www.google.com" },
         { "name": "Google Cloud", "host": "cloud.google.com" },
@@ -126,6 +131,7 @@
     {
       "id": "ai",
       "name": "AI companies",
+      "short": "AI",
       "sites": [
         { "name": "Anthropic", "host": "www.anthropic.com" },
         { "name": "Claude", "host": "claude.ai" },
@@ -148,6 +154,7 @@
     {
       "id": "health",
       "name": "Health systems and insurers",
+      "short": "Health",
       "sites": [
         { "name": "Mayo Clinic", "host": "www.mayoclinic.org" },
         { "name": "Cleveland Clinic", "host": "my.clevelandclinic.org" },
@@ -170,6 +177,7 @@
     {
       "id": "private",
       "name": "Messaging, mail and password managers",
+      "short": "Messaging",
       "sites": [
         { "name": "Signal", "host": "signal.org" },
         { "name": "WhatsApp", "host": "www.whatsapp.com" },
@@ -192,6 +200,7 @@
     {
       "id": "supply",
       "name": "Where software comes from",
+      "short": "Supply chain",
       "sites": [
         { "name": "GitHub", "host": "github.com" },
         { "name": "GitLab", "host": "gitlab.com" },
