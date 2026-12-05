@@ -13,6 +13,8 @@ export interface Row {
   protocol: string | null;
   refusal?: string | null;
   error: string | null;
+  /** On an unreachable row: the last status seen when it did connect, or null. */
+  lastKnown?: 'pq' | 'classical' | null;
 }
 
 interface Latest {
