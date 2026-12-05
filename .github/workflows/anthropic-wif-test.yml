@@ -1,0 +1,48 @@
+name: anthropic-wif-test
+
+# Proves that this repo can get a short-lived Anthropic token with no stored
+# key, from both a push and a manual start. Sends Claude one short message.
+# Delete this file once nightshift has completed a run.
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/anthropic-wif-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  call-claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask GitHub for an identity statement
+        run: |
+          curl -sS --fail -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -er .value > "$RUNNER_TEMP/jwt"
+          echo "What GitHub says about this job (the parts a rule can match on):"
+          cut -d. -f2 "$RUNNER_TEMP/jwt" | tr '_-' '/+' | awk '{ while (length($0) % 4) $0 = $0 "="; print }' | base64 -d \
+            | jq '{sub, repository, repository_owner_id, ref, event_name, workflow_ref, job_workflow_ref, aud}'
+      - name: Trade it for an Anthropic token and call Claude
+        run: |
+          ACCESS_TOKEN=$(jq -n --rawfile jwt "$RUNNER_TEMP/jwt" '{
+              grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+              assertion: ($jwt | rtrimstr("\n")),
+              federation_rule_id: "fdrl_01BYzomNbTTaHmo9DF23vyQR",
+              organization_id: "55d4bfce-f4a3-4ef0-8ea9-a84a23cbdcfd",
+              service_account_id: "svac_011xsv5p7u1hEUhszqaVoSGw",
+              workspace_id: "wrkspc_011phFUNWjSXPt4GHTESpML1"
+            }' | curl -sS https://api.anthropic.com/v1/oauth/token -H "content-type: application/json" --data @- \
+            | jq -er '.access_token // error(tojson)')
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "Token received."
+          curl -sS https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer $ACCESS_TOKEN" \
+            -H "anthropic-version: 2026-10-21" \
+            -H "content-type: application/json" \
+            --data '{"model": "claude-sonnet-5-5", "max_tokens": 64, "messages": [{"role": "user", "content": "Reply with the single word: connected"}]}' \
+            | jq -e 'if .type == "error" then error(tojson) else {model, reply: .content[0].text, usage} end'
+          rm -f "$RUNNER_TEMP/jwt"

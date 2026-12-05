@@ -1,0 +1,55 @@
+name: Nightshift
+
+# Starts one coding agent on one issue. The work itself is defined in
+# mitthoma/nightshift; this file only says when to run and what this repo
+# allows.
+#
+# An agent only picks up an issue that the repository owner wrote and labeled
+# "nightshift". It opens a pull request. It cannot merge.
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number. Leave blank for the oldest approved issue.
+        type: string
+        required: false
+      model:
+        description: Model for the agent. Leave blank for the default.
+        type: string
+        required: false
+  schedule:
+    - cron: "17 7 * * *" # 07:17 UTC, a little after 1am in Nashville
+
+permissions: {}
+
+concurrency:
+  group: nightshift-${{ inputs.issue || 'next' }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    uses: mitthoma/nightshift/.github/workflows/run.yml@main
+    # The most the called jobs may ask for. Each one asks for less.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+      id-token: write
+    with:
+      issue: ${{ inputs.issue }}
+      model: ${{ inputs.model }}
+      max_budget_usd: "5"
+      monthly_cap_usd: "50"
+      protected_paths: |
+        .github/
+        AGENTS.md
+        data/latest.json
+        data/history.json
+      # Identifiers for Anthropic workload identity federation. Not secrets:
+      # they name a rule that only accepts this repo's main branch.
+      federation_rule_id: fdrl_01BYzomNbTTaHmo9DF23vyQR
+      organization_id: 55d4bfce-f4a3-4ef0-8ea9-a84a23cbdcfd
+      service_account_id: svac_011xsv5p7u1hEUhszqaVoSGw
+      workspace_id: wrkspc_011phFUNWjSXPt4GHTESpML1
