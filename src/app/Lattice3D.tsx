@@ -311,7 +311,7 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
         <div className={`tip${shown.at.sx > W * 0.62 ? ' is-left' : ''}`} style={{ left: `${(shown.at.sx / W) * 100}%`, top: `${(shown.at.sy / H) * 100}%` }}>
           <strong>{shown.point.name}</strong>
           <span>
-            {shown.point.status === 'pq' ? 'Accepts' : shown.point.status === 'classical' ? 'Classical only' : 'Could not connect'}
+            {shown.point.status === 'pq' ? 'Accepts' : shown.point.status === 'classical' ? 'Classical only' : 'No clear answer'}
           </span>
         </div>
       ) : null}

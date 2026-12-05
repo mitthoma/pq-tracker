@@ -64,10 +64,11 @@ export default function Method() {
         <dd>The server completed at least one of the three hybrid attempts.</dd>
         <dt>Classical only</dt>
         <dd>The ordinary attempt worked and none of the three hybrid attempts completed.</dd>
-        <dt>Could not connect</dt>
+        <dt>No clear answer</dt>
         <dd>
-          Nothing worked, after one retry. The address may block the scanner, or it may have been
-          down. This is not counted as a refusal.
+          Either nothing worked, after one retry (the address may block the scanner, or it may have
+          been down), or a second network got a different answer from the scan. Neither is counted
+          as a refusal.
         </dd>
       </dl>
 
@@ -93,7 +94,11 @@ export default function Method() {
           <strong>One vantage point.</strong> Scans run from GitHub&rsquo;s hosted runners, which
           sit inside Microsoft&rsquo;s network. A server can answer differently depending on where
           the connection comes from, and that applies most to services Microsoft itself runs. Check
-          from your own connection before quoting a result.
+          from your own connection before quoting a result. Where someone has, and got a different
+          answer, the site is shown as having no clear answer and is not counted as a no. Those
+          cases are listed in{' '}
+          <a href={`${REPO_URL}/blob/main/data/disputed.json`}>one file</a>, with what the second
+          network saw.
         </li>
       </ul>
       <p>
