@@ -3,7 +3,7 @@
 //
 //   node scanner/scan.ts                 scan everything, write the data files
 //   node scanner/scan.ts --dry           scan everything, write nothing
-//   node scanner/scan.ts --host a.com    check one host and print the result
+//   node scanner/scan.ts --host a.com b.com    check the hosts named and print one line each
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,9 +29,14 @@ const hostFlag = args.indexOf('--host');
 
 async function main() {
   if (hostFlag !== -1) {
-    const host = args[hostFlag + 1];
-    if (!host) throw new Error('Usage: node scanner/scan.ts --host example.com');
-    console.log(JSON.stringify({ host, ...(await probeHost({ host })) }, null, 2));
+    // Everything after --host, up to the next flag, is a host to check.
+    const hosts = args.slice(hostFlag + 1).filter((a, i, rest) => rest.slice(0, i + 1).every((x) => !x.startsWith('--')));
+    if (hosts.length === 0) throw new Error('Usage: node scanner/scan.ts --host example.com [another.com ...]');
+    for (const host of hosts) {
+      const r = await probeHost({ host });
+      const detail = r.status === 'pq' ? r.groups.join(', ') : r.status === 'classical' ? `${r.protocol}, hybrid attempt: ${r.refusal}` : r.error;
+      console.log(`${r.status.padEnd(11)} ${host}  ${detail}`);
+    }
     return;
   }
 

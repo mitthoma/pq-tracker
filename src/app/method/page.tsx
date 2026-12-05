@@ -55,7 +55,7 @@ export default function Method() {
         <dt>Accepts post-quantum key exchange</dt>
         <dd>The server completed at least one of the three hybrid attempts.</dd>
         <dt>Classical only</dt>
-        <dd>The ordinary attempt worked and all three hybrid attempts were refused.</dd>
+        <dd>The ordinary attempt worked and none of the three hybrid attempts completed.</dd>
         <dt>Could not connect</dt>
         <dd>
           Nothing worked, after one retry. The address may block the scanner, or it may have been
@@ -81,8 +81,10 @@ export default function Method() {
           <strong>Nothing inside is tested.</strong> Not email, VPNs, databases or stored files.
         </li>
         <li>
-          <strong>One vantage point.</strong> Scans run from GitHub&rsquo;s hosted runners. A
-          server can answer differently by region.
+          <strong>One vantage point.</strong> Scans run from GitHub&rsquo;s hosted runners, which
+          sit inside Microsoft&rsquo;s network. A server can answer differently depending on where
+          the connection comes from, and that applies most to services Microsoft itself runs. Check
+          from your own connection before quoting a result.
         </li>
       </ul>
       <p>

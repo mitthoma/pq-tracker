@@ -15,7 +15,7 @@ No web request is sent. The scanner finishes the handshake and hangs up.
 - It tests one address per organization. Their login page, app and API may differ.
 - That address is often a content delivery network. What happens behind it is not visible from outside.
 - It does not test certificates, email, VPNs or anything internal.
-- It runs from one place, GitHub's hosted runners.
+- It runs from one place, GitHub's hosted runners, which sit inside Microsoft's network. A server can answer differently from elsewhere. Check from your own connection before quoting a result.
 
 So this shows who has started moving at the front door. It does not show who is safe, and it should not be quoted as if it did.
 
@@ -28,7 +28,7 @@ This is a short list of named organizations, checked daily. For the view across 
 Needs Node 22.18 or newer. Older versions ship an OpenSSL that cannot speak ML-KEM.
 
 ```bash
-node scanner/scan.ts --host example.com   # check one address
+node scanner/scan.ts --host example.com   # check one address, or several
 node scanner/scan.ts --dry                # scan the whole list, write nothing
 
 npm ci
