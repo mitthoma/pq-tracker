@@ -103,8 +103,10 @@ export default function Method() {
 
       <h2>How the list is chosen</h2>
       <p>
-        By hand. The sites are organizations most people would recognize, grouped by sector. It is
-        not a ranking and it is not complete. The list is{' '}
+        Mostly by hand. The sites are organizations most people would recognize, grouped by sector.
+        One group is complete: all 50 U.S. state governments. The rest is not a ranking and not
+        complete. Before an address is added, someone confirms that it is the one a visitor to
+        that organization ends up on. The list is{' '}
         <a href={`${REPO_URL}/blob/main/data/sites.json`}>one file in the repo</a>, and anyone can{' '}
         <a href={`${REPO_URL}/issues/new`}>ask for a change</a>.
       </p>

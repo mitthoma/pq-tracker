@@ -1,31 +1,227 @@
 {
-  "note": "Hand-picked, not exhaustive, not a ranking. One hostname per organization: the address people type. Request a change through an issue.",
+  "note": "Not exhaustive and not a ranking. U.S. state governments are complete: all 50. The rest are organizations most people would recognize, picked by hand. One hostname per organization: the address a visitor ends up on. Request a change through an issue.",
   "sectors": [
     {
       "id": "banks",
       "name": "Banks and brokerages",
       "short": "Banks",
       "sites": [
-        { "name": "JPMorgan Chase", "host": "www.chase.com" },
-        { "name": "Bank of America", "host": "www.bankofamerica.com" },
-        { "name": "Wells Fargo", "host": "www.wellsfargo.com" },
-        { "name": "Citi", "host": "www.citi.com" },
-        { "name": "U.S. Bank", "host": "www.usbank.com" },
-        { "name": "PNC", "host": "www.pnc.com" },
-        { "name": "Truist", "host": "www.truist.com" },
-        { "name": "Capital One", "host": "www.capitalone.com" },
-        { "name": "TD Bank", "host": "www.td.com" },
-        { "name": "Goldman Sachs", "host": "www.goldmansachs.com" },
-        { "name": "Morgan Stanley", "host": "www.morganstanley.com" },
-        { "name": "Charles Schwab", "host": "www.schwab.com" },
-        { "name": "Fidelity", "host": "www.fidelity.com" },
-        { "name": "American Express", "host": "www.americanexpress.com" },
-        { "name": "Ally", "host": "www.ally.com" },
-        { "name": "Discover", "host": "www.discover.com" },
-        { "name": "Citizens", "host": "www.citizensbank.com" },
-        { "name": "Regions", "host": "www.regions.com" },
-        { "name": "Huntington", "host": "www.huntington.com" },
-        { "name": "Fifth Third", "host": "www.53.com" }
+        {
+          "name": "JPMorgan Chase",
+          "host": "www.chase.com"
+        },
+        {
+          "name": "Bank of America",
+          "host": "www.bankofamerica.com"
+        },
+        {
+          "name": "Wells Fargo",
+          "host": "www.wellsfargo.com"
+        },
+        {
+          "name": "Citi",
+          "host": "www.citi.com"
+        },
+        {
+          "name": "U.S. Bank",
+          "host": "www.usbank.com"
+        },
+        {
+          "name": "PNC",
+          "host": "www.pnc.com"
+        },
+        {
+          "name": "Truist",
+          "host": "www.truist.com"
+        },
+        {
+          "name": "Capital One",
+          "host": "www.capitalone.com"
+        },
+        {
+          "name": "TD Bank",
+          "host": "www.td.com"
+        },
+        {
+          "name": "Goldman Sachs",
+          "host": "www.goldmansachs.com"
+        },
+        {
+          "name": "Morgan Stanley",
+          "host": "www.morganstanley.com"
+        },
+        {
+          "name": "Charles Schwab",
+          "host": "www.schwab.com"
+        },
+        {
+          "name": "Fidelity",
+          "host": "www.fidelity.com"
+        },
+        {
+          "name": "American Express",
+          "host": "www.americanexpress.com"
+        },
+        {
+          "name": "Ally",
+          "host": "www.ally.com"
+        },
+        {
+          "name": "Discover",
+          "host": "www.discover.com"
+        },
+        {
+          "name": "Citizens",
+          "host": "www.citizensbank.com"
+        },
+        {
+          "name": "Regions",
+          "host": "www.regions.com"
+        },
+        {
+          "name": "Huntington",
+          "host": "www.huntington.com"
+        },
+        {
+          "name": "Fifth Third",
+          "host": "www.53.com"
+        },
+        {
+          "name": "Goldman Sachs Marcus",
+          "host": "www.marcus.com"
+        },
+        {
+          "name": "Vanguard",
+          "host": "investor.vanguard.com"
+        },
+        {
+          "name": "KeyBank",
+          "host": "www.key.com"
+        },
+        {
+          "name": "M&T Bank",
+          "host": "www.mtb.com"
+        },
+        {
+          "name": "BMO",
+          "host": "www.bmo.com"
+        },
+        {
+          "name": "HSBC",
+          "host": "www.hsbc.com"
+        },
+        {
+          "name": "Barclays",
+          "host": "www.barclays.co.uk"
+        },
+        {
+          "name": "Santander",
+          "host": "www.santander.com"
+        },
+        {
+          "name": "UBS",
+          "host": "www.ubs.com"
+        },
+        {
+          "name": "Deutsche Bank",
+          "host": "www.db.com"
+        },
+        {
+          "name": "BNP Paribas",
+          "host": "group.bnpparibas"
+        },
+        {
+          "name": "RBC",
+          "host": "www.rbcroyalbank.com"
+        },
+        {
+          "name": "Scotiabank",
+          "host": "www.scotiabank.com"
+        },
+        {
+          "name": "Navy Federal Credit Union",
+          "host": "www.navyfederal.org"
+        },
+        {
+          "name": "USAA",
+          "host": "www.usaa.com"
+        },
+        {
+          "name": "Synchrony",
+          "host": "www.synchrony.com"
+        },
+        {
+          "name": "First Citizens Bank",
+          "host": "www.firstcitizens.com"
+        },
+        {
+          "name": "E*TRADE",
+          "host": "us.etrade.com"
+        },
+        {
+          "name": "Interactive Brokers",
+          "host": "www.interactivebrokers.com"
+        },
+        {
+          "name": "BlackRock",
+          "host": "www.blackrock.com"
+        },
+        {
+          "name": "State Street",
+          "host": "www.statestreet.com"
+        },
+        {
+          "name": "BNY",
+          "host": "www.bny.com"
+        },
+        {
+          "name": "Northern Trust",
+          "host": "www.northerntrust.com"
+        },
+        {
+          "name": "Lloyds Bank",
+          "host": "www.lloydsbank.com"
+        },
+        {
+          "name": "NatWest",
+          "host": "www.natwest.com"
+        },
+        {
+          "name": "ING",
+          "host": "www.ing.com"
+        },
+        {
+          "name": "Nasdaq",
+          "host": "www.nasdaq.com"
+        },
+        {
+          "name": "New York Stock Exchange",
+          "host": "www.nyse.com"
+        },
+        {
+          "name": "CME Group",
+          "host": "www.cmegroup.com"
+        },
+        {
+          "name": "Zions Bank",
+          "host": "www.zionsbank.com"
+        },
+        {
+          "name": "Webull",
+          "host": "www.webull.com"
+        },
+        {
+          "name": "Merrill",
+          "host": "www.ml.com"
+        },
+        {
+          "name": "T. Rowe Price",
+          "host": "www.troweprice.com"
+        },
+        {
+          "name": "Edward Jones",
+          "host": "www.edwardjones.com"
+        }
       ]
     },
     {
@@ -33,25 +229,110 @@
       "name": "Crypto exchanges and wallets",
       "short": "Crypto",
       "sites": [
-        { "name": "Coinbase", "host": "www.coinbase.com" },
-        { "name": "Kraken", "host": "www.kraken.com" },
-        { "name": "Binance", "host": "www.binance.com" },
-        { "name": "Binance.US", "host": "www.binance.us" },
-        { "name": "Gemini", "host": "www.gemini.com" },
-        { "name": "Crypto.com", "host": "crypto.com" },
-        { "name": "OKX", "host": "www.okx.com" },
-        { "name": "Bybit", "host": "www.bybit.com" },
-        { "name": "Bitstamp", "host": "www.bitstamp.net" },
-        { "name": "KuCoin", "host": "www.kucoin.com" },
-        { "name": "Bitfinex", "host": "www.bitfinex.com" },
-        { "name": "Robinhood", "host": "robinhood.com" },
-        { "name": "Blockchain.com", "host": "www.blockchain.com" },
-        { "name": "MetaMask", "host": "metamask.io" },
-        { "name": "Ledger", "host": "www.ledger.com" },
-        { "name": "Trezor", "host": "trezor.io" },
-        { "name": "Uniswap", "host": "uniswap.org" },
-        { "name": "bitcoin.org", "host": "bitcoin.org" },
-        { "name": "ethereum.org", "host": "ethereum.org" }
+        {
+          "name": "Coinbase",
+          "host": "www.coinbase.com"
+        },
+        {
+          "name": "Kraken",
+          "host": "www.kraken.com"
+        },
+        {
+          "name": "Binance",
+          "host": "www.binance.com"
+        },
+        {
+          "name": "Binance.US",
+          "host": "www.binance.us"
+        },
+        {
+          "name": "Gemini",
+          "host": "www.gemini.com"
+        },
+        {
+          "name": "Crypto.com",
+          "host": "crypto.com"
+        },
+        {
+          "name": "OKX",
+          "host": "www.okx.com"
+        },
+        {
+          "name": "Bybit",
+          "host": "www.bybit.com"
+        },
+        {
+          "name": "Bitstamp",
+          "host": "www.bitstamp.net"
+        },
+        {
+          "name": "KuCoin",
+          "host": "www.kucoin.com"
+        },
+        {
+          "name": "Bitfinex",
+          "host": "www.bitfinex.com"
+        },
+        {
+          "name": "Robinhood",
+          "host": "robinhood.com"
+        },
+        {
+          "name": "Blockchain.com",
+          "host": "www.blockchain.com"
+        },
+        {
+          "name": "MetaMask",
+          "host": "metamask.io"
+        },
+        {
+          "name": "Ledger",
+          "host": "www.ledger.com"
+        },
+        {
+          "name": "Trezor",
+          "host": "trezor.io"
+        },
+        {
+          "name": "Uniswap",
+          "host": "uniswap.org"
+        },
+        {
+          "name": "bitcoin.org",
+          "host": "bitcoin.org"
+        },
+        {
+          "name": "ethereum.org",
+          "host": "ethereum.org"
+        },
+        {
+          "name": "Bitcoin Core",
+          "host": "bitcoincore.org"
+        },
+        {
+          "name": "Solana",
+          "host": "solana.com"
+        },
+        {
+          "name": "Circle",
+          "host": "www.circle.com"
+        },
+        {
+          "name": "Tether",
+          "host": "tether.to"
+        },
+        {
+          "name": "Phantom",
+          "host": "phantom.com"
+        },
+        {
+          "name": "OpenSea",
+          "host": "opensea.io"
+        },
+        {
+          "name": "Etherscan",
+          "host": "etherscan.io"
+        }
       ]
     },
     {
@@ -59,26 +340,465 @@
       "name": "U.S. federal government",
       "short": "Federal",
       "sites": [
-        { "name": "NSA", "host": "www.nsa.gov" },
-        { "name": "CISA", "host": "www.cisa.gov" },
-        { "name": "NIST", "host": "www.nist.gov" },
-        { "name": "White House", "host": "www.whitehouse.gov" },
-        { "name": "IRS", "host": "www.irs.gov" },
-        { "name": "Social Security", "host": "www.ssa.gov" },
-        { "name": "Treasury", "host": "home.treasury.gov" },
-        { "name": "Department of Defense", "host": "www.defense.gov" },
-        { "name": "State Department", "host": "www.state.gov" },
-        { "name": "Justice Department", "host": "www.justice.gov" },
-        { "name": "FBI", "host": "www.fbi.gov" },
-        { "name": "CIA", "host": "www.cia.gov" },
-        { "name": "Homeland Security", "host": "www.dhs.gov" },
-        { "name": "Veterans Affairs", "host": "www.va.gov" },
-        { "name": "Login.gov", "host": "login.gov" },
-        { "name": "Medicare", "host": "www.medicare.gov" },
-        { "name": "HealthCare.gov", "host": "www.healthcare.gov" },
-        { "name": "SEC", "host": "www.sec.gov" },
-        { "name": "Federal Reserve", "host": "www.federalreserve.gov" },
-        { "name": "USA.gov", "host": "www.usa.gov" }
+        {
+          "name": "NSA",
+          "host": "www.nsa.gov"
+        },
+        {
+          "name": "CISA",
+          "host": "www.cisa.gov"
+        },
+        {
+          "name": "NIST",
+          "host": "www.nist.gov"
+        },
+        {
+          "name": "White House",
+          "host": "www.whitehouse.gov"
+        },
+        {
+          "name": "IRS",
+          "host": "www.irs.gov"
+        },
+        {
+          "name": "Social Security",
+          "host": "www.ssa.gov"
+        },
+        {
+          "name": "Treasury",
+          "host": "home.treasury.gov"
+        },
+        {
+          "name": "Department of Defense",
+          "host": "www.defense.gov"
+        },
+        {
+          "name": "State Department",
+          "host": "www.state.gov"
+        },
+        {
+          "name": "Justice Department",
+          "host": "www.justice.gov"
+        },
+        {
+          "name": "FBI",
+          "host": "www.fbi.gov"
+        },
+        {
+          "name": "CIA",
+          "host": "www.cia.gov"
+        },
+        {
+          "name": "Homeland Security",
+          "host": "www.dhs.gov"
+        },
+        {
+          "name": "Veterans Affairs",
+          "host": "www.va.gov"
+        },
+        {
+          "name": "Login.gov",
+          "host": "login.gov"
+        },
+        {
+          "name": "Medicare",
+          "host": "www.medicare.gov"
+        },
+        {
+          "name": "HealthCare.gov",
+          "host": "www.healthcare.gov"
+        },
+        {
+          "name": "SEC",
+          "host": "www.sec.gov"
+        },
+        {
+          "name": "Federal Reserve",
+          "host": "www.federalreserve.gov"
+        },
+        {
+          "name": "USA.gov",
+          "host": "www.usa.gov"
+        },
+        {
+          "name": "Centers for Medicare and Medicaid Services",
+          "host": "www.cms.gov"
+        },
+        {
+          "name": "Health and Human Services",
+          "host": "www.hhs.gov"
+        },
+        {
+          "name": "CDC",
+          "host": "www.cdc.gov"
+        },
+        {
+          "name": "FDA",
+          "host": "www.fda.gov"
+        },
+        {
+          "name": "NIH",
+          "host": "www.nih.gov"
+        },
+        {
+          "name": "Department of Energy",
+          "host": "www.energy.gov"
+        },
+        {
+          "name": "U.S. Postal Service",
+          "host": "www.usps.com"
+        },
+        {
+          "name": "FDIC",
+          "host": "www.fdic.gov"
+        },
+        {
+          "name": "FTC",
+          "host": "www.ftc.gov"
+        },
+        {
+          "name": "FCC",
+          "host": "www.fcc.gov"
+        },
+        {
+          "name": "NASA",
+          "host": "www.nasa.gov"
+        },
+        {
+          "name": "NOAA",
+          "host": "www.noaa.gov"
+        },
+        {
+          "name": "USCIS",
+          "host": "www.uscis.gov"
+        },
+        {
+          "name": "Customs and Border Protection",
+          "host": "www.cbp.gov"
+        },
+        {
+          "name": "TSA",
+          "host": "www.tsa.gov"
+        },
+        {
+          "name": "FEMA",
+          "host": "www.fema.gov"
+        },
+        {
+          "name": "Department of Education",
+          "host": "www.ed.gov"
+        },
+        {
+          "name": "Federal Student Aid",
+          "host": "studentaid.gov"
+        },
+        {
+          "name": "Department of Labor",
+          "host": "www.dol.gov"
+        },
+        {
+          "name": "HUD",
+          "host": "www.hud.gov"
+        },
+        {
+          "name": "USDA",
+          "host": "www.usda.gov"
+        },
+        {
+          "name": "Department of the Interior",
+          "host": "www.doi.gov"
+        },
+        {
+          "name": "Department of Commerce",
+          "host": "www.commerce.gov"
+        },
+        {
+          "name": "Department of Transportation",
+          "host": "www.transportation.gov"
+        },
+        {
+          "name": "EPA",
+          "host": "www.epa.gov"
+        },
+        {
+          "name": "Small Business Administration",
+          "host": "www.sba.gov"
+        },
+        {
+          "name": "Office of Personnel Management",
+          "host": "www.opm.gov"
+        },
+        {
+          "name": "GSA",
+          "host": "www.gsa.gov"
+        },
+        {
+          "name": "Congress.gov",
+          "host": "www.congress.gov"
+        },
+        {
+          "name": "U.S. Senate",
+          "host": "www.senate.gov"
+        },
+        {
+          "name": "U.S. House",
+          "host": "www.house.gov"
+        },
+        {
+          "name": "Supreme Court",
+          "host": "www.supremecourt.gov"
+        },
+        {
+          "name": "U.S. Courts",
+          "host": "www.uscourts.gov"
+        },
+        {
+          "name": "Library of Congress",
+          "host": "www.loc.gov"
+        },
+        {
+          "name": "Census Bureau",
+          "host": "www.census.gov"
+        },
+        {
+          "name": "Bureau of Labor Statistics",
+          "host": "www.bls.gov"
+        },
+        {
+          "name": "National Archives",
+          "host": "www.archives.gov"
+        },
+        {
+          "name": "USGS",
+          "host": "www.usgs.gov"
+        },
+        {
+          "name": "National Weather Service",
+          "host": "www.weather.gov"
+        },
+        {
+          "name": "FAA",
+          "host": "www.faa.gov"
+        },
+        {
+          "name": "Consumer Financial Protection Bureau",
+          "host": "www.consumerfinance.gov"
+        },
+        {
+          "name": "Patent and Trademark Office",
+          "host": "www.uspto.gov"
+        },
+        {
+          "name": "State Department travel",
+          "host": "travel.state.gov"
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "name": "U.S. state governments",
+      "short": "States",
+      "sites": [
+        {
+          "name": "Alabama",
+          "host": "www.alabama.gov"
+        },
+        {
+          "name": "Alaska",
+          "host": "alaska.gov"
+        },
+        {
+          "name": "Arizona",
+          "host": "az.gov"
+        },
+        {
+          "name": "Arkansas",
+          "host": "portal.arkansas.gov"
+        },
+        {
+          "name": "California",
+          "host": "www.ca.gov"
+        },
+        {
+          "name": "Colorado",
+          "host": "www.colorado.gov"
+        },
+        {
+          "name": "Connecticut",
+          "host": "portal.ct.gov"
+        },
+        {
+          "name": "Delaware",
+          "host": "delaware.gov"
+        },
+        {
+          "name": "Florida",
+          "host": "www.myflorida.gov"
+        },
+        {
+          "name": "Georgia",
+          "host": "georgia.gov"
+        },
+        {
+          "name": "Hawaii",
+          "host": "portal.ehawaii.gov"
+        },
+        {
+          "name": "Idaho",
+          "host": "idaho.gov"
+        },
+        {
+          "name": "Illinois",
+          "host": "www.illinois.gov"
+        },
+        {
+          "name": "Indiana",
+          "host": "www.in.gov"
+        },
+        {
+          "name": "Iowa",
+          "host": "www.iowa.gov"
+        },
+        {
+          "name": "Kansas",
+          "host": "portal.kansas.gov"
+        },
+        {
+          "name": "Kentucky",
+          "host": "www.kentucky.gov"
+        },
+        {
+          "name": "Louisiana",
+          "host": "www.louisiana.gov"
+        },
+        {
+          "name": "Maine",
+          "host": "www.maine.gov"
+        },
+        {
+          "name": "Maryland",
+          "host": "www.maryland.gov"
+        },
+        {
+          "name": "Massachusetts",
+          "host": "www.mass.gov"
+        },
+        {
+          "name": "Michigan",
+          "host": "www.michigan.gov"
+        },
+        {
+          "name": "Minnesota",
+          "host": "mn.gov"
+        },
+        {
+          "name": "Mississippi",
+          "host": "www.ms.gov"
+        },
+        {
+          "name": "Missouri",
+          "host": "mo.gov"
+        },
+        {
+          "name": "Montana",
+          "host": "mt.gov"
+        },
+        {
+          "name": "Nebraska",
+          "host": "www.nebraska.gov"
+        },
+        {
+          "name": "Nevada",
+          "host": "www.nv.gov"
+        },
+        {
+          "name": "New Hampshire",
+          "host": "www.nh.gov"
+        },
+        {
+          "name": "New Jersey",
+          "host": "www.nj.gov"
+        },
+        {
+          "name": "New Mexico",
+          "host": "www.nm.gov"
+        },
+        {
+          "name": "New York",
+          "host": "www.ny.gov"
+        },
+        {
+          "name": "North Carolina",
+          "host": "www.nc.gov"
+        },
+        {
+          "name": "North Dakota",
+          "host": "www.nd.gov"
+        },
+        {
+          "name": "Ohio",
+          "host": "ohio.gov"
+        },
+        {
+          "name": "Oklahoma",
+          "host": "oklahoma.gov"
+        },
+        {
+          "name": "Oregon",
+          "host": "www.oregon.gov"
+        },
+        {
+          "name": "Pennsylvania",
+          "host": "www.pa.gov"
+        },
+        {
+          "name": "Rhode Island",
+          "host": "www.ri.gov"
+        },
+        {
+          "name": "South Carolina",
+          "host": "sc.gov"
+        },
+        {
+          "name": "South Dakota",
+          "host": "www.sd.gov"
+        },
+        {
+          "name": "Tennessee",
+          "host": "www.tn.gov"
+        },
+        {
+          "name": "Texas",
+          "host": "www.texas.gov"
+        },
+        {
+          "name": "Utah",
+          "host": "www.utah.gov"
+        },
+        {
+          "name": "Vermont",
+          "host": "www.vermont.gov"
+        },
+        {
+          "name": "Virginia",
+          "host": "www.virginia.gov"
+        },
+        {
+          "name": "Washington",
+          "host": "wa.gov"
+        },
+        {
+          "name": "West Virginia",
+          "host": "www.wv.gov"
+        },
+        {
+          "name": "Wisconsin",
+          "host": "www.wisconsin.gov"
+        },
+        {
+          "name": "Wyoming",
+          "host": "www.wyo.gov"
+        }
       ]
     },
     {
@@ -86,22 +806,158 @@
       "name": "Payments and fintech",
       "short": "Payments",
       "sites": [
-        { "name": "Visa", "host": "usa.visa.com" },
-        { "name": "Mastercard", "host": "www.mastercard.com" },
-        { "name": "PayPal", "host": "www.paypal.com" },
-        { "name": "Stripe", "host": "stripe.com" },
-        { "name": "Square", "host": "squareup.com" },
-        { "name": "Venmo", "host": "venmo.com" },
-        { "name": "Cash App", "host": "cash.app" },
-        { "name": "Zelle", "host": "www.zellepay.com" },
-        { "name": "Wise", "host": "wise.com" },
-        { "name": "Affirm", "host": "www.affirm.com" },
-        { "name": "Klarna", "host": "www.klarna.com" },
-        { "name": "Plaid", "host": "plaid.com" },
-        { "name": "Adyen", "host": "www.adyen.com" },
-        { "name": "Intuit", "host": "www.intuit.com" },
-        { "name": "SoFi", "host": "www.sofi.com" },
-        { "name": "Chime", "host": "www.chime.com" }
+        {
+          "name": "Visa",
+          "host": "usa.visa.com"
+        },
+        {
+          "name": "Mastercard",
+          "host": "www.mastercard.com"
+        },
+        {
+          "name": "PayPal",
+          "host": "www.paypal.com"
+        },
+        {
+          "name": "Stripe",
+          "host": "stripe.com"
+        },
+        {
+          "name": "Square",
+          "host": "squareup.com"
+        },
+        {
+          "name": "Venmo",
+          "host": "venmo.com"
+        },
+        {
+          "name": "Cash App",
+          "host": "cash.app"
+        },
+        {
+          "name": "Zelle",
+          "host": "www.zellepay.com"
+        },
+        {
+          "name": "Wise",
+          "host": "wise.com"
+        },
+        {
+          "name": "Affirm",
+          "host": "www.affirm.com"
+        },
+        {
+          "name": "Klarna",
+          "host": "www.klarna.com"
+        },
+        {
+          "name": "Plaid",
+          "host": "plaid.com"
+        },
+        {
+          "name": "Adyen",
+          "host": "www.adyen.com"
+        },
+        {
+          "name": "Intuit",
+          "host": "www.intuit.com"
+        },
+        {
+          "name": "SoFi",
+          "host": "www.sofi.com"
+        },
+        {
+          "name": "Chime",
+          "host": "www.chime.com"
+        },
+        {
+          "name": "Fiserv",
+          "host": "www.fiserv.com"
+        },
+        {
+          "name": "FIS",
+          "host": "www.fisglobal.com"
+        },
+        {
+          "name": "Global Payments",
+          "host": "www.globalpayments.com"
+        },
+        {
+          "name": "Worldpay",
+          "host": "www.worldpay.com"
+        },
+        {
+          "name": "Western Union",
+          "host": "www.westernunion.com"
+        },
+        {
+          "name": "MoneyGram",
+          "host": "www.moneygram.com"
+        },
+        {
+          "name": "Revolut",
+          "host": "www.revolut.com"
+        },
+        {
+          "name": "Brex",
+          "host": "www.brex.com"
+        },
+        {
+          "name": "Ramp",
+          "host": "ramp.com"
+        },
+        {
+          "name": "BILL",
+          "host": "www.bill.com"
+        },
+        {
+          "name": "Shopify",
+          "host": "www.shopify.com"
+        },
+        {
+          "name": "Toast",
+          "host": "pos.toasttab.com"
+        },
+        {
+          "name": "Marqeta",
+          "host": "www.marqeta.com"
+        },
+        {
+          "name": "Checkout.com",
+          "host": "www.checkout.com"
+        },
+        {
+          "name": "Payoneer",
+          "host": "www.payoneer.com"
+        },
+        {
+          "name": "Remitly",
+          "host": "www.remitly.com"
+        },
+        {
+          "name": "TurboTax",
+          "host": "turbotax.intuit.com"
+        },
+        {
+          "name": "QuickBooks",
+          "host": "quickbooks.intuit.com"
+        },
+        {
+          "name": "Credit Karma",
+          "host": "www.creditkarma.com"
+        },
+        {
+          "name": "Experian",
+          "host": "www.experian.com"
+        },
+        {
+          "name": "Equifax",
+          "host": "www.equifax.com"
+        },
+        {
+          "name": "TransUnion",
+          "host": "www.transunion.com"
+        }
       ]
     },
     {
@@ -109,23 +965,230 @@
       "name": "Cloud and big tech",
       "short": "Cloud",
       "sites": [
-        { "name": "Google", "host": "www.google.com" },
-        { "name": "Google Cloud", "host": "cloud.google.com" },
-        { "name": "Apple", "host": "www.apple.com" },
-        { "name": "Microsoft", "host": "www.microsoft.com" },
-        { "name": "Azure", "host": "azure.microsoft.com" },
-        { "name": "Amazon", "host": "www.amazon.com" },
-        { "name": "AWS", "host": "aws.amazon.com" },
-        { "name": "Meta", "host": "www.meta.com" },
-        { "name": "Facebook", "host": "www.facebook.com" },
-        { "name": "Cloudflare", "host": "www.cloudflare.com" },
-        { "name": "Akamai", "host": "www.akamai.com" },
-        { "name": "Fastly", "host": "www.fastly.com" },
-        { "name": "Oracle", "host": "www.oracle.com" },
-        { "name": "IBM", "host": "www.ibm.com" },
-        { "name": "Salesforce", "host": "www.salesforce.com" },
-        { "name": "Vercel", "host": "vercel.com" },
-        { "name": "DigitalOcean", "host": "www.digitalocean.com" }
+        {
+          "name": "Google",
+          "host": "www.google.com"
+        },
+        {
+          "name": "Google Cloud",
+          "host": "cloud.google.com"
+        },
+        {
+          "name": "Apple",
+          "host": "www.apple.com"
+        },
+        {
+          "name": "Microsoft",
+          "host": "www.microsoft.com"
+        },
+        {
+          "name": "Azure",
+          "host": "azure.microsoft.com"
+        },
+        {
+          "name": "Amazon",
+          "host": "www.amazon.com"
+        },
+        {
+          "name": "AWS",
+          "host": "aws.amazon.com"
+        },
+        {
+          "name": "Meta",
+          "host": "www.meta.com"
+        },
+        {
+          "name": "Facebook",
+          "host": "www.facebook.com"
+        },
+        {
+          "name": "Cloudflare",
+          "host": "www.cloudflare.com"
+        },
+        {
+          "name": "Akamai",
+          "host": "www.akamai.com"
+        },
+        {
+          "name": "Fastly",
+          "host": "www.fastly.com"
+        },
+        {
+          "name": "Oracle",
+          "host": "www.oracle.com"
+        },
+        {
+          "name": "IBM",
+          "host": "www.ibm.com"
+        },
+        {
+          "name": "Salesforce",
+          "host": "www.salesforce.com"
+        },
+        {
+          "name": "Vercel",
+          "host": "vercel.com"
+        },
+        {
+          "name": "DigitalOcean",
+          "host": "www.digitalocean.com"
+        },
+        {
+          "name": "Netflix",
+          "host": "www.netflix.com"
+        },
+        {
+          "name": "Adobe",
+          "host": "www.adobe.com"
+        },
+        {
+          "name": "SAP",
+          "host": "www.sap.com"
+        },
+        {
+          "name": "ServiceNow",
+          "host": "www.servicenow.com"
+        },
+        {
+          "name": "Workday",
+          "host": "www.workday.com"
+        },
+        {
+          "name": "Snowflake",
+          "host": "www.snowflake.com"
+        },
+        {
+          "name": "Databricks",
+          "host": "www.databricks.com"
+        },
+        {
+          "name": "Netlify",
+          "host": "www.netlify.com"
+        },
+        {
+          "name": "Heroku",
+          "host": "www.heroku.com"
+        },
+        {
+          "name": "Atlassian",
+          "host": "www.atlassian.com"
+        },
+        {
+          "name": "Twilio",
+          "host": "www.twilio.com"
+        },
+        {
+          "name": "Okta",
+          "host": "www.okta.com"
+        },
+        {
+          "name": "CrowdStrike",
+          "host": "www.crowdstrike.com"
+        },
+        {
+          "name": "Palo Alto Networks",
+          "host": "www.paloaltonetworks.com"
+        },
+        {
+          "name": "Zscaler",
+          "host": "www.zscaler.com"
+        },
+        {
+          "name": "Fortinet",
+          "host": "www.fortinet.com"
+        },
+        {
+          "name": "Cisco",
+          "host": "www.cisco.com"
+        },
+        {
+          "name": "VMware",
+          "host": "www.vmware.com"
+        },
+        {
+          "name": "Dell",
+          "host": "www.dell.com"
+        },
+        {
+          "name": "HP",
+          "host": "www.hp.com"
+        },
+        {
+          "name": "Intel",
+          "host": "www.intel.com"
+        },
+        {
+          "name": "AMD",
+          "host": "www.amd.com"
+        },
+        {
+          "name": "Samsung",
+          "host": "www.samsung.com"
+        },
+        {
+          "name": "Sony",
+          "host": "www.sony.com"
+        },
+        {
+          "name": "LinkedIn",
+          "host": "www.linkedin.com"
+        },
+        {
+          "name": "X",
+          "host": "x.com"
+        },
+        {
+          "name": "Reddit",
+          "host": "www.reddit.com"
+        },
+        {
+          "name": "Wikipedia",
+          "host": "www.wikipedia.org"
+        },
+        {
+          "name": "YouTube",
+          "host": "www.youtube.com"
+        },
+        {
+          "name": "Instagram",
+          "host": "www.instagram.com"
+        },
+        {
+          "name": "TikTok",
+          "host": "www.tiktok.com"
+        },
+        {
+          "name": "Spotify",
+          "host": "open.spotify.com"
+        },
+        {
+          "name": "Twitch",
+          "host": "www.twitch.tv"
+        },
+        {
+          "name": "Pinterest",
+          "host": "www.pinterest.com"
+        },
+        {
+          "name": "Snapchat",
+          "host": "www.snapchat.com"
+        },
+        {
+          "name": "Box",
+          "host": "www.box.com"
+        },
+        {
+          "name": "Notion",
+          "host": "www.notion.com"
+        },
+        {
+          "name": "Figma",
+          "host": "www.figma.com"
+        },
+        {
+          "name": "Canva",
+          "host": "www.canva.com"
+        }
       ]
     },
     {
@@ -133,22 +1196,94 @@
       "name": "AI companies",
       "short": "AI",
       "sites": [
-        { "name": "Anthropic", "host": "www.anthropic.com" },
-        { "name": "Claude", "host": "claude.ai" },
-        { "name": "OpenAI", "host": "openai.com" },
-        { "name": "ChatGPT", "host": "chatgpt.com" },
-        { "name": "Gemini", "host": "gemini.google.com" },
-        { "name": "xAI", "host": "x.ai" },
-        { "name": "Mistral", "host": "mistral.ai" },
-        { "name": "Perplexity", "host": "www.perplexity.ai" },
-        { "name": "Hugging Face", "host": "huggingface.co" },
-        { "name": "Cohere", "host": "cohere.com" },
-        { "name": "DeepSeek", "host": "www.deepseek.com" },
-        { "name": "Midjourney", "host": "www.midjourney.com" },
-        { "name": "Cursor", "host": "cursor.com" },
-        { "name": "Replicate", "host": "replicate.com" },
-        { "name": "Groq", "host": "groq.com" },
-        { "name": "NVIDIA", "host": "www.nvidia.com" }
+        {
+          "name": "Anthropic",
+          "host": "www.anthropic.com"
+        },
+        {
+          "name": "Claude",
+          "host": "claude.ai"
+        },
+        {
+          "name": "OpenAI",
+          "host": "openai.com"
+        },
+        {
+          "name": "ChatGPT",
+          "host": "chatgpt.com"
+        },
+        {
+          "name": "Gemini",
+          "host": "gemini.google.com"
+        },
+        {
+          "name": "xAI",
+          "host": "x.ai"
+        },
+        {
+          "name": "Mistral",
+          "host": "mistral.ai"
+        },
+        {
+          "name": "Perplexity",
+          "host": "www.perplexity.ai"
+        },
+        {
+          "name": "Hugging Face",
+          "host": "huggingface.co"
+        },
+        {
+          "name": "Cohere",
+          "host": "cohere.com"
+        },
+        {
+          "name": "DeepSeek",
+          "host": "www.deepseek.com"
+        },
+        {
+          "name": "Midjourney",
+          "host": "www.midjourney.com"
+        },
+        {
+          "name": "Cursor",
+          "host": "cursor.com"
+        },
+        {
+          "name": "Replicate",
+          "host": "replicate.com"
+        },
+        {
+          "name": "Groq",
+          "host": "groq.com"
+        },
+        {
+          "name": "NVIDIA",
+          "host": "www.nvidia.com"
+        },
+        {
+          "name": "Meta AI",
+          "host": "www.meta.ai"
+        },
+        {
+          "name": "Stability AI",
+          "host": "stability.ai"
+        },
+        {
+          "name": "ElevenLabs",
+          "host": "elevenlabs.io"
+        },
+        {
+          "name": "Together AI",
+          "host": "www.together.ai"
+        },
+        {
+          "name": "Scale AI",
+          "host": "scale.com"
+        },
+        {
+          "name": "Character.AI",
+          "host": "character.ai"
+        }
       ]
     },
     {
@@ -156,22 +1291,198 @@
       "name": "Health systems and insurers",
       "short": "Health",
       "sites": [
-        { "name": "Mayo Clinic", "host": "www.mayoclinic.org" },
-        { "name": "Cleveland Clinic", "host": "my.clevelandclinic.org" },
-        { "name": "Johns Hopkins Medicine", "host": "www.hopkinsmedicine.org" },
-        { "name": "Kaiser Permanente", "host": "healthy.kaiserpermanente.org" },
-        { "name": "Vanderbilt Health", "host": "www.vumc.org" },
-        { "name": "Mount Sinai", "host": "www.mountsinai.org" },
-        { "name": "MD Anderson", "host": "www.mdanderson.org" },
-        { "name": "HCA Healthcare", "host": "www.hcahealthcare.com" },
-        { "name": "MyChart", "host": "www.mychart.org" },
-        { "name": "UnitedHealthcare", "host": "www.uhc.com" },
-        { "name": "Anthem", "host": "www.anthem.com" },
-        { "name": "Cigna", "host": "www.cigna.com" },
-        { "name": "Aetna", "host": "www.aetna.com" },
-        { "name": "Humana", "host": "www.humana.com" },
-        { "name": "CVS", "host": "www.cvs.com" },
-        { "name": "Walgreens", "host": "www.walgreens.com" }
+        {
+          "name": "Mayo Clinic",
+          "host": "www.mayoclinic.org"
+        },
+        {
+          "name": "Cleveland Clinic",
+          "host": "my.clevelandclinic.org"
+        },
+        {
+          "name": "Johns Hopkins Medicine",
+          "host": "www.hopkinsmedicine.org"
+        },
+        {
+          "name": "Kaiser Permanente",
+          "host": "healthy.kaiserpermanente.org"
+        },
+        {
+          "name": "Vanderbilt Health",
+          "host": "www.vumc.org"
+        },
+        {
+          "name": "Mount Sinai",
+          "host": "www.mountsinai.org"
+        },
+        {
+          "name": "MD Anderson",
+          "host": "www.mdanderson.org"
+        },
+        {
+          "name": "HCA Healthcare",
+          "host": "www.hcahealthcare.com"
+        },
+        {
+          "name": "MyChart",
+          "host": "www.mychart.org"
+        },
+        {
+          "name": "UnitedHealthcare",
+          "host": "www.uhc.com"
+        },
+        {
+          "name": "Anthem",
+          "host": "www.anthem.com"
+        },
+        {
+          "name": "Cigna",
+          "host": "www.cigna.com"
+        },
+        {
+          "name": "Aetna",
+          "host": "www.aetna.com"
+        },
+        {
+          "name": "Humana",
+          "host": "www.humana.com"
+        },
+        {
+          "name": "CVS",
+          "host": "www.cvs.com"
+        },
+        {
+          "name": "Walgreens",
+          "host": "www.walgreens.com"
+        },
+        {
+          "name": "Mass General Brigham",
+          "host": "www.massgeneralbrigham.org"
+        },
+        {
+          "name": "CommonSpirit Health",
+          "host": "www.commonspirit.org"
+        },
+        {
+          "name": "Ascension",
+          "host": "healthcare.ascension.org"
+        },
+        {
+          "name": "Providence",
+          "host": "www.providence.org"
+        },
+        {
+          "name": "UPMC",
+          "host": "www.upmc.com"
+        },
+        {
+          "name": "NYU Langone",
+          "host": "nyulangone.org"
+        },
+        {
+          "name": "Cedars-Sinai",
+          "host": "www.cedars-sinai.org"
+        },
+        {
+          "name": "Stanford Health Care",
+          "host": "stanfordhealthcare.org"
+        },
+        {
+          "name": "UCSF Health",
+          "host": "www.ucsfhealth.org"
+        },
+        {
+          "name": "UCLA Health",
+          "host": "www.uclahealth.org"
+        },
+        {
+          "name": "Northwestern Medicine",
+          "host": "www.nm.org"
+        },
+        {
+          "name": "Duke Health",
+          "host": "www.dukehealth.org"
+        },
+        {
+          "name": "Penn Medicine",
+          "host": "www.pennmedicine.org"
+        },
+        {
+          "name": "Intermountain Health",
+          "host": "www.intermountainhealth.org"
+        },
+        {
+          "name": "Sutter Health",
+          "host": "www.sutterhealth.org"
+        },
+        {
+          "name": "Geisinger",
+          "host": "www.geisinger.org"
+        },
+        {
+          "name": "Houston Methodist",
+          "host": "www.houstonmethodist.org"
+        },
+        {
+          "name": "Memorial Sloan Kettering",
+          "host": "www.mskcc.org"
+        },
+        {
+          "name": "Dana-Farber",
+          "host": "www.dana-farber.org"
+        },
+        {
+          "name": "St. Jude",
+          "host": "www.stjude.org"
+        },
+        {
+          "name": "Centene",
+          "host": "www.centene.com"
+        },
+        {
+          "name": "Blue Cross Blue Shield",
+          "host": "www.bcbs.com"
+        },
+        {
+          "name": "Molina Healthcare",
+          "host": "www.molinahealthcare.com"
+        },
+        {
+          "name": "Oscar Health",
+          "host": "www.hioscar.com"
+        },
+        {
+          "name": "Epic",
+          "host": "www.epic.com"
+        },
+        {
+          "name": "Quest Diagnostics",
+          "host": "www.questdiagnostics.com"
+        },
+        {
+          "name": "Labcorp",
+          "host": "www.labcorp.com"
+        },
+        {
+          "name": "Teladoc Health",
+          "host": "www.teladochealth.com"
+        },
+        {
+          "name": "GoodRx",
+          "host": "www.goodrx.com"
+        },
+        {
+          "name": "Express Scripts",
+          "host": "www.express-scripts.com"
+        },
+        {
+          "name": "Optum",
+          "host": "www.optum.com"
+        },
+        {
+          "name": "Tenet Healthcare",
+          "host": "www.tenethealth.com"
+        }
       ]
     },
     {
@@ -179,22 +1490,114 @@
       "name": "Messaging, mail and password managers",
       "short": "Messaging",
       "sites": [
-        { "name": "Signal", "host": "signal.org" },
-        { "name": "WhatsApp", "host": "www.whatsapp.com" },
-        { "name": "Telegram", "host": "telegram.org" },
-        { "name": "Proton", "host": "proton.me" },
-        { "name": "Tuta", "host": "tuta.com" },
-        { "name": "Gmail", "host": "mail.google.com" },
-        { "name": "Outlook", "host": "outlook.live.com" },
-        { "name": "iCloud", "host": "www.icloud.com" },
-        { "name": "1Password", "host": "1password.com" },
-        { "name": "Bitwarden", "host": "bitwarden.com" },
-        { "name": "LastPass", "host": "www.lastpass.com" },
-        { "name": "Dashlane", "host": "www.dashlane.com" },
-        { "name": "Dropbox", "host": "www.dropbox.com" },
-        { "name": "Slack", "host": "slack.com" },
-        { "name": "Zoom", "host": "www.zoom.com" },
-        { "name": "Discord", "host": "discord.com" }
+        {
+          "name": "Signal",
+          "host": "signal.org"
+        },
+        {
+          "name": "WhatsApp",
+          "host": "www.whatsapp.com"
+        },
+        {
+          "name": "Telegram",
+          "host": "telegram.org"
+        },
+        {
+          "name": "Proton",
+          "host": "proton.me"
+        },
+        {
+          "name": "Tuta",
+          "host": "tuta.com"
+        },
+        {
+          "name": "Gmail",
+          "host": "mail.google.com"
+        },
+        {
+          "name": "Outlook",
+          "host": "outlook.live.com"
+        },
+        {
+          "name": "iCloud",
+          "host": "www.icloud.com"
+        },
+        {
+          "name": "1Password",
+          "host": "1password.com"
+        },
+        {
+          "name": "Bitwarden",
+          "host": "bitwarden.com"
+        },
+        {
+          "name": "LastPass",
+          "host": "www.lastpass.com"
+        },
+        {
+          "name": "Dashlane",
+          "host": "www.dashlane.com"
+        },
+        {
+          "name": "Dropbox",
+          "host": "www.dropbox.com"
+        },
+        {
+          "name": "Slack",
+          "host": "slack.com"
+        },
+        {
+          "name": "Zoom",
+          "host": "www.zoom.com"
+        },
+        {
+          "name": "Discord",
+          "host": "discord.com"
+        },
+        {
+          "name": "Yahoo Mail",
+          "host": "mail.yahoo.com"
+        },
+        {
+          "name": "Fastmail",
+          "host": "www.fastmail.com"
+        },
+        {
+          "name": "Microsoft Teams",
+          "host": "teams.microsoft.com"
+        },
+        {
+          "name": "Google Drive",
+          "host": "drive.google.com"
+        },
+        {
+          "name": "Keeper",
+          "host": "www.keepersecurity.com"
+        },
+        {
+          "name": "NordVPN",
+          "host": "nordvpn.com"
+        },
+        {
+          "name": "Mullvad",
+          "host": "mullvad.net"
+        },
+        {
+          "name": "Tor Project",
+          "host": "www.torproject.org"
+        },
+        {
+          "name": "Threema",
+          "host": "threema.com"
+        },
+        {
+          "name": "Element",
+          "host": "element.io"
+        },
+        {
+          "name": "Wire",
+          "host": "wire.com"
+        }
       ]
     },
     {
@@ -202,21 +1605,452 @@
       "name": "Where software comes from",
       "short": "Supply chain",
       "sites": [
-        { "name": "GitHub", "host": "github.com" },
-        { "name": "GitLab", "host": "gitlab.com" },
-        { "name": "Bitbucket", "host": "bitbucket.org" },
-        { "name": "npm", "host": "www.npmjs.com" },
-        { "name": "npm registry", "host": "registry.npmjs.org" },
-        { "name": "PyPI", "host": "pypi.org" },
-        { "name": "crates.io", "host": "crates.io" },
-        { "name": "RubyGems", "host": "rubygems.org" },
-        { "name": "Maven Central", "host": "repo1.maven.org" },
-        { "name": "NuGet", "host": "www.nuget.org" },
-        { "name": "Packagist", "host": "packagist.org" },
-        { "name": "Go module proxy", "host": "proxy.golang.org" },
-        { "name": "Docker Hub", "host": "hub.docker.com" },
-        { "name": "Let's Encrypt", "host": "letsencrypt.org" },
-        { "name": "Debian", "host": "www.debian.org" }
+        {
+          "name": "GitHub",
+          "host": "github.com"
+        },
+        {
+          "name": "GitLab",
+          "host": "gitlab.com"
+        },
+        {
+          "name": "Bitbucket",
+          "host": "bitbucket.org"
+        },
+        {
+          "name": "npm",
+          "host": "www.npmjs.com"
+        },
+        {
+          "name": "npm registry",
+          "host": "registry.npmjs.org"
+        },
+        {
+          "name": "PyPI",
+          "host": "pypi.org"
+        },
+        {
+          "name": "crates.io",
+          "host": "crates.io"
+        },
+        {
+          "name": "RubyGems",
+          "host": "rubygems.org"
+        },
+        {
+          "name": "Maven Central",
+          "host": "repo1.maven.org"
+        },
+        {
+          "name": "NuGet",
+          "host": "www.nuget.org"
+        },
+        {
+          "name": "Packagist",
+          "host": "packagist.org"
+        },
+        {
+          "name": "Go module proxy",
+          "host": "proxy.golang.org"
+        },
+        {
+          "name": "Docker Hub",
+          "host": "hub.docker.com"
+        },
+        {
+          "name": "Let's Encrypt",
+          "host": "letsencrypt.org"
+        },
+        {
+          "name": "Debian",
+          "host": "www.debian.org"
+        },
+        {
+          "name": "Docker registry",
+          "host": "registry-1.docker.io"
+        },
+        {
+          "name": "GitHub Container Registry",
+          "host": "ghcr.io"
+        },
+        {
+          "name": "Go packages",
+          "host": "pkg.go.dev"
+        },
+        {
+          "name": "Homebrew",
+          "host": "formulae.brew.sh"
+        },
+        {
+          "name": "Node.js",
+          "host": "nodejs.org"
+        },
+        {
+          "name": "Python",
+          "host": "www.python.org"
+        },
+        {
+          "name": "Rust",
+          "host": "rust-lang.org"
+        },
+        {
+          "name": "Linux kernel",
+          "host": "www.kernel.org"
+        },
+        {
+          "name": "Apache",
+          "host": "www.apache.org"
+        },
+        {
+          "name": "jsDelivr",
+          "host": "cdn.jsdelivr.net"
+        },
+        {
+          "name": "unpkg",
+          "host": "unpkg.com"
+        },
+        {
+          "name": "cdnjs",
+          "host": "cdnjs.cloudflare.com"
+        },
+        {
+          "name": "jQuery CDN",
+          "host": "code.jquery.com"
+        },
+        {
+          "name": "Google Fonts",
+          "host": "fonts.googleapis.com"
+        },
+        {
+          "name": "VS Code Marketplace",
+          "host": "marketplace.visualstudio.com"
+        },
+        {
+          "name": "Chrome Web Store",
+          "host": "chromewebstore.google.com"
+        },
+        {
+          "name": "JetBrains",
+          "host": "www.jetbrains.com"
+        },
+        {
+          "name": "DigiCert",
+          "host": "www.digicert.com"
+        },
+        {
+          "name": "Sectigo",
+          "host": "www.sectigo.com"
+        },
+        {
+          "name": "Ubuntu",
+          "host": "ubuntu.com"
+        },
+        {
+          "name": "Red Hat",
+          "host": "www.redhat.com"
+        },
+        {
+          "name": "Quay",
+          "host": "quay.io"
+        },
+        {
+          "name": "Terraform Registry",
+          "host": "registry.terraform.io"
+        },
+        {
+          "name": "Conda",
+          "host": "conda.anaconda.org"
+        }
+      ]
+    },
+    {
+      "id": "universities",
+      "name": "Universities",
+      "short": "Universities",
+      "sites": [
+        {
+          "name": "Harvard",
+          "host": "www.harvard.edu"
+        },
+        {
+          "name": "MIT",
+          "host": "www.mit.edu"
+        },
+        {
+          "name": "Stanford",
+          "host": "www.stanford.edu"
+        },
+        {
+          "name": "Princeton",
+          "host": "www.princeton.edu"
+        },
+        {
+          "name": "Yale",
+          "host": "www.yale.edu"
+        },
+        {
+          "name": "Columbia",
+          "host": "www.columbia.edu"
+        },
+        {
+          "name": "University of Chicago",
+          "host": "www.uchicago.edu"
+        },
+        {
+          "name": "University of Pennsylvania",
+          "host": "www.upenn.edu"
+        },
+        {
+          "name": "Caltech",
+          "host": "www.caltech.edu"
+        },
+        {
+          "name": "Cornell",
+          "host": "www.cornell.edu"
+        },
+        {
+          "name": "Johns Hopkins University",
+          "host": "www.jhu.edu"
+        },
+        {
+          "name": "Duke",
+          "host": "www.duke.edu"
+        },
+        {
+          "name": "Northwestern",
+          "host": "www.northwestern.edu"
+        },
+        {
+          "name": "UC Berkeley",
+          "host": "www.berkeley.edu"
+        },
+        {
+          "name": "UCLA",
+          "host": "www.ucla.edu"
+        },
+        {
+          "name": "University of Michigan",
+          "host": "umich.edu"
+        },
+        {
+          "name": "Carnegie Mellon",
+          "host": "www.cmu.edu"
+        },
+        {
+          "name": "Georgia Tech",
+          "host": "www.gatech.edu"
+        },
+        {
+          "name": "University of Texas at Austin",
+          "host": "www.utexas.edu"
+        },
+        {
+          "name": "University of Washington",
+          "host": "www.washington.edu"
+        },
+        {
+          "name": "NYU",
+          "host": "www.nyu.edu"
+        },
+        {
+          "name": "Vanderbilt University",
+          "host": "www.vanderbilt.edu"
+        },
+        {
+          "name": "Indiana University",
+          "host": "iu.edu"
+        },
+        {
+          "name": "Purdue",
+          "host": "www.purdue.edu"
+        },
+        {
+          "name": "Ohio State",
+          "host": "www.osu.edu"
+        },
+        {
+          "name": "Penn State",
+          "host": "www.psu.edu"
+        },
+        {
+          "name": "University of Florida",
+          "host": "www.ufl.edu"
+        },
+        {
+          "name": "University of Illinois",
+          "host": "illinois.edu"
+        },
+        {
+          "name": "University of Wisconsin",
+          "host": "www.wisc.edu"
+        },
+        {
+          "name": "Oxford",
+          "host": "www.ox.ac.uk"
+        },
+        {
+          "name": "Cambridge",
+          "host": "www.cam.ac.uk"
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "Shopping, travel and everyday services",
+      "short": "Everyday",
+      "sites": [
+        {
+          "name": "Walmart",
+          "host": "www.walmart.com"
+        },
+        {
+          "name": "Target",
+          "host": "www.target.com"
+        },
+        {
+          "name": "Costco",
+          "host": "www.costco.com"
+        },
+        {
+          "name": "Home Depot",
+          "host": "www.homedepot.com"
+        },
+        {
+          "name": "Best Buy",
+          "host": "www.bestbuy.com"
+        },
+        {
+          "name": "eBay",
+          "host": "www.ebay.com"
+        },
+        {
+          "name": "Etsy",
+          "host": "www.etsy.com"
+        },
+        {
+          "name": "Kroger",
+          "host": "www.kroger.com"
+        },
+        {
+          "name": "DoorDash",
+          "host": "www.doordash.com"
+        },
+        {
+          "name": "Instacart",
+          "host": "www.instacart.com"
+        },
+        {
+          "name": "Uber",
+          "host": "www.uber.com"
+        },
+        {
+          "name": "Lyft",
+          "host": "www.lyft.com"
+        },
+        {
+          "name": "Airbnb",
+          "host": "www.airbnb.com"
+        },
+        {
+          "name": "Booking.com",
+          "host": "www.booking.com"
+        },
+        {
+          "name": "Expedia",
+          "host": "www.expedia.com"
+        },
+        {
+          "name": "Delta",
+          "host": "www.delta.com"
+        },
+        {
+          "name": "United",
+          "host": "www.united.com"
+        },
+        {
+          "name": "American Airlines",
+          "host": "www.aa.com"
+        },
+        {
+          "name": "Southwest",
+          "host": "www.southwest.com"
+        },
+        {
+          "name": "Marriott",
+          "host": "www.marriott.com"
+        },
+        {
+          "name": "Hilton",
+          "host": "www.hilton.com"
+        },
+        {
+          "name": "Amtrak",
+          "host": "www.amtrak.com"
+        },
+        {
+          "name": "AT&T",
+          "host": "www.att.com"
+        },
+        {
+          "name": "Verizon",
+          "host": "www.verizon.com"
+        },
+        {
+          "name": "T-Mobile",
+          "host": "www.t-mobile.com"
+        },
+        {
+          "name": "Xfinity",
+          "host": "www.xfinity.com"
+        },
+        {
+          "name": "Spectrum",
+          "host": "www.spectrum.com"
+        },
+        {
+          "name": "FedEx",
+          "host": "www.fedex.com"
+        },
+        {
+          "name": "UPS",
+          "host": "www.ups.com"
+        },
+        {
+          "name": "Zillow",
+          "host": "www.zillow.com"
+        },
+        {
+          "name": "Ticketmaster",
+          "host": "www.ticketmaster.com"
+        },
+        {
+          "name": "State Farm",
+          "host": "www.statefarm.com"
+        },
+        {
+          "name": "GEICO",
+          "host": "www.geico.com"
+        },
+        {
+          "name": "Progressive",
+          "host": "www.progressive.com"
+        },
+        {
+          "name": "Allstate",
+          "host": "www.allstate.com"
+        },
+        {
+          "name": "ADP",
+          "host": "www.adp.com"
+        },
+        {
+          "name": "Indeed",
+          "host": "www.indeed.com"
+        },
+        {
+          "name": "DocuSign",
+          "host": "www.docusign.com"
+        }
       ]
     }
   ]
