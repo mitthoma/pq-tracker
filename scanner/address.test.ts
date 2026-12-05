@@ -142,3 +142,44 @@ test('resolvePublic: an answer that is not an IP address is refused', async () =
     reason: 'not_public',
   });
 });
+
+// The tests below were added in review. Each one was chosen because a mutation
+// of address.ts that it now catches passed every test above.
+
+test('the upper half of the NAT64 and multicast ranges is not public', () => {
+  // Pins the full prefix length: 64:ff9b::/97 and ff00::/9 would pass the range tests above.
+  notPublic('64:ff9b::8000:0', '64:ff9b::ffff:ffff', 'ff80::1', 'ffff::1', 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff');
+});
+
+test('the first address just outside the NAT64, multicast and documentation ranges is public', () => {
+  isPublic('64:ff9b::1:0:0', '64:ff9b:1::', 'feff:ffff::1', '2001:db7:ffff::1', '2001:db9::1');
+});
+
+test('a zone suffix does not hide a loopback or link-local address', async () => {
+  // BlockList judges the address and ignores the %zone, so fe80::1%eth0 is fe80::1.
+  notPublic('::1%lo0', 'fe80::1%eth0', 'fe80::1%0', '::ffff:127.0.0.1%lo0');
+  assert.deepEqual(await resolvePublic('zoned.example', fake([{ address: 'fe80::1%eth0', family: 6 }])), {
+    ok: false,
+    reason: 'not_public',
+  });
+});
+
+test('resolvePublic: a lookup that resolves to something other than an array is not_found, and does not throw', async () => {
+  for (const odd of [undefined, null, {}, 'string', 42]) {
+    const lookup = (async () => odd) as unknown as Lookup;
+    assert.deepEqual(await resolvePublic('odd.example', lookup), { ok: false, reason: 'not_found' }, `lookup resolved to ${String(odd)}`);
+  }
+});
+
+test('resolvePublic: the family comes from the address, not from what the lookup claimed', async () => {
+  const lying = fake([
+    { address: '2606:4700:4700::1111', family: 4 },
+    { address: '1.1.1.1', family: 6 },
+  ]);
+  assert.deepEqual(await resolvePublic('lying.example', lying), { ok: true, address: '1.1.1.1', family: 4 });
+  assert.deepEqual(await resolvePublic('lying6.example', fake([{ address: '2606:4700:4700::1111', family: 4 }])), {
+    ok: true,
+    address: '2606:4700:4700::1111',
+    family: 6,
+  });
+});

@@ -47,7 +47,10 @@ export function isPublicAddress(ip: string): boolean {
   try {
     return !notPublic.check(ip, version === 4 ? 'ipv4' : 'ipv6');
   } catch {
-    // Anything BlockList cannot judge is refused rather than trusted.
+    // A backstop only. BlockList.check does not throw on a string it cannot
+    // parse: it returns false, which would read here as public. The isIP check
+    // above is what keeps such strings out; on Node 24 and 26 every string isIP
+    // accepts also parses as a SocketAddress, so this branch is not reached.
     return false;
   }
 }
