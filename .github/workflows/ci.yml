@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # nightshift starts this by hand on each agent branch. A pull request opened
+  # by a workflow does not start other workflows by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
