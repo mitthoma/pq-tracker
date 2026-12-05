@@ -25,7 +25,8 @@ const W = 640;
 const H = 700;
 const CX = 408; // the crystal sits right of center; sector labels take the left
 const CY = 350;
-const COLS = 5;
+const MIN_COLS = 5;
+const EXTENT = 5.9; // the widest crystal, in lattice units, that fills the drawing at full scale
 const STEP = 1; // distance between neighbours in a layer
 const RISE = 0.82; // distance between layers
 const TILT = 0.2; // radians: how far the top leans toward the viewer
@@ -60,22 +61,37 @@ interface Point {
   status: 'pq' | 'classical' | 'unreachable';
 }
 
-function project(p: { x: number; y: number; z: number }, yaw: number) {
+/**
+ * How much to shrink the crystal so it still fits as the list grows. Layers
+ * stay roughly square, so a longer list makes the crystal wider and deeper
+ * as well as taller.
+ */
+function shape(layers: LatticeLayer[]) {
+  const largest = Math.max(1, ...layers.map((l) => l.points.length));
+  const cols = Math.max(MIN_COLS, Math.ceil(Math.sqrt(largest)));
+  const rows = Math.ceil(largest / cols);
+  const extent = Math.max((layers.length - 1) * RISE, Math.hypot(cols - 1, rows - 1) * STEP);
+  return { cols, rows, fit: Math.min(1, EXTENT / extent) };
+}
+
+function project(p: { x: number; y: number; z: number }, yaw: number, fit: number) {
   const x1 = p.x * Math.cos(yaw) + p.z * Math.sin(yaw);
   const z1 = -p.x * Math.sin(yaw) + p.z * Math.cos(yaw);
   const y2 = p.y * Math.cos(TILT) - z1 * Math.sin(TILT);
   const z2 = p.y * Math.sin(TILT) + z1 * Math.cos(TILT);
-  const k = CAMERA / (CAMERA - z2);
-  return { sx: CX + x1 * UNIT * k, sy: CY - y2 * UNIT * k, k, depth: z2 };
+  // The camera backs away as the crystal shrinks, so the perspective looks the same at any size.
+  const camera = CAMERA / fit;
+  const k = camera / (camera - z2);
+  return { sx: CX + x1 * UNIT * fit * k, sy: CY - y2 * UNIT * fit * k, k, depth: z2 * fit };
 }
 
 const n1 = (v: number) => v.toFixed(1);
 
 export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
-  const { points, edges, rises } = useMemo(() => {
+  const { points, edges, rises, fit } = useMemo(() => {
     const points: Point[] = [];
     const at = new Map<string, number>();
-    const rows = Math.ceil(Math.max(...layers.map((l) => l.points.length)) / COLS);
+    const { cols: COLS, rows, fit } = shape(layers);
     layers.forEach((layer, li) => {
       layer.points.forEach((site, i) => {
         const c = i % COLS;
@@ -103,11 +119,15 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
       if (back !== undefined) edges.push([index, back]);
       if (below !== undefined) rises.push([index, below]);
     }
-    return { points, edges, rises };
+    return { points, edges, rises, fit };
   }, [layers]);
 
+  // Points get smaller as the crystal gets denser, but never too small to hover.
+  const dotScale = Math.max(0.62, Math.pow(fit, 0.7));
+  const radius = (status: Point['status']) => (status === 'pq' ? 4.3 : status === 'classical' ? 3.4 : 1.5) * dotScale;
+
   const frame = (yaw: number) => {
-    const projected = points.map((p) => project(p, yaw));
+    const projected = points.map((p) => project(p, yaw, fit));
     const line = (pairs: Array<[number, number]>) =>
       pairs.map(([a, b]) => `M${n1(projected[a].sx)} ${n1(projected[a].sy)}L${n1(projected[b].sx)} ${n1(projected[b].sy)}`).join('');
     return { projected, edgePath: line(edges), risePath: line(rises) };
@@ -143,7 +163,7 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
         if (!dot) continue;
         const near = Math.min(1, Math.max(0, (p.depth + 2.8) / 5.6));
         const lit = points[i].status === 'pq';
-        const base = lit ? 4.3 : points[i].status === 'classical' ? 3.4 : 1.5;
+        const base = radius(points[i].status);
         dot.setAttribute('cx', n1(p.sx));
         dot.setAttribute('cy', n1(p.sy));
         dot.setAttribute('r', n1(base * p.k));
@@ -204,7 +224,7 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
     }
     const { x, y } = toDrawing(e);
     let best = -1;
-    let bestDistance = 18 * 18;
+    let bestDistance = (18 * dotScale) ** 2;
     state.screen.forEach((p, i) => {
       const d = (p.sx - x) ** 2 + (p.sy - y) ** 2;
       if (d < bestDistance) {
@@ -243,7 +263,7 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
         {points.map((p, i) => {
           const s = first.projected[i];
           const lit = p.status === 'pq';
-          const base = lit ? 4.3 : p.status === 'classical' ? 3.4 : 1.5;
+          const base = radius(p.status);
           const dim = activeLayer !== null && activeLayer !== p.layer;
           const color = lit ? pearl(START * 0.35 + i * 0.137 + p.layer * 0.09) : undefined;
           return (
@@ -266,7 +286,7 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
 
       <ol className="layers">
         {layers.map((layer, li) => {
-          const y = project({ x: 0, y: ((layers.length - 1) / 2 - li) * RISE, z: 0 }, 0).sy;
+          const y = project({ x: 0, y: ((layers.length - 1) / 2 - li) * RISE, z: 0 }, 0, fit).sy;
           return (
             <li key={layer.id} style={{ top: `${(y / H) * 100}%` }} className={activeLayer === li ? 'is-on' : undefined}>
               <a

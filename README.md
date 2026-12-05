@@ -54,7 +54,7 @@ If more than a quarter of the list is unreachable, the scan refuses to write any
 
 ## Changing the list
 
-The list is picked by hand and it is not complete. To add or fix an address, [open an issue](../../issues/new) with the organization and the address people type to reach it.
+The list is mostly picked by hand and it is not complete, with one exception: all 50 U.S. state governments are in it. Before an address goes in, it is checked to be the one a visitor to that organization ends up on. To add or fix an address, [open an issue](../../issues/new) with the organization and the address people type to reach it.
 
 ## Who writes the code
 
