@@ -32,6 +32,7 @@ All four checks must pass before you push.
 7. Do not add tracking, analytics, or any request to a third party from the site.
 8. Do not touch `.github/workflows/` unless the issue says so.
 9. If the issue cannot be finished as written, stop and say why in a comment. A half-finished pull request is worse than none.
+10. A claim about the outside world (a date, a version number, what a standard or an agency says) needs a source in `src/lib/sources.ts`, cited where the claim is made. Only add a source you have opened and read. If you cannot open it, leave the claim out and say so in the pull request.
 
 ## Pull request text
 
