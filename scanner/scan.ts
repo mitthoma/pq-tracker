@@ -1,5 +1,5 @@
-// Scans every host in data/sites.json and writes data/latest.json and
-// data/history.json.
+// Scans every host in data/sites.json and writes data/latest.json,
+// data/history.json and data/changes.json.
 //
 //   node scanner/scan.ts                 scan everything, write the data files
 //   node scanner/scan.ts --dry           scan everything, write nothing
@@ -9,15 +9,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { probeHost, type ProbeResult } from './probe.ts';
 import { normalizeHost } from './host.ts';
+import { carryLastKnown, diffScans, type Change } from './changes.ts';
 
 interface Site { name: string; host: string }
 interface Sector { id: string; name: string; sites: Site[] }
-interface Row extends ProbeResult { sector: string; name: string; host: string }
+interface Row extends ProbeResult { sector: string; name: string; host: string; lastKnown?: 'pq' | 'classical' | null }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITES = path.join(ROOT, 'data', 'sites.json');
 const LATEST = path.join(ROOT, 'data', 'latest.json');
 const HISTORY = path.join(ROOT, 'data', 'history.json');
+const CHANGES = path.join(ROOT, 'data', 'changes.json');
+const MAX_CHANGES = 1000;
 
 const CONCURRENCY = 6;
 // If this share of hosts cannot be reached, the problem is the machine running
@@ -101,12 +104,24 @@ async function main() {
     return;
   }
 
+  // The results this scan replaces. Unreachable rows carry the last status
+  // seen, so a site that drops out for a scan is not counted as a change.
+  const previous = readPreviousResults();
+  const results = carryLastKnown(previous, rows);
   const latest = {
     scannedAt,
     scanner: { node: process.version, openssl: process.versions.openssl },
-    results: rows,
+    results,
   };
   fs.writeFileSync(LATEST, JSON.stringify(latest, null, 2) + '\n');
+
+  const changes = diffScans(previous, results, scannedAt);
+  const log: Change[] = fs.existsSync(CHANGES) ? JSON.parse(fs.readFileSync(CHANGES, 'utf8')) : [];
+  log.push(...changes);
+  fs.writeFileSync(CHANGES, JSON.stringify(log.slice(-MAX_CHANGES), null, 2) + '\n');
+  console.log('');
+  if (changes.length === 0) console.log('No site changed.');
+  for (const c of changes) console.log(`${'changed'.padEnd(11)} ${c.host}  ${c.from} -> ${c.to}`);
 
   // One history entry per UTC day. A second scan on the same day replaces the first.
   const history: Array<typeof summary> = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
@@ -114,7 +129,14 @@ async function main() {
   const kept = history.filter((entry) => entry.date.slice(0, 10) !== day);
   kept.push(summary);
   fs.writeFileSync(HISTORY, JSON.stringify(kept, null, 2) + '\n');
-  console.log('\nWrote data/latest.json and data/history.json.');
+  console.log('\nWrote data/latest.json, data/history.json and data/changes.json.');
+}
+
+/** The results in data/latest.json before this scan overwrites it, or [] if there are none. */
+function readPreviousResults(): Row[] {
+  if (!fs.existsSync(LATEST)) return [];
+  const results = JSON.parse(fs.readFileSync(LATEST, 'utf8')).results;
+  return Array.isArray(results) ? results : [];
 }
 
 main().catch((err) => {

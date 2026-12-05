@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scanner/probe.test.ts scanner/host.test.ts src/lib/sources.test.ts",
+    "test": "node --test \"scanner/**/*.test.ts\" \"src/**/*.test.ts\"",
     "scan": "node scanner/scan.ts",
     "check": "node scanner/scan.ts --host"
   },
