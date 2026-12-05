@@ -47,6 +47,7 @@ jobs:
         AGENTS.md
         data/latest.json
         data/history.json
+        data/changes.json
       # Identifiers for Anthropic workload identity federation. Not secrets:
       # they name a rule that only accepts this repo's main branch.
       federation_rule_id: fdrl_01BYzomNbTTaHmo9DF23vyQR
