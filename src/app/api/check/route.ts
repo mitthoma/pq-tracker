@@ -29,7 +29,8 @@ export async function GET(request: Request) {
   try {
     const outcome = await check(new URL(request.url).searchParams.get('host'), {
       resolve: (host) => resolvePublic(host),
-      probe: (target) => probeHost(target),
+      // Shorter than the scanner's own limit, so a slow server cannot run this past maxDuration.
+      probe: (target) => probeHost(target, 4000),
       opensslVersion: process.versions.openssl,
       now: () => new Date(),
     });

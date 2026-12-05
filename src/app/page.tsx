@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CheckForm from './CheckForm';
 import Lattice3D from './Lattice3D';
 import { Cite, SourceList } from './Sources';
 import { describe, explainRefusal, formatScanTime, getSnapshot, trackedCount } from '@/lib/data';
@@ -58,6 +59,8 @@ export default function Home() {
           }))}
         />
       </div>
+
+      <CheckForm />
 
       {holdouts.length > 0 ? (
         <section className="block">

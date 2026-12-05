@@ -508,6 +508,26 @@ td:nth-child(2) { color: var(--ash); }
 .ex-cta .lede { margin: 0 0 18px; }
 .ex-cta p { margin: 0; }
 
+/* Check a site yourself */
+.check-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px; }
+.check-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--bone);
+  font: inherit;
+  font-size: 1rem;
+}
+.check-input::placeholder { color: var(--ash); }
+.check-input:focus-visible { outline-offset: 2px; border-color: var(--bone-2); }
+.check-out { display: flex; align-items: baseline; gap: 10px; min-height: 1.6em; margin: 16px 0 0; max-width: 70ch; color: var(--bone-2); }
+.check-out strong { color: var(--bone); font-weight: 600; overflow-wrap: anywhere; }
+.check-out .pip { transform: translateY(-1px); }
+
 /* Footnote numbers, and the list they point to */
 .cite { margin-left: 2px; font-size: 0.75rem; line-height: 0; white-space: nowrap; }
 .cite a {

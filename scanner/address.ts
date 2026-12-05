@@ -21,6 +21,8 @@ const IPV4_NOT_PUBLIC: Array<[string, number]> = [
 const IPV6_NOT_PUBLIC: Array<[string, number]> = [
   ['::', 128],
   ['::1', 128],
+  // IPv4-compatible addresses (::a.b.c.d), long obsolete. Nothing public lives here.
+  ['::', 96],
   ['64:ff9b::', 96],
   ['2001:db8::', 32],
   ['fc00::', 7],
