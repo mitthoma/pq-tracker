@@ -27,11 +27,12 @@ All four checks must pass before you push.
 2. One issue, one pull request. Do not commit, push or merge. Leave your changes in the working tree: the pipeline that started you commits them to a branch and opens the pull request, and a person decides whether to merge.
 3. Never edit `data/latest.json`, `data/history.json` or `data/changes.json`. A change to a result means a change to the scanner, with a test.
 4. Never change what a result is claimed to mean. The wording on the home page and in `/method` about what the scan does and does not show is the maintainer's to change.
-5. Any change in `scanner/` comes with a test under `scanner/` that fails without it, and the `test` script in `package.json` must run that file.
+5. Any change in `scanner/` comes with a test under `scanner/` that fails without it. `npm test` runs every `*.test.ts` file under `scanner/` and `src/`, so a new test file needs no change to `package.json`.
 6. No new dependency without a line in the pull request saying what it replaces and why writing it here was worse.
 7. Do not add tracking, analytics, or any request to a third party from the site.
 8. Do not touch `.github/workflows/` unless the issue says so.
 9. If the issue cannot be finished as written, stop and say why in a comment. A half-finished pull request is worse than none.
+10. A claim about the outside world (a date, a version number, what a standard or an agency says) needs a source in `src/lib/sources.ts`, cited where the claim is made. Only add a source you have opened and read. If you cannot open it, leave the claim out and say so in the pull request.
 
 ## Pull request text
 

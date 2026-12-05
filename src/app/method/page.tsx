@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import { HYBRID_GROUPS } from '../../../scanner/groups.ts';
 import { getSnapshot, trackedCount } from '@/lib/data';
 import { REPO_URL } from '@/lib/site';
+import type { SourceId } from '@/lib/sources';
+import { Cite, SourceList } from '../Sources';
+
+/** The sources this page cites, in the order they are numbered at the foot of it. */
+const METHOD_SOURCES: SourceId[] = ['rfc-10024', 'fips-203', 'nist-pqc-faq', 'nist-ir-8547', 'eo-14412', 'cloudflare-support'];
 
 export const metadata: Metadata = {
   title: 'How it works',
@@ -31,6 +36,7 @@ export default function Method() {
           Three TLS 1.3 attempts, each offering exactly one hybrid post-quantum method and nothing
           else: {HYBRID_GROUPS.join(', ')}. If the server completes any of them, it accepts
           post-quantum key exchange.
+          <Cite ids={['rfc-10024']} order={METHOD_SOURCES} />
         </li>
       </ol>
       <p>
@@ -44,10 +50,12 @@ export default function Method() {
         session. A hybrid method runs two exchanges together: a classical one, and ML-KEM, the
         post-quantum method NIST standardized as FIPS 203. The session key stays secret unless both
         are broken.
+        <Cite ids={['rfc-10024', 'fips-203', 'nist-pqc-faq']} order={METHOD_SOURCES} />
       </p>
       <p>
         Key exchange is the part to move first because of recorded traffic. Someone who stores an
         encrypted session today can decrypt it later if the key exchange is ever broken.
+        <Cite ids={['nist-ir-8547']} order={METHOD_SOURCES} />
       </p>
 
       <h2>The three results</h2>
@@ -76,6 +84,7 @@ export default function Method() {
         <li>
           <strong>Certificates are not tested.</strong> They rely on signature algorithms, which
           are a separate and later migration.
+          <Cite ids={['nist-ir-8547', 'eo-14412']} order={METHOD_SOURCES} />
         </li>
         <li>
           <strong>Nothing inside is tested.</strong> Not email, VPNs, databases or stored files.
@@ -106,7 +115,9 @@ export default function Method() {
         <code>{`git clone ${REPO_URL}\ncd pq-tracker\nnode scanner/scan.ts --host example.com`}</code>
       </pre>
       <p>
-        It needs Node 22.18 or newer, which ships with a version of OpenSSL that speaks ML-KEM.
+        It needs Node 22.20 or newer on the 22 line, or 24.5 or newer. Those ship with a version
+        of OpenSSL that speaks ML-KEM.
+        <Cite ids={['cloudflare-support']} order={METHOD_SOURCES} />
         {scanner ? ` The last scan ran on Node ${scanner.node.replace('v', '')} with OpenSSL ${scanner.openssl}.` : ''}
       </p>
 
@@ -115,6 +126,8 @@ export default function Method() {
         If a result here is wrong, <a href={`${REPO_URL}/issues/new`}>open an issue</a> with the
         address and what you see. Every scan is a commit, so the history of any result is public.
       </p>
+
+      <SourceList order={METHOD_SOURCES} />
     </article>
   );
 }
