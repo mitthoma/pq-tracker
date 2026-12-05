@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "date": "2026-12-05T18:51:37.130Z",
+    "total": 155,
+    "pq": 143,
+    "classical": 12,
+    "unreachable": 0,
+    "sectors": {
+      "banks": {
+        "total": 20,
+        "pq": 18
+      },
+      "crypto": {
+        "total": 19,
+        "pq": 19
+      },
+      "gov": {
+        "total": 20,
+        "pq": 19
+      },
+      "payments": {
+        "total": 16,
+        "pq": 15
+      },
+      "cloud": {
+        "total": 17,
+        "pq": 17
+      },
+      "ai": {
+        "total": 16,
+        "pq": 16
+      },
+      "health": {
+        "total": 16,
+        "pq": 13
+      },
+      "private": {
+        "total": 16,
+        "pq": 14
+      },
+      "supply": {
+        "total": 15,
+        "pq": 12
+      }
+    }
+  }
+]

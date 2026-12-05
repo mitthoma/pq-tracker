@@ -1,5 +1,1865 @@
 {
-  "scannedAt": null,
-  "scanner": null,
-  "results": []
+  "scannedAt": "2026-12-05T18:51:37.130Z",
+  "scanner": {
+    "node": "v24.22.3",
+    "openssl": "3.5.9"
+  },
+  "results": [
+    {
+      "sector": "banks",
+      "name": "JPMorgan Chase",
+      "host": "www.chase.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Bank of America",
+      "host": "www.bankofamerica.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Wells Fargo",
+      "host": "www.wellsfargo.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Citi",
+      "host": "www.citi.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION",
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "U.S. Bank",
+      "host": "www.usbank.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "PNC",
+      "host": "www.pnc.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Truist",
+      "host": "www.truist.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Capital One",
+      "host": "www.capitalone.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "TD Bank",
+      "host": "www.td.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Goldman Sachs",
+      "host": "www.goldmansachs.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Morgan Stanley",
+      "host": "www.morganstanley.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION",
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Charles Schwab",
+      "host": "www.schwab.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Fidelity",
+      "host": "www.fidelity.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "American Express",
+      "host": "www.americanexpress.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Ally",
+      "host": "www.ally.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Discover",
+      "host": "www.discover.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Citizens",
+      "host": "www.citizensbank.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Regions",
+      "host": "www.regions.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Huntington",
+      "host": "www.huntington.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "banks",
+      "name": "Fifth Third",
+      "host": "www.53.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Coinbase",
+      "host": "www.coinbase.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Kraken",
+      "host": "www.kraken.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Binance",
+      "host": "www.binance.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Binance.US",
+      "host": "www.binance.us",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Gemini",
+      "host": "www.gemini.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Crypto.com",
+      "host": "crypto.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "OKX",
+      "host": "www.okx.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Bybit",
+      "host": "www.bybit.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Bitstamp",
+      "host": "www.bitstamp.net",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "KuCoin",
+      "host": "www.kucoin.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Bitfinex",
+      "host": "www.bitfinex.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Robinhood",
+      "host": "robinhood.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Blockchain.com",
+      "host": "www.blockchain.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "MetaMask",
+      "host": "metamask.io",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Ledger",
+      "host": "www.ledger.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Trezor",
+      "host": "trezor.io",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "Uniswap",
+      "host": "uniswap.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "bitcoin.org",
+      "host": "bitcoin.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "crypto",
+      "name": "ethereum.org",
+      "host": "ethereum.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "NSA",
+      "host": "www.nsa.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "CISA",
+      "host": "www.cisa.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "NIST",
+      "host": "www.nist.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "White House",
+      "host": "www.whitehouse.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "IRS",
+      "host": "www.irs.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Social Security",
+      "host": "www.ssa.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Treasury",
+      "host": "home.treasury.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Department of Defense",
+      "host": "www.defense.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "State Department",
+      "host": "www.state.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Justice Department",
+      "host": "www.justice.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "FBI",
+      "host": "www.fbi.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "CIA",
+      "host": "www.cia.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Homeland Security",
+      "host": "www.dhs.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Veterans Affairs",
+      "host": "www.va.gov",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Login.gov",
+      "host": "login.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Medicare",
+      "host": "www.medicare.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "HealthCare.gov",
+      "host": "www.healthcare.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "SEC",
+      "host": "www.sec.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "Federal Reserve",
+      "host": "www.federalreserve.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "gov",
+      "name": "USA.gov",
+      "host": "www.usa.gov",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Visa",
+      "host": "usa.visa.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Mastercard",
+      "host": "www.mastercard.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "PayPal",
+      "host": "www.paypal.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Stripe",
+      "host": "stripe.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.3",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Square",
+      "host": "squareup.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Venmo",
+      "host": "venmo.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Cash App",
+      "host": "cash.app",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Zelle",
+      "host": "www.zellepay.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Wise",
+      "host": "wise.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Affirm",
+      "host": "www.affirm.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Klarna",
+      "host": "www.klarna.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Plaid",
+      "host": "plaid.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Adyen",
+      "host": "www.adyen.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Intuit",
+      "host": "www.intuit.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "SoFi",
+      "host": "www.sofi.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "payments",
+      "name": "Chime",
+      "host": "www.chime.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Google",
+      "host": "www.google.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Google Cloud",
+      "host": "cloud.google.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Apple",
+      "host": "www.apple.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Microsoft",
+      "host": "www.microsoft.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Azure",
+      "host": "azure.microsoft.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Amazon",
+      "host": "www.amazon.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "AWS",
+      "host": "aws.amazon.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Meta",
+      "host": "www.meta.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Facebook",
+      "host": "www.facebook.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Cloudflare",
+      "host": "www.cloudflare.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Akamai",
+      "host": "www.akamai.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Fastly",
+      "host": "www.fastly.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Oracle",
+      "host": "www.oracle.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "IBM",
+      "host": "www.ibm.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Salesforce",
+      "host": "www.salesforce.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "Vercel",
+      "host": "vercel.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "cloud",
+      "name": "DigitalOcean",
+      "host": "www.digitalocean.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Anthropic",
+      "host": "www.anthropic.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Claude",
+      "host": "claude.ai",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "OpenAI",
+      "host": "openai.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "ChatGPT",
+      "host": "chatgpt.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Gemini",
+      "host": "gemini.google.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "xAI",
+      "host": "x.ai",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Mistral",
+      "host": "mistral.ai",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Perplexity",
+      "host": "www.perplexity.ai",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Hugging Face",
+      "host": "huggingface.co",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Cohere",
+      "host": "cohere.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "DeepSeek",
+      "host": "www.deepseek.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Midjourney",
+      "host": "www.midjourney.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Cursor",
+      "host": "cursor.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Replicate",
+      "host": "replicate.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "Groq",
+      "host": "groq.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "ai",
+      "name": "NVIDIA",
+      "host": "www.nvidia.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Mayo Clinic",
+      "host": "www.mayoclinic.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Cleveland Clinic",
+      "host": "my.clevelandclinic.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Johns Hopkins Medicine",
+      "host": "www.hopkinsmedicine.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Kaiser Permanente",
+      "host": "healthy.kaiserpermanente.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Vanderbilt Health",
+      "host": "www.vumc.org",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION",
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Mount Sinai",
+      "host": "www.mountsinai.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "MD Anderson",
+      "host": "www.mdanderson.org",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "HCA Healthcare",
+      "host": "www.hcahealthcare.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "MyChart",
+      "host": "www.mychart.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "UnitedHealthcare",
+      "host": "www.uhc.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Anthem",
+      "host": "www.anthem.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Cigna",
+      "host": "www.cigna.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Aetna",
+      "host": "www.aetna.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Humana",
+      "host": "www.humana.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "CVS",
+      "host": "www.cvs.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "health",
+      "name": "Walgreens",
+      "host": "www.walgreens.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Signal",
+      "host": "signal.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "WhatsApp",
+      "host": "www.whatsapp.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Telegram",
+      "host": "telegram.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Proton",
+      "host": "proton.me",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Tuta",
+      "host": "tuta.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Gmail",
+      "host": "mail.google.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Outlook",
+      "host": "outlook.live.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.3",
+      "refusal": "ECONNRESET",
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "iCloud",
+      "host": "www.icloud.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "1Password",
+      "host": "1password.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Bitwarden",
+      "host": "bitwarden.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "LastPass",
+      "host": "www.lastpass.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Dashlane",
+      "host": "www.dashlane.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Dropbox",
+      "host": "www.dropbox.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Slack",
+      "host": "slack.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.3",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Zoom",
+      "host": "www.zoom.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "private",
+      "name": "Discord",
+      "host": "discord.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "GitHub",
+      "host": "github.com",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.3",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "GitLab",
+      "host": "gitlab.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Bitbucket",
+      "host": "bitbucket.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "npm",
+      "host": "www.npmjs.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "npm registry",
+      "host": "registry.npmjs.org",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION",
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "PyPI",
+      "host": "pypi.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "crates.io",
+      "host": "crates.io",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "RubyGems",
+      "host": "rubygems.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Maven Central",
+      "host": "repo1.maven.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "NuGet",
+      "host": "www.nuget.org",
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.3",
+      "refusal": "ECONNRESET",
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Packagist",
+      "host": "packagist.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Go module proxy",
+      "host": "proxy.golang.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Docker Hub",
+      "host": "hub.docker.com",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Let's Encrypt",
+      "host": "letsencrypt.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    },
+    {
+      "sector": "supply",
+      "name": "Debian",
+      "host": "www.debian.org",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
+      "error": null
+    }
+  ]
 }
