@@ -85,8 +85,20 @@ export function formatScanTime(iso: string): string {
   return `${formatted} UTC`;
 }
 
+/** Why a site landed in "classical only", in words a non-specialist can follow. */
+export function explainRefusal(row: Row): string {
+  const how = row.refusal ?? '';
+  if (row.protocol === 'TLSv1.2' || how.includes('PROTOCOL_VERSION')) {
+    return 'Does not offer TLS 1.3, which post-quantum key exchange requires';
+  }
+  if (how.includes('HANDSHAKE_FAILURE')) return 'Refused the post-quantum offer';
+  if (how === 'ECONNRESET') return 'Dropped the connection when offered post-quantum';
+  if (how === 'TIMEOUT') return 'Did not answer the post-quantum offer';
+  return 'No post-quantum key exchange completed';
+}
+
 export function describe(row: Row): string {
   if (row.status === 'pq') return `Accepts ${row.groups.join(', ')}`;
-  if (row.status === 'classical') return `Classical key exchange only, ${row.protocol?.replace('TLSv', 'TLS ')}`;
+  if (row.status === 'classical') return explainRefusal(row);
   return `Could not connect${row.error ? ` (${row.error})` : ''}`;
 }

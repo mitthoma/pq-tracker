@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Hanken_Grotesk, Martian_Mono } from 'next/font/google';
+import { Doto, Instrument_Sans } from 'next/font/google';
 import { REPO_URL, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-// Mono for anything a machine said: counts, hosts, key exchange names, the headline.
-// Sans for anything a person is meant to read at length.
-const mono = Martian_Mono({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-mono' });
-const sans = Hanken_Grotesk({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+// Doto draws every letter out of dots. On a page about lattice cryptography,
+// the numbers are made of the same thing as the picture.
+const dots = Doto({ subsets: ['latin'], display: 'swap', variable: '--font-dots' });
+const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 
 const DESCRIPTION =
   'Which banks, exchanges, agencies and tech companies accept a post-quantum key exchange on their public websites. Scanned daily, with the data in the open.';
@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SITE_NAME, description: DESCRIPTION },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#090c11' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#08080a' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${mono.variable} ${sans.variable}`}>
+    <html lang="en" className={`${dots.variable} ${sans.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="top">

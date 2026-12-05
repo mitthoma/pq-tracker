@@ -6,11 +6,11 @@ export const alt = SITE_NAME;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const BG = '#090c11';
-const LINE = '#2b3747';
-const INK = '#dfe6ef';
-const INK2 = '#94a1b4';
-const LIT = '#a3d3ff';
+const BG = '#08080a';
+const LINE = '#4a474f';
+const INK = '#ece8e1';
+const INK2 = '#8f8c86';
+const PEARL = ['#a4ebff', '#c9beff', '#ffd6e9', '#fff1c7'];
 
 // The picture a link to this site shows when shared: the sentence, and the
 // same lattice as the home page.
@@ -31,7 +31,7 @@ export default function Image() {
       <div style={{ width: '100%', height: '100%', display: 'flex', background: BG, color: INK, padding: 64 }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 560 }}>
           <div style={{ display: 'flex', alignItems: 'center', fontSize: 24, color: INK2 }}>
-            <div style={{ width: 14, height: 14, background: LIT, marginRight: 14 }} />
+            <div style={{ width: 14, height: 14, borderRadius: 7, background: PEARL[1], marginRight: 14 }} />
             {SITE_NAME}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', fontSize: 58, lineHeight: 1.12, letterSpacing: -1.5 }}>
@@ -44,21 +44,26 @@ export default function Image() {
         </div>
         {scanned ? (
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginLeft: 56 }}>
-            {snap.sectors.map((sector) => (
+            {snap.sectors.map((sector, si) => (
               <div key={sector.id} style={{ display: 'flex', alignItems: 'center', marginBottom: 14 }}>
                 <div style={{ display: 'flex', width: widestSector * (CELL + GAP) }}>
-                  {sector.rows.map((row) => (
-                    <div
-                      key={row.host}
-                      style={{
-                        width: CELL,
-                        height: CELL,
-                        marginRight: GAP,
-                        background: row.status === 'pq' ? LIT : 'transparent',
-                        border: `1px solid ${row.status === 'pq' ? LIT : LINE}`,
-                      }}
-                    />
-                  ))}
+                  {sector.rows.map((row, i) => {
+                    const lit = row.status === 'pq';
+                    const color = PEARL[(i + si) % PEARL.length];
+                    return (
+                      <div
+                        key={row.host}
+                        style={{
+                          width: CELL,
+                          height: CELL,
+                          marginRight: GAP,
+                          borderRadius: CELL / 2,
+                          background: lit ? color : 'transparent',
+                          border: `1.5px solid ${lit ? color : LINE}`,
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             ))}

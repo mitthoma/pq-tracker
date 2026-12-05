@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import Lattice from './Lattice';
-import SectorBlock from './SectorBlock';
-import { describe, formatScanTime, getSnapshot, trackedCount, widestSector } from '@/lib/data';
+import Lattice3D from './Lattice3D';
+import { describe, explainRefusal, formatScanTime, getSnapshot, trackedCount } from '@/lib/data';
 import { REPO_URL } from '@/lib/site';
 
 export default function Home() {
@@ -9,8 +8,8 @@ export default function Home() {
 
   if (!snap.scannedAt || snap.total === 0) {
     return (
-      <div className="wrap">
-        <h1 className="headline">No scan has run yet.</h1>
+      <div className="wrap empty">
+        <h1 className="plain-title">No scan has run yet.</h1>
         <p className="lede">
           {trackedCount} sites are on the list. Results appear here after the first scan finishes.
         </p>
@@ -18,50 +17,123 @@ export default function Home() {
     );
   }
 
+  const holdouts = snap.sectors.flatMap((sector) =>
+    sector.rows.filter((row) => row.status === 'classical').map((row) => ({ ...row, sectorName: sector.short })),
+  );
+
   return (
     <div className="wrap">
       <div className="hero">
-        <div>
-          <h1 className="headline">
-            {snap.pq} of {snap.total} tracked sites accept a{' '}
-            <span className="nowrap">post-quantum</span> key exchange.
+        <div className="hero-copy">
+          <h1 aria-label={`${snap.pq} of ${snap.total} tracked sites accept a post-quantum key exchange.`}>
+            <span className="count" aria-hidden="true">
+              {snap.pq}
+            </span>
+            <span className="claim" aria-hidden="true">
+              of {snap.total} tracked sites accept a <span className="nowrap">post-quantum</span> key exchange.
+            </span>
           </h1>
           <p className="lede">
             Each site was offered a secure connection that only works with post-quantum key
-            exchange. A lit mark accepted it.
+            exchange. Every point in the lattice is one site. The ones that shimmer said yes.
           </p>
-          <dl className="asked">
-            {snap.byGroup.map(({ group, accepted }) => (
-              <div key={group}>
-                <dt>{group}</dt>
-                <dd>{accepted} accepted</dd>
-              </div>
-            ))}
-          </dl>
           <p className="stamp">Last scan {formatScanTime(snap.scannedAt)}</p>
         </div>
-        <div>
-          <Lattice sectors={snap.sectors} columns={widestSector} />
-          <ul className="legend" aria-label="Legend">
-            <li><span className="cell is-pq" />Accepts</li>
-            <li><span className="cell is-classical" />Classical only</li>
-            <li><span className="cell is-unreachable" />Could not connect</li>
-          </ul>
-        </div>
+        <Lattice3D
+          layers={snap.sectors.map((sector) => ({
+            id: sector.id,
+            short: sector.short,
+            name: sector.name,
+            pq: sector.pq,
+            total: sector.total,
+            points: sector.rows.map((row) => ({ name: row.name, status: row.status })),
+          }))}
+        />
       </div>
 
-      <div className="sectors">
-        {snap.sectors.map((sector) => (
-          <SectorBlock
-            key={sector.id}
-            id={sector.id}
-            name={sector.name}
-            total={sector.total}
-            pq={sector.pq}
-            rows={sector.rows.map((row) => ({ ...row, detail: describe(row) }))}
-          />
-        ))}
-      </div>
+      {holdouts.length > 0 ? (
+        <section className="block">
+          <h2 className="block-title">
+            <b>{holdouts.length}</b> that did not
+          </h2>
+          <div className="table-scroll">
+            <table className="holdouts">
+              <thead>
+                <tr>
+                  <th scope="col">Organization</th>
+                  <th scope="col">Address tested</th>
+                  <th scope="col">What happened</th>
+                </tr>
+              </thead>
+              <tbody>
+                {holdouts.map((row) => (
+                  <tr key={row.host}>
+                    <th scope="row">
+                      {row.name}
+                      <span>{row.sectorName}</span>
+                    </th>
+                    <td>{row.host}</td>
+                    <td>{explainRefusal(row)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">
+            &ldquo;Did not&rdquo; is about this one address on this one day. It is not a
+            vulnerability report. <Link href="/method">What the scan can and cannot see</Link>
+          </p>
+        </section>
+      ) : null}
+
+      <section className="block">
+        <h2 className="block-title">Everyone, by sector</h2>
+        <ul className="legend" aria-label="Legend">
+          <li><span className="pip is-pq" />Accepts</li>
+          <li><span className="pip is-classical" />Classical only</li>
+          <li><span className="pip is-unreachable" />Could not connect</li>
+        </ul>
+        <div className="rolls">
+          {snap.sectors.map((sector) => (
+            <section key={sector.id} id={sector.id} className="roll">
+              <header>
+                <h3>{sector.name}</h3>
+                <p className="tally">
+                  {sector.pq}
+                  <i>/{sector.total}</i>
+                </p>
+              </header>
+              <ul>
+                {sector.rows.map((row) => (
+                  <li key={row.host} className={`is-${row.status}`} title={`${row.host}: ${describe(row)}`}>
+                    <span className={`pip is-${row.status}`} aria-hidden="true" />
+                    {row.name}
+                    <span className="sr">. {describe(row)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section className="block">
+        <h2 className="block-title">What they said yes to</h2>
+        <dl className="asked">
+          {snap.byGroup.map(({ group, accepted }) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>
+                <b>{accepted}</b> of {snap.total}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="fine">
+          Three key exchange methods were offered, one at a time. Each pairs a classical exchange
+          with ML-KEM, the post-quantum method NIST standardized.
+        </p>
+      </section>
 
       <details className="table-view">
         <summary>Show every result as a table</summary>
@@ -70,7 +142,7 @@ export default function Home() {
             <thead>
               <tr>
                 <th scope="col">Organization</th>
-                <th scope="col">Host tested</th>
+                <th scope="col">Address tested</th>
                 <th scope="col">Sector</th>
                 <th scope="col">Result</th>
               </tr>
@@ -89,7 +161,7 @@ export default function Home() {
             </tbody>
           </table>
         </div>
-        <p>
+        <p className="fine">
           The same data as JSON: <a href={`${REPO_URL}/blob/main/data/latest.json`}>data/latest.json</a>.
         </p>
       </details>
@@ -106,8 +178,7 @@ export default function Home() {
               It says nothing about their apps, internal systems, stored data or certificates.
             </li>
             <li>
-              &ldquo;Classical only&rdquo; is not a vulnerability report. It means the move has not
-              happened at that address yet.
+              Scans come from one place. A server can answer differently from somewhere else.
             </li>
           </ul>
           <p>

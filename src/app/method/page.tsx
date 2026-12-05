@@ -13,7 +13,7 @@ export default function Method() {
 
   return (
     <article className="wrap prose">
-      <h1 className="headline small">How it works</h1>
+      <h1 className="plain-title">How it works</h1>
 
       <h2>What a scan does</h2>
       <p>
