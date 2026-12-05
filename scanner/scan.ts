@@ -46,7 +46,7 @@ async function main() {
       const item = queue[index];
       rows[index] = { ...item, ...(await probeHost({ host: item.host })) };
       const r = rows[index];
-      console.log(`${r.status.padEnd(11)} ${r.host}${r.groups.length ? '  ' + r.groups.join(', ') : ''}${r.error ? '  ' + r.error : ''}`);
+      console.log(`${r.status.padEnd(11)} ${r.host}${r.groups.length ? '  ' + r.groups.join(', ') : ''}${r.refusal ? '  refused: ' + r.refusal : ''}${r.error ? '  ' + r.error : ''}`);
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
