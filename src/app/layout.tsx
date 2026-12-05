@@ -33,8 +33,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {SITE_NAME}
           </Link>
           <nav aria-label="Primary">
-            <Link href="/explained">Explained</Link>
-            <Link href="/method">How it works</Link>
+            <Link href="/explained">What is post-quantum?</Link>
+            <Link href="/method">How the scan works</Link>
             <a href={REPO_URL}>Code and data</a>
           </nav>
         </header>
