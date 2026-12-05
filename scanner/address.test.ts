@@ -183,3 +183,9 @@ test('resolvePublic: the family comes from the address, not from what the lookup
     family: 6,
   });
 });
+
+test('isPublicAddress: obsolete IPv4-compatible addresses are not public', () => {
+  for (const ip of ['::127.0.0.1', '::7f00:1', '::10.0.0.1', '::8.8.8.8']) {
+    assert.equal(isPublicAddress(ip), false, ip);
+  }
+});
