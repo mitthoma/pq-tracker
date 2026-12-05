@@ -1,6 +1,8 @@
 import sitesFile from '../../data/sites.json';
 import latestFile from '../../data/latest.json';
+import disputedFile from '../../data/disputed.json';
 import { HYBRID_GROUPS } from '../../scanner/groups.ts';
+import { applyDisputes, type Dispute } from './disputed.ts';
 
 export type Status = 'pq' | 'classical' | 'unreachable';
 
@@ -15,6 +17,8 @@ export interface Row {
   error: string | null;
   /** On an unreachable row: the last status seen when it did connect, or null. */
   lastKnown?: 'pq' | 'classical' | null;
+  /** Set when a second network saw this site accept. The row is then shown as having no clear answer. */
+  disputed?: string;
 }
 
 interface Latest {
@@ -48,7 +52,8 @@ const ORDER: Record<Status, number> = { pq: 0, classical: 1, unreachable: 2 };
 
 export function getSnapshot(): Snapshot {
   const latest = latestFile as unknown as Latest;
-  const rows = latest.results;
+  // A "no" that a second network contradicts is shown as no clear answer. See src/lib/disputed.ts.
+  const rows: Row[] = applyDisputes(latest.results, disputedFile as Dispute[]);
   const count = (list: Row[], status: Status) => list.filter((r) => r.status === status).length;
 
   const sectors = sitesFile.sectors.map((sector) => {
@@ -102,5 +107,6 @@ export function explainRefusal(row: Row): string {
 export function describe(row: Row): string {
   if (row.status === 'pq') return `Accepts ${row.groups.join(', ')}`;
   if (row.status === 'classical') return explainRefusal(row);
+  if (row.disputed) return `Answers differ by network. ${row.disputed}`;
   return `Could not connect${row.error ? ` (${row.error})` : ''}`;
 }

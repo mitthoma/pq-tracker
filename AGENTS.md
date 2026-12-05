@@ -6,6 +6,7 @@ This repo is a public tracker. People will read its results and repeat them. Bei
 
 - `scanner/` connects to each host in `data/sites.json` and records whether it accepts a hybrid post-quantum key exchange.
 - `data/latest.json`, `data/history.json` and `data/changes.json` are written by the scheduled scan job and by nothing else.
+- `data/disputed.json` is kept by hand by the maintainer. It lists sites where a second network contradicted the scan. Never edit it.
 - `src/` is a Next.js site that renders those files.
 
 ## Commands

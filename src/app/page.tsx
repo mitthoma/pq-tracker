@@ -99,7 +99,7 @@ export default function Home() {
         <ul className="legend" aria-label="Legend">
           <li><span className="pip is-pq" />Accepts</li>
           <li><span className="pip is-classical" />Classical only</li>
-          <li><span className="pip is-unreachable" />Could not connect</li>
+          <li><span className="pip is-unreachable" />No clear answer</li>
         </ul>
         <div className="rolls">
           {snap.sectors.map((sector) => (
