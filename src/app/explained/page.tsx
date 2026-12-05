@@ -3,7 +3,7 @@ import Explainer from './Explainer';
 import { getSnapshot } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Explained',
+  title: 'Post-quantum encryption, explained',
   description:
     'Post-quantum encryption without the math: how a secure connection starts, what changes, and what it means if you use the internet, run a business or write software.',
 };

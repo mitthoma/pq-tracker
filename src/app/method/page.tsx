@@ -9,7 +9,7 @@ import { Cite, SourceList } from '../Sources';
 const METHOD_SOURCES: SourceId[] = ['rfc-10024', 'fips-203', 'nist-pqc-faq', 'nist-ir-8547', 'eo-14412', 'cloudflare-support'];
 
 export const metadata: Metadata = {
-  title: 'How it works',
+  title: 'How the scan works',
   description: 'What the scan tests, what the three results mean, and what it cannot tell you.',
 };
 
@@ -18,7 +18,7 @@ export default function Method() {
 
   return (
     <article className="wrap prose">
-      <h1 className="plain-title">How it works</h1>
+      <h1 className="plain-title">How the scan works</h1>
 
       <h2>What a scan does</h2>
       <p>
