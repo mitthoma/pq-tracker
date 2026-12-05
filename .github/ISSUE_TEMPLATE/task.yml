@@ -1,0 +1,33 @@
+name: Task
+description: One piece of work with a clear finish line. Agents only pick up issues written this way.
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The change, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Who notices when this is done, and what they notice.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A checklist someone else could verify without asking you anything.
+      value: |
+        - [ ]
+        - [ ] `npm run lint`, `npm test`, `npm run build` and `npm run typecheck` pass
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Out of scope
+      description: What this issue must not touch.

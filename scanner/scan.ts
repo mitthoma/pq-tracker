@@ -1,0 +1,112 @@
+// Scans every host in data/sites.json and writes data/latest.json and
+// data/history.json.
+//
+//   node scanner/scan.ts                 scan everything, write the data files
+//   node scanner/scan.ts --dry           scan everything, write nothing
+//   node scanner/scan.ts --host a.com    check one host and print the result
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { probeHost, type ProbeResult } from './probe.ts';
+
+interface Site { name: string; host: string }
+interface Sector { id: string; name: string; sites: Site[] }
+interface Row extends ProbeResult { sector: string; name: string; host: string }
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SITES = path.join(ROOT, 'data', 'sites.json');
+const LATEST = path.join(ROOT, 'data', 'latest.json');
+const HISTORY = path.join(ROOT, 'data', 'history.json');
+
+const CONCURRENCY = 6;
+// If this share of hosts cannot be reached, the problem is the machine running
+// the scan, not the hosts. Keep the previous data instead of publishing that.
+const MAX_UNREACHABLE_SHARE = 0.25;
+
+const args = process.argv.slice(2);
+const dry = args.includes('--dry');
+const hostFlag = args.indexOf('--host');
+
+async function main() {
+  if (hostFlag !== -1) {
+    const host = args[hostFlag + 1];
+    if (!host) throw new Error('Usage: node scanner/scan.ts --host example.com');
+    console.log(JSON.stringify({ host, ...(await probeHost({ host })) }, null, 2));
+    return;
+  }
+
+  const sectors: Sector[] = JSON.parse(fs.readFileSync(SITES, 'utf8')).sectors;
+  const queue = sectors.flatMap((sector) => sector.sites.map((site) => ({ sector: sector.id, ...site })));
+  const rows: Row[] = new Array(queue.length);
+
+  let next = 0;
+  async function worker() {
+    while (next < queue.length) {
+      const index = next++;
+      const item = queue[index];
+      rows[index] = { ...item, ...(await probeHost({ host: item.host })) };
+      const r = rows[index];
+      console.log(`${r.status.padEnd(11)} ${r.host}${r.groups.length ? '  ' + r.groups.join(', ') : ''}${r.error ? '  ' + r.error : ''}`);
+    }
+  }
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+  const count = (list: Row[], status: string) => list.filter((r) => r.status === status).length;
+  const scannedAt = new Date().toISOString();
+  const summary = {
+    date: scannedAt,
+    total: rows.length,
+    pq: count(rows, 'pq'),
+    classical: count(rows, 'classical'),
+    unreachable: count(rows, 'unreachable'),
+    sectors: Object.fromEntries(
+      sectors.map((s) => {
+        const mine = rows.filter((r) => r.sector === s.id);
+        return [s.id, { total: mine.length, pq: count(mine, 'pq') }];
+      }),
+    ),
+  };
+
+  const lines = [
+    `Scanned ${summary.total} hosts at ${scannedAt}`,
+    `  accept a hybrid post-quantum key exchange: ${summary.pq}`,
+    `  classical only: ${summary.classical}`,
+    `  could not connect: ${summary.unreachable}`,
+    '',
+    ...sectors.map((s) => `  ${s.name}: ${summary.sectors[s.id].pq} of ${summary.sectors[s.id].total}`),
+  ];
+  console.log('\n' + lines.join('\n'));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '```\n' + lines.join('\n') + '\n```\n');
+  }
+
+  if (summary.unreachable / summary.total > MAX_UNREACHABLE_SHARE) {
+    console.error(`\nRefusing to write: ${summary.unreachable} of ${summary.total} hosts were unreachable. That points at this machine's network, not at them.`);
+    process.exit(1);
+  }
+  if (dry) {
+    fs.writeFileSync(path.join(ROOT, 'scan-result.json'), JSON.stringify({ scannedAt, results: rows }, null, 2) + '\n');
+    console.log('\nDry run. Wrote scan-result.json only.');
+    return;
+  }
+
+  const latest = {
+    scannedAt,
+    scanner: { node: process.version, openssl: process.versions.openssl },
+    results: rows,
+  };
+  fs.writeFileSync(LATEST, JSON.stringify(latest, null, 2) + '\n');
+
+  // One history entry per UTC day. A second scan on the same day replaces the first.
+  const history: Array<typeof summary> = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
+  const day = scannedAt.slice(0, 10);
+  const kept = history.filter((entry) => entry.date.slice(0, 10) !== day);
+  kept.push(summary);
+  fs.writeFileSync(HISTORY, JSON.stringify(kept, null, 2) + '\n');
+  console.log('\nWrote data/latest.json and data/history.json.');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
