@@ -1,0 +1,64 @@
+name: Scan
+
+# Daily: scan every host and commit the results to main.
+# On a pull request that touches the scanner or the list: scan, show the
+# numbers, and write nothing.
+
+on:
+  schedule:
+    - cron: "23 9 * * *" # 09:23 UTC every day
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scanner/**"
+      - "data/sites.json"
+      - ".github/workflows/scan.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Scan (dry run)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scanner/scan.ts --dry
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-result
+          path: scan-result.json
+          retention-days: 7
+
+  publish:
+    name: Scan and commit
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # the only job that can write, and it never runs on a pull request
+    concurrency:
+      group: scan-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scanner/scan.ts
+      - name: Commit results
+        run: |
+          git config user.name "pq-tracker scan"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/history.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last scan."
+            exit 0
+          fi
+          git commit -m "Scan $(date -u +%Y-%m-%d)"
+          git push

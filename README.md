@@ -1,1 +1,53 @@
 # pq-tracker
+
+Which organizations accept a post-quantum key exchange on their public websites. Scanned once a day. Every result is a commit in this repo.
+
+## What it does
+
+For each address in [`data/sites.json`](data/sites.json), the scanner opens a TLS 1.3 connection that offers one hybrid post-quantum key exchange method and nothing else. If the server completes the handshake, it accepts that method. It tries three methods: `X25519MLKEM768`, `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`.
+
+It also makes one ordinary connection first, so a server that says no can be told apart from a server that is down.
+
+No web request is sent. The scanner finishes the handshake and hangs up.
+
+## What it does not do
+
+- It tests one address per organization. Their login page, app and API may differ.
+- That address is often a content delivery network. What happens behind it is not visible from outside.
+- It does not test certificates, email, VPNs or anything internal.
+- It runs from one place, GitHub's hosted runners, which sit inside Microsoft's network. A server can answer differently from elsewhere. Check from your own connection before quoting a result.
+
+So this shows who has started moving at the front door. It does not show who is safe, and it should not be quoted as if it did.
+
+## Bigger pictures than this one
+
+This is a short list of named organizations, checked daily. For the view across millions of sites, see [Cloudflare Radar](https://radar.cloudflare.com/post-quantum) and F5 Labs' yearly [State of PQC on the Web](https://www.f5.com/labs/articles/2026-state-of-pqc-on-the-web).
+
+## Run it
+
+Needs Node 22.18 or newer. Older versions ship an OpenSSL that cannot speak ML-KEM.
+
+```bash
+node scanner/scan.ts --host example.com   # check one address, or several
+node scanner/scan.ts --dry                # scan the whole list, write nothing
+
+npm ci
+npm test         # scanner tests against local TLS servers
+npm run dev      # the site, on http://localhost:3000
+```
+
+## How the data gets here
+
+[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json` and `data/history.json`. The site rebuilds from those two files. There is no database.
+
+If more than a quarter of the list is unreachable, the scan refuses to write anything. That many failures means the runner had a bad day, not the internet.
+
+## Changing the list
+
+The list is picked by hand and it is not complete. To add or fix an address, [open an issue](../../issues/new) with the organization and the address people type to reach it.
+
+## Who writes the code
+
+Agents write most of it, through pull requests I review and merge. The rules they work under are in [`AGENTS.md`](AGENTS.md). What they get right and wrong is tracked in [nightshift](https://github.com/mitthoma/nightshift).
+
+Mitchell Thomas

@@ -1,0 +1,30 @@
+{
+  "name": "pq-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scanner/probe.test.ts",
+    "scan": "node scanner/scan.ts",
+    "check": "node scanner/scan.ts --host"
+  },
+  "dependencies": {
+    "next": "15.5.28",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "15.5.28",
+    "typescript": "^5"
+  }
+}
