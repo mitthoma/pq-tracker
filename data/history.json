@@ -1,46 +1,58 @@
 [
   {
-    "date": "2026-12-05T18:51:37.130Z",
-    "total": 155,
-    "pq": 143,
-    "classical": 12,
+    "date": "2026-12-05T21:29:39.119Z",
+    "total": 492,
+    "pq": 436,
+    "classical": 56,
     "unreachable": 0,
     "sectors": {
       "banks": {
-        "total": 20,
-        "pq": 18
+        "total": 54,
+        "pq": 52
       },
       "crypto": {
-        "total": 19,
-        "pq": 19
+        "total": 26,
+        "pq": 26
       },
       "gov": {
-        "total": 20,
-        "pq": 19
+        "total": 63,
+        "pq": 61
+      },
+      "states": {
+        "total": 50,
+        "pq": 34
       },
       "payments": {
-        "total": 16,
-        "pq": 15
+        "total": 38,
+        "pq": 37
       },
       "cloud": {
-        "total": 17,
-        "pq": 17
+        "total": 56,
+        "pq": 53
       },
       "ai": {
-        "total": 16,
-        "pq": 16
+        "total": 22,
+        "pq": 22
       },
       "health": {
-        "total": 16,
-        "pq": 13
+        "total": 48,
+        "pq": 35
       },
       "private": {
-        "total": 16,
-        "pq": 14
+        "total": 27,
+        "pq": 24
       },
       "supply": {
-        "total": 15,
-        "pq": 12
+        "total": 39,
+        "pq": 32
+      },
+      "universities": {
+        "total": 31,
+        "pq": 22
+      },
+      "everyday": {
+        "total": 38,
+        "pq": 38
       }
     }
   }
