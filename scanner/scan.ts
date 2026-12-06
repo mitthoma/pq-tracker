@@ -10,6 +10,7 @@ import path from 'node:path';
 import { probeHost, type ProbeResult } from './probe.ts';
 import { normalizeHost } from './host.ts';
 import { carryLastKnown, diffScans, type Change } from './changes.ts';
+import { countReasons } from './summary.ts';
 
 interface Site { name: string; host: string }
 interface Sector { id: string; name: string; sites: Site[] }
@@ -73,6 +74,7 @@ async function main() {
     pq: count(rows, 'pq'),
     classical: count(rows, 'classical'),
     unreachable: count(rows, 'unreachable'),
+    reasons: countReasons(rows),
     sectors: Object.fromEntries(
       sectors.map((s) => {
         const mine = rows.filter((r) => r.sector === s.id);
@@ -124,7 +126,8 @@ async function main() {
   for (const c of changes) console.log(`${'changed'.padEnd(11)} ${c.host}  ${c.from} -> ${c.to}`);
 
   // One history entry per UTC day. A second scan on the same day replaces the first.
-  const history: Array<typeof summary> = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
+  // Entries written before reasons were recorded do not have the field.
+  const history: Array<Omit<typeof summary, 'reasons'> & Partial<Pick<typeof summary, 'reasons'>>> =JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
   const day = scannedAt.slice(0, 10);
   const kept = history.filter((entry) => entry.date.slice(0, 10) !== day);
   kept.push(summary);
