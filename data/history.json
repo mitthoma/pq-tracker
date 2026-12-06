@@ -55,5 +55,69 @@
         "pq": 38
       }
     }
+  },
+  {
+    "date": "2026-12-06T16:49:43.772Z",
+    "total": 492,
+    "pq": 436,
+    "classical": 56,
+    "unreachable": 0,
+    "reasons": {
+      "tls12": 26,
+      "refused": 23,
+      "dropped": 7,
+      "timeout": 0,
+      "other": 0
+    },
+    "sectors": {
+      "banks": {
+        "total": 54,
+        "pq": 52
+      },
+      "crypto": {
+        "total": 26,
+        "pq": 26
+      },
+      "gov": {
+        "total": 63,
+        "pq": 61
+      },
+      "states": {
+        "total": 50,
+        "pq": 34
+      },
+      "payments": {
+        "total": 38,
+        "pq": 37
+      },
+      "cloud": {
+        "total": 56,
+        "pq": 53
+      },
+      "ai": {
+        "total": 22,
+        "pq": 22
+      },
+      "health": {
+        "total": 48,
+        "pq": 35
+      },
+      "private": {
+        "total": 27,
+        "pq": 24
+      },
+      "supply": {
+        "total": 39,
+        "pq": 32
+      },
+      "universities": {
+        "total": 31,
+        "pq": 22
+      },
+      "everyday": {
+        "total": 38,
+        "pq": 38
+      }
+    }
   }
 ]
