@@ -57,13 +57,13 @@
     }
   },
   {
-    "date": "2026-12-06T16:49:43.772Z",
+    "date": "2026-12-06T18:01:01.562Z",
     "total": 492,
     "pq": 436,
-    "classical": 56,
-    "unreachable": 0,
+    "classical": 55,
+    "unreachable": 1,
     "reasons": {
-      "tls12": 26,
+      "tls12": 25,
       "refused": 23,
       "dropped": 7,
       "timeout": 0,
