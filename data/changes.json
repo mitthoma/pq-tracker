@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "date": "2026-12-07T23:01:34.259Z",
+    "sector": "supply",
+    "name": "npm registry",
+    "host": "registry.npmjs.org",
+    "from": "classical",
+    "to": "pq"
+  }
+]
