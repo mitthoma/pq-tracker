@@ -6,5 +6,21 @@
     "host": "registry.npmjs.org",
     "from": "classical",
     "to": "pq"
+  },
+  {
+    "date": "2026-12-08T21:30:04.677Z",
+    "sector": "states",
+    "name": "Tennessee",
+    "host": "www.tn.gov",
+    "from": "classical",
+    "to": "pq"
+  },
+  {
+    "date": "2026-12-08T21:30:04.677Z",
+    "sector": "cloud",
+    "name": "Wikipedia",
+    "host": "www.wikipedia.org",
+    "from": "classical",
+    "to": "pq"
   }
 ]
