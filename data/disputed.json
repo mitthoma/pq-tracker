@@ -4,6 +4,6 @@
     "seen": "pq",
     "from": "a laptop connected through a VPN exit in New York City",
     "date": "2026-12-05",
-    "note": "Its answer changes with the day and the network asking. A laptop on a New York City VPN saw it accept all three methods on December 5, 2026. The daily scan saw it accept on December 8 and answer with TLS 1.2 only on December 10. This site's own checker, on a different network, saw it accept on December 12."
+    "note": "Its answer changes from one request to the next. On December 12, 2026, this site's own checker asked ten times in one minute: six answers were TLS 1.2 only and four accepted all three methods. The daily scan saw it accept on December 8 and answer with TLS 1.2 only on December 10. A laptop on a New York City VPN saw it accept on December 5."
   }
 ]
