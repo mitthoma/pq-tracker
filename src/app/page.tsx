@@ -2,12 +2,22 @@ import Link from 'next/link';
 import CheckForm from './CheckForm';
 import Lattice3D from './Lattice3D';
 import { Cite, SourceList } from './Sources';
-import { describe, explainRefusal, formatScanTime, getSnapshot, trackedCount } from '@/lib/data';
+import { describe, explainRefusal, formatDay, formatScanTime, getMovement, getSnapshot, trackedCount } from '@/lib/data';
+import { reasonFor, type Reason } from '../../scanner/summary.ts';
 import { REPO_URL } from '@/lib/site';
 import type { SourceId } from '@/lib/sources';
 
 /** The sources this page cites, in the order they are numbered at the foot of it. */
 const HOME_SOURCES: SourceId[] = ['rfc-10024', 'fips-203', 'nsa-advisory', 'joint-statement'];
+
+/** Why a site said no, as the end of a sentence that starts with a count. The same reasons as the table, in the same words. */
+const WHY: Array<[Reason, string]> = [
+  ['tls12', 'do not offer TLS 1.3, which post-quantum key exchange requires'],
+  ['refused', 'refused the post-quantum offer'],
+  ['dropped', 'dropped the connection when offered post-quantum'],
+  ['timeout', 'did not answer the post-quantum offer'],
+  ['other', 'completed no post-quantum key exchange'],
+];
 
 export default function Home() {
   const snap = getSnapshot();
@@ -26,6 +36,10 @@ export default function Home() {
   const holdouts = snap.sectors.flatMap((sector) =>
     sector.rows.filter((row) => row.status === 'classical').map((row) => ({ ...row, sectorName: sector.short })),
   );
+  const why = WHY.map(([reason, words]) => ({ reason, words, count: holdouts.filter((row) => reasonFor(row) === reason).length })).filter((w) => w.count > 0);
+  const moves = getMovement();
+  const gained = moves.switched.filter((s) => s.to === 'pq').length;
+  const said = (to: 'pq' | 'classical') => (to === 'pq' ? 'accepted' : 'did not');
 
   return (
     <div className="wrap">
@@ -60,6 +74,59 @@ export default function Home() {
         />
       </div>
 
+      {moves.trend ? (
+        <section className="block moves" aria-labelledby="moves-title">
+          <h2 className="block-title" id="moves-title">
+            {gained > 0 ? (
+              <>
+                <b>{gained}</b> switched to post-quantum since {formatDay(moves.trend.from.date)}
+              </>
+            ) : (
+              <>No site has switched to post-quantum since {formatDay(moves.trend.from.date)}</>
+            )}
+          </h2>
+          <p className="moves-trend">
+            {moves.trend.from.pq} of {moves.trend.from.total} accepted on {formatDay(moves.trend.from.date)}. {moves.trend.to.pq} did in the latest scan.
+          </p>
+          {moves.switched.length > 0 ? (
+            <ul className="moves-list">
+              {moves.switched.map((s) => (
+                <li key={s.host}>
+                  <span className={`pip is-${s.to}`} aria-hidden="true" />
+                  <strong>{s.name}</strong>
+                  <span className="moves-host">{s.host}</span>
+                  <span className="moves-when">
+                    {s.to === 'pq' ? 'Accepts' : 'Stopped accepting'} as of {formatDay(s.date)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {moves.wavering.length > 0 ? (
+            <>
+              <h3 className="moves-sub">Back and forth, so not counted</h3>
+              <ul className="moves-list">
+                {moves.wavering.map((w) => (
+                  <li key={w.host}>
+                    <span className="pip is-unreachable" aria-hidden="true" />
+                    <strong>{w.name}</strong>
+                    <span className="moves-host">{w.host}</span>
+                    <span className="moves-when">
+                      {w.steps.map((step, i) => `${i === 0 ? said(step.to).replace(/^./, (c) => c.toUpperCase()) : said(step.to)} on ${formatDay(step.date)}`).join(', ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <p className="fine">
+            A switch is dated by the first daily scan that saw it. A site that flips is answering differently by day or by
+            network, which is not a switch. The full record is in{' '}
+            <a href={`${REPO_URL}/blob/main/data/changes.json`}>data/changes.json</a>.
+          </p>
+        </section>
+      ) : null}
+
       <CheckForm />
 
       {holdouts.length > 0 ? (
@@ -67,6 +134,16 @@ export default function Home() {
           <h2 className="block-title">
             <b>{holdouts.length}</b> that did not
           </h2>
+          <dl className="asked why">
+            {why.map((w) => (
+              <div key={w.reason}>
+                <dt>{w.words}</dt>
+                <dd>
+                  <b>{w.count}</b> of {holdouts.length}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <div className="table-scroll">
             <table className="holdouts">
               <thead>
