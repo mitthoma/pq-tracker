@@ -12,11 +12,20 @@ test('a disputed no is no longer published as a no, and carries the note', () =>
   assert.equal(out.disputed, dispute.note);
 });
 
-test('a dispute never changes a yes, an unreachable result, or another host', () => {
+test('a dispute does nothing while the scan agrees with it, to an unreachable result, or to another host', () => {
   const rows = [row('a.example', 'pq'), row('a.example', 'unreachable'), row('b.example', 'classical')];
   const out = applyDisputes(rows, [dispute]);
   assert.deepEqual(out.map((r) => r.status), ['pq', 'unreachable', 'classical']);
   assert.ok(out.every((r) => r.disputed === undefined));
+});
+
+test('a disputed yes is no longer published as a yes either', () => {
+  const refused: Dispute = { ...dispute, seen: 'classical', note: 'Refused from a second network.' };
+  const [yes, no] = applyDisputes([row('a.example', 'pq'), row('a.example', 'classical')], [refused]);
+  assert.equal(yes.status, 'unreachable');
+  assert.equal(yes.disputed, refused.note);
+  assert.equal(no.status, 'classical', 'the scan and the second network agree, so the no stands');
+  assert.equal(no.disputed, undefined);
 });
 
 test('the input rows are left untouched', () => {
@@ -32,7 +41,7 @@ test('data/disputed.json is well formed and names only tracked hosts', () => {
   assert.equal(new Set(disputes.map((d) => d.host)).size, disputes.length, 'a host is listed twice');
   for (const d of disputes) {
     assert.ok(tracked.has(d.host), `${d.host} is not a tracked host`);
-    assert.equal(d.seen, 'pq');
+    assert.ok(d.seen === 'pq' || d.seen === 'classical');
     assert.match(d.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(d.from.length > 3 && d.note.length > 20);
   }

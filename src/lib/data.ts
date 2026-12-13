@@ -58,7 +58,7 @@ const ORDER: Record<Status, number> = { pq: 0, classical: 1, unreachable: 2 };
 
 export function getSnapshot(): Snapshot {
   const latest = latestFile as unknown as Latest;
-  // A "no" that a second network contradicts is shown as no clear answer. See src/lib/disputed.ts.
+  // A result that a second network contradicts is shown as no clear answer. See src/lib/disputed.ts.
   const rows: Row[] = applyDisputes(latest.results, disputedFile as Dispute[]);
   const count = (list: Row[], status: Status) => list.filter((r) => r.status === status).length;
 
