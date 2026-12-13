@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-12T02:37:50.945Z",
+  "scannedAt": "2026-12-13T01:19:18.867Z",
   "scanner": {
     "node": "v24.22.3",
     "openssl": "3.5.9"
@@ -2226,12 +2226,11 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "ECONNRESET",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "states",
@@ -2849,7 +2848,8 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768"
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
@@ -4272,13 +4272,12 @@
       "sector": "health",
       "name": "Tenet Healthcare",
       "host": "www.tenethealth.com",
-      "status": "pq",
-      "groups": [
-        "X25519MLKEM768"
-      ],
-      "protocol": "TLSv1.3",
+      "status": "unreachable",
+      "groups": [],
+      "protocol": null,
       "refusal": null,
-      "error": null
+      "error": "ENOTFOUND",
+      "lastKnown": "pq"
     },
     {
       "sector": "private",
@@ -4439,10 +4438,13 @@
       "sector": "private",
       "name": "Slack",
       "host": "slack.com",
-      "status": "classical",
-      "groups": [],
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
       "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "refusal": null,
       "error": null
     },
     {
