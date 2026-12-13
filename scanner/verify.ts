@@ -111,27 +111,68 @@ const COMMON_WORDS = new Set([
   'office',
   'center',
   'services',
+  'first',
+  'united',
+  'american',
+  'community',
+  'citizens',
+  'trust',
+  'union',
+  'general',
+  'city',
+  'county',
+  'capital',
+  'financial',
+  'insurance',
+  'energy',
+  'medical',
+  'hospital',
+  'college',
+  'school',
+  'systems',
+  'international',
+  'global',
+  'company',
+  'corporation',
+  'credit',
+  'savings',
+  'mutual',
 ]);
 
 function squash(text: string): string {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
 
-function nameAppears(name: string, title: string | null, finalHost: string): boolean {
-  const haystacks = [squash(title ?? ''), squash(finalHost)];
-  const words = name
+function splitWords(text: string): string[] {
+  return text
+    .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
-    .map(squash)
-    .filter((word) => word.length >= 4 && !COMMON_WORDS.has(word));
+    .filter((word) => word !== '');
+}
+
+function nameAppears(name: string, title: string | null, finalHost: string, status: number | null): boolean {
+  // The whole name, squashed, anywhere in the squashed title or host. Checked first and wins.
   // An empty needle would match anything, so a name with no letters or digits never appears.
-  const needles = [squash(name), ...words].filter((needle) => needle !== '');
-  return needles.some((needle) => haystacks.some((haystack) => haystack.includes(needle)));
+  const whole = squash(name);
+  if (whole !== '' && [squash(title ?? ''), squash(finalHost)].some((haystack) => haystack.includes(whole))) {
+    return true;
+  }
+
+  // A single word of a name of more than one word counts only when it matches
+  // a whole host label, or a whole title word on a 2xx page.
+  const words = splitWords(name);
+  if (words.length < 2) return false;
+  const labels = new Set(finalHost.toLowerCase().split('.'));
+  const titleWords = status !== null && status >= 200 && status <= 299 ? new Set(splitWords(title ?? '')) : new Set();
+  return words
+    .filter((word) => word.length >= 4 && !COMMON_WORDS.has(word))
+    .some((word) => labels.has(word) || titleWords.has(word));
 }
 
 export function verdict(name: string, evidence: Evidence): 'ok' | 'moved' | 'review' {
   if (evidence.finalHost === null) return 'review';
   if (registrableDomain(evidence.finalHost) !== registrableDomain(evidence.host)) return 'moved';
-  return nameAppears(name, evidence.title, evidence.finalHost) ? 'ok' : 'review';
+  return nameAppears(name, evidence.title, evidence.finalHost, evidence.status) ? 'ok' : 'review';
 }
 
 const USER_AGENT = 'pq-tracker-verify (+https://github.com/mitthoma/pq-tracker)';
