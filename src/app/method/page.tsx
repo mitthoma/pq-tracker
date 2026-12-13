@@ -95,7 +95,7 @@ export default function Method() {
           sit inside Microsoft&rsquo;s network. A server can answer differently depending on where
           the connection comes from, and that applies most to services Microsoft itself runs. Check
           from your own connection before quoting a result. Where someone has, and got a different
-          answer, the site is shown as having no clear answer and is not counted as a no. Those
+          answer, the site is shown as having no clear answer and is not counted as a yes or a no. Those
           cases are listed in{' '}
           <a href={`${REPO_URL}/blob/main/data/disputed.json`}>one file</a>, with what the second
           network saw.
