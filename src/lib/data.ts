@@ -1,9 +1,12 @@
 import sitesFile from '../../data/sites.json';
 import latestFile from '../../data/latest.json';
 import disputedFile from '../../data/disputed.json';
+import changesFile from '../../data/changes.json';
+import historyFile from '../../data/history.json';
 import { HYBRID_GROUPS } from '../../scanner/groups.ts';
 import { applyDisputes, type Dispute } from './disputed.ts';
 import { explainRefusal } from './refusal.ts';
+import { sortChanges, trend, type Change, type Day } from './switches.ts';
 
 export { explainRefusal };
 
@@ -93,6 +96,19 @@ export function formatScanTime(iso: string): string {
     timeZone: 'UTC',
   }).format(new Date(iso));
   return `${formatted} UTC`;
+}
+
+/** A day, written out: "December 8". The year is added only when it is not the year of the latest scan. */
+export function formatDay(iso: string): string {
+  const latest = (latestFile as unknown as Latest).scannedAt ?? iso;
+  const sameYear = latest.slice(0, 4) === iso.slice(0, 4);
+  return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: sameYear ? undefined : 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+}
+
+/** Who has switched since tracking began, who keeps flipping, and how the count has moved. */
+export function getMovement() {
+  const disputed = (disputedFile as Dispute[]).map((d) => d.host);
+  return { ...sortChanges(changesFile as Change[], disputed), trend: trend(historyFile as Day[]) };
 }
 
 export function describe(row: Row): string {
