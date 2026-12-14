@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-13T01:19:18.867Z",
+  "scannedAt": "2026-12-14T01:07:38.604Z",
   "scanner": {
     "node": "v24.22.3",
     "openssl": "3.5.9"
@@ -2226,11 +2226,12 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "ECONNRESET",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -4272,12 +4273,13 @@
       "sector": "health",
       "name": "Tenet Healthcare",
       "host": "www.tenethealth.com",
-      "status": "unreachable",
-      "groups": [],
-      "protocol": null,
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
+      "protocol": "TLSv1.3",
       "refusal": null,
-      "error": "ENOTFOUND",
-      "lastKnown": "pq"
+      "error": null
     },
     {
       "sector": "private",
