@@ -74,6 +74,40 @@ test('common words in the name do not count as a match', async () => {
   assert.equal(verdict('First National Bank', evidence), 'review');
 });
 
+/** Evidence for a single answer, no redirects. */
+function seen(host: string, status: number, title: string | null): Parameters<typeof verdict>[1] {
+  return { host, finalHost: host, status, title, hops: 0 };
+}
+
+test('a shared word inside a longer host label does not pass another organization', () => {
+  assert.equal(verdict('First National Bank', seen('www.firsthorizon.com', 403, 'Access Denied')), 'review');
+  assert.equal(verdict('First National Bank', seen('www.firsthorizon.com', 200, 'First Horizon Bank')), 'review');
+});
+
+test('the whole name, a whole host label or a whole title word on a 2xx page is ok', () => {
+  assert.equal(verdict('Bank of America', seen('www.bankofamerica.com', 403, 'Access Denied')), 'ok');
+  assert.equal(verdict('npm registry', seen('registry.npmjs.org', 200, null)), 'ok');
+  assert.equal(
+    verdict('Idaho', seen('idaho.gov', 200, 'Home | Official Website for the State of Idaho')),
+    'ok',
+  );
+  assert.equal(verdict('Tennessee', seen('www.tn.gov', 200, 'Tennessee State Government - TN.gov')), 'ok');
+  assert.equal(verdict('MIT', seen('web.mit.edu', 200, null)), 'ok');
+  assert.equal(verdict('Idaho Power Co', seen('www.example.com', 200, 'Idaho.gov | The Official Website')), 'ok');
+});
+
+test('the whole name wins for a one-word name whatever the status', () => {
+  assert.equal(verdict('Tennessee', seen('www.tn.gov', 403, 'Tennessee State Government')), 'ok');
+});
+
+test('a single word in the title of a page that is not 2xx does not count', () => {
+  assert.equal(verdict('State of Tennessee', seen('www.tn.gov', 403, 'Tennessee State Government')), 'review');
+});
+
+test('a single word that is only part of a longer title word does not count', () => {
+  assert.equal(verdict('Horizon Health', seen('www.example.com', 200, 'Firsthorizon')), 'review');
+});
+
 test('a redirect off https: stops and keeps the redirect', async () => {
   const fetcher = fake({ 'https://a.example.com/': { status: 302, location: 'http://a.example.com/' } });
   const evidence = await gather('a.example.com', fetcher);
