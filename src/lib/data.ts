@@ -5,7 +5,9 @@ import changesFile from '../../data/changes.json';
 import historyFile from '../../data/history.json';
 import { HYBRID_GROUPS } from '../../scanner/groups.ts';
 import { applyDisputes, type Dispute } from './disputed.ts';
+import { cache } from 'react';
 import { explainRefusal } from './refusal.ts';
+import { load, type Loaded } from './source.ts';
 import { sortChanges, trend, type Change, type Day } from './switches.ts';
 
 export { explainRefusal };
@@ -56,8 +58,20 @@ export interface Snapshot {
 
 const ORDER: Record<Status, number> = { pq: 0, classical: 1, unreachable: 2 };
 
-export function getSnapshot(): Snapshot {
-  const latest = latestFile as unknown as Latest;
+/**
+ * The scan data for this render: from the platform API when PLATFORM_URL is
+ * set and it answers with a scan at least as new as the committed files,
+ * otherwise from the files. See src/lib/source.ts. Asked once per render.
+ */
+export const getData: () => Promise<Loaded> = cache(() =>
+  load(
+    { latest: latestFile as unknown as Latest, history: historyFile as Day[], changes: changesFile as Change[] },
+    process.env.PLATFORM_URL,
+  ),
+);
+
+export async function getSnapshot(): Promise<Snapshot> {
+  const latest = (await getData()).latest as Latest;
   // A result that a second network contradicts is shown as no clear answer. See src/lib/disputed.ts.
   const rows: Row[] = applyDisputes(latest.results, disputedFile as Dispute[]);
   const count = (list: Row[], status: Status) => list.filter((r) => r.status === status).length;
@@ -106,9 +120,10 @@ export function formatDay(iso: string): string {
 }
 
 /** Who has switched since tracking began, who keeps flipping, and how the count has moved. */
-export function getMovement() {
+export async function getMovement() {
+  const { changes, history } = await getData();
   const disputed = (disputedFile as Dispute[]).map((d) => d.host);
-  return { ...sortChanges(changesFile as Change[], disputed), trend: trend(historyFile as Day[]) };
+  return { ...sortChanges(changes, disputed), trend: trend(history) };
 }
 
 export function describe(row: Row): string {

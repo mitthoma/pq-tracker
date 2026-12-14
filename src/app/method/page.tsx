@@ -13,8 +13,10 @@ export const metadata: Metadata = {
   description: 'What the scan tests, what the three results mean, and what it cannot tell you.',
 };
 
-export default function Method() {
-  const { scanner } = getSnapshot();
+export const revalidate = 3600;
+
+export default async function Method() {
+  const { scanner } = await getSnapshot();
 
   return (
     <article className="wrap prose">

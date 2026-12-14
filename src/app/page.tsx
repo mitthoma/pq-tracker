@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CheckForm from './CheckForm';
 import Lattice3D from './Lattice3D';
 import { Cite, SourceList } from './Sources';
-import { describe, explainRefusal, formatDay, formatScanTime, getMovement, getSnapshot, trackedCount } from '@/lib/data';
+import { describe, explainRefusal, formatDay, formatScanTime, getData, getMovement, getSnapshot, trackedCount } from '@/lib/data';
 import { reasonFor, type Reason } from '../../scanner/summary.ts';
 import { REPO_URL } from '@/lib/site';
 import type { SourceId } from '@/lib/sources';
@@ -19,8 +19,12 @@ const WHY: Array<[Reason, string]> = [
   ['other', 'completed no post-quantum key exchange'],
 ];
 
-export default function Home() {
-  const snap = getSnapshot();
+// Rebuilt at most once an hour, so a scan the platform has shows up without a deploy.
+export const revalidate = 3600;
+
+export default async function Home() {
+  const snap = await getSnapshot();
+  const { from: dataFrom } = await getData();
 
   if (!snap.scannedAt || snap.total === 0) {
     return (
@@ -37,12 +41,13 @@ export default function Home() {
     sector.rows.filter((row) => row.status === 'classical').map((row) => ({ ...row, sectorName: sector.short })),
   );
   const why = WHY.map(([reason, words]) => ({ reason, words, count: holdouts.filter((row) => reasonFor(row) === reason).length })).filter((w) => w.count > 0);
-  const moves = getMovement();
+  const moves = await getMovement();
   const gained = moves.switched.filter((s) => s.to === 'pq').length;
   const said = (to: 'pq' | 'classical') => (to === 'pq' ? 'accepted' : 'did not');
 
   return (
-    <div className="wrap">
+    // data-source says where this render's numbers came from: "platform" or "files".
+    <div className="wrap" data-source={dataFrom}>
       <div className="hero">
         <div className="hero-copy">
           <h1 aria-label={`${snap.pq} of ${snap.total} tracked sites accept a post-quantum key exchange.`}>
