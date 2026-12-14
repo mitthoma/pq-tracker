@@ -14,8 +14,8 @@ const PEARL = ['#a4ebff', '#c9beff', '#ffd6e9', '#fff1c7'];
 
 // The picture a link to this site shows when shared: the sentence, and the
 // same lattice as the home page.
-export default function Image() {
-  const snap = getSnapshot();
+export default async function Image() {
+  const snap = await getSnapshot();
   const scanned = Boolean(snap.scannedAt && snap.total > 0);
   const line = scanned
     ? `${snap.pq} of ${snap.total} tracked sites accept a post-quantum key exchange.`
