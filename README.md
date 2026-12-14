@@ -48,7 +48,7 @@ npm run dev      # the site, on http://localhost:3000
 
 ## How the data gets here
 
-[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json` and `data/history.json`. The site rebuilds from those two files. There is no database.
+[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json` and `data/history.json`. The site rebuilds from those two files and needs no database. A second job then sends the same scan to [platform](https://github.com/mitthoma/platform), which keeps every scan in Postgres. That job is skipped until the repository variable `PLATFORM_URL` is set, and if it fails the committed files are unaffected.
 
 If more than a quarter of the list is unreachable, the scan refuses to write anything. That many failures means the runner had a bad day, not the internet.
 

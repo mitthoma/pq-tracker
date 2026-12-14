@@ -65,3 +65,25 @@ jobs:
           fi
           git commit -m "Scan $(date -u +%Y-%m-%d)"
           git push
+
+  send:
+    name: Send to the platform
+    # Skipped until the repository variable PLATFORM_URL is set. The site reads
+    # the files committed above, so nothing depends on this job yet.
+    needs: publish
+    if: vars.PLATFORM_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Its own job so the token that saves scans is never in the job that can push.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # the branch as it is now, with the commit the job above just made
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scanner/send.ts
+        env:
+          PLATFORM_URL: ${{ vars.PLATFORM_URL }}
+          INGEST_TOKEN: ${{ secrets.PLATFORM_INGEST_TOKEN }}
