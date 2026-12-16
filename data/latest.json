@@ -1,8 +1,8 @@
 {
-  "scannedAt": "2026-12-16T04:27:20.654Z",
+  "scannedAt": "2026-12-16T19:33:13.825Z",
   "scanner": {
-    "node": "v24.22.3",
-    "openssl": "3.5.9"
+    "node": "v24.24.0",
+    "openssl": "3.5.10"
   },
   "results": [
     {
@@ -2367,10 +2367,12 @@
       "sector": "payments",
       "name": "Stripe",
       "host": "stripe.com",
-      "status": "classical",
-      "groups": [],
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
       "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "refusal": null,
       "error": null
     },
     {
@@ -2852,8 +2854,7 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768"
+        "X25519MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
