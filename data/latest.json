@@ -1,8 +1,8 @@
 {
-  "scannedAt": "2026-12-16T19:33:13.825Z",
+  "scannedAt": "2026-12-17T15:55:31.810Z",
   "scanner": {
-    "node": "v24.24.0",
-    "openssl": "3.5.10"
+    "node": "v24.22.3",
+    "openssl": "3.5.9"
   },
   "results": [
     {
@@ -2226,14 +2226,10 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "pq",
-      "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768",
-        "SecP384r1MLKEM1024"
-      ],
-      "protocol": "TLSv1.3",
-      "refusal": null,
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
       "error": null
     },
     {
@@ -2854,7 +2850,8 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768"
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
