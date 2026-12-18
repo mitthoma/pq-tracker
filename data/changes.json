@@ -62,5 +62,13 @@
     "host": "www.tn.gov",
     "from": "pq",
     "to": "classical"
+  },
+  {
+    "date": "2026-12-18T15:53:14.572Z",
+    "sector": "payments",
+    "name": "Stripe",
+    "host": "stripe.com",
+    "from": "pq",
+    "to": "classical"
   }
 ]

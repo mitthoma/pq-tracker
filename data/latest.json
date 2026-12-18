@@ -1,8 +1,8 @@
 {
-  "scannedAt": "2026-12-17T15:55:31.810Z",
+  "scannedAt": "2026-12-18T15:53:14.572Z",
   "scanner": {
-    "node": "v24.22.3",
-    "openssl": "3.5.9"
+    "node": "v24.24.0",
+    "openssl": "3.5.10"
   },
   "results": [
     {
@@ -1268,7 +1268,8 @@
       "host": "www.nih.gov",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768"
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
@@ -2226,11 +2227,12 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "ECONNRESET",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -2363,12 +2365,10 @@
       "sector": "payments",
       "name": "Stripe",
       "host": "stripe.com",
-      "status": "pq",
-      "groups": [
-        "X25519MLKEM768"
-      ],
+      "status": "classical",
+      "groups": [],
       "protocol": "TLSv1.3",
-      "refusal": null,
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
       "error": null
     },
     {
