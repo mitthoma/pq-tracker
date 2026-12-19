@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-18T15:53:14.572Z",
+  "scannedAt": "2026-12-19T15:05:13.533Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2227,12 +2227,11 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "ECONNRESET",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "states",
