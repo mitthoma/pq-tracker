@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { explainCheck } from '@/lib/refusal';
 
 /*
  * Runs the scanner's check against one hostname the visitor types, through
@@ -25,14 +26,6 @@ const PROBLEMS: Record<string, string> = {
   slow_down: 'Too many checks at once. Try again in a minute.',
   scanner_unavailable: 'The checker is not available right now.',
 };
-
-function explain(a: Answer): string {
-  if (a.result === 'pq') return `accepts a post-quantum key exchange (${a.groups.join(', ')}).`;
-  if (a.result === 'unreachable') return 'could not be reached from this server. That is not a no.';
-  if (a.protocol === 'TLSv1.2') return 'did not accept it. It does not offer TLS 1.3, which post-quantum key exchange requires.';
-  if (a.refusal === 'ECONNRESET') return 'did not accept it. It dropped the connection when offered post-quantum.';
-  return 'did not accept it. It refused the post-quantum offer.';
-}
 
 export default function CheckForm() {
   const [host, setHost] = useState('');
@@ -71,7 +64,7 @@ export default function CheckForm() {
           <>
             <span className={`pip is-${state.answer.result}`} aria-hidden="true" />
             <span>
-              <strong>{state.answer.host}</strong> {explain(state.answer)}
+              <strong>{state.answer.host}</strong> {explainCheck(state.answer)}
             </span>
           </>
         ) : state.kind === 'problem' ? (
