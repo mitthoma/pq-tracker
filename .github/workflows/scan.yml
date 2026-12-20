@@ -45,6 +45,8 @@ jobs:
     concurrency:
       group: scan-publish
       cancel-in-progress: false
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }} # the scan commit, once pushed
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,6 +54,7 @@ jobs:
           node-version: 24
       - run: node scanner/scan.ts
       - name: Commit results
+        id: commit
         run: |
           git config user.name "pq-tracker scan"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,7 +67,20 @@ jobs:
             exit 0
           fi
           git commit -m "Scan $(date -u +%Y-%m-%d)"
-          git push
+          # The scan takes minutes, and main can move under it (a merged pull
+          # request). Only this job writes the data files, so the scan commit
+          # replays cleanly on top. Without this the push is refused and the
+          # day's scan is lost.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "The push was refused, so ${GITHUB_REF_NAME} moved during the scan. Replaying the scan commit on top of it."
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Could not push the scan after 3 tries."
+          exit 1
 
   send:
     name: Send to the platform
@@ -87,3 +103,31 @@ jobs:
         env:
           PLATFORM_URL: ${{ vars.PLATFORM_URL }}
           INGEST_TOKEN: ${{ secrets.PLATFORM_INGEST_TOKEN }}
+
+  report:
+    name: Report the run to the platform
+    # Runs after every daily scan, worked or not, so a missed scan shows up on
+    # the platform and not only here. It never fails the run: with no address
+    # or token it prints the report it would have sent, and a platform that
+    # does not answer is a warning.
+    needs: [publish, send]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The scan commit itself when there is one, so the figures are this scan's.
+          ref: ${{ needs.publish.outputs.sha || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          COMMIT="$(git rev-parse HEAD)" node scanner/report.ts $OK --note "sent to the platform: ${SENT}"
+        env:
+          OK: ${{ needs.publish.result == 'success' && '--ok' || '' }}
+          SENT: ${{ needs.send.result }}
+          PLATFORM_URL: ${{ vars.PLATFORM_URL }}
+          PLATFORM_REPORT_TOKEN: ${{ secrets.PLATFORM_REPORT_TOKEN }}
