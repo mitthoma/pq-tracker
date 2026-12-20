@@ -40,10 +40,9 @@ Needs Node 22.20 or newer on the 22 line, or 24.5 or newer. Older versions ship 
 ```bash
 node scanner/scan.ts --host example.com   # check one address, or several
 node scanner/scan.ts --dry                # scan the whole list, write nothing
-
-npm ci
-npm run dev      # the site, on http://localhost:3000
 ```
+
+The scanner needs nothing installed. The site does; see below.
 
 ## Development
 
@@ -64,9 +63,11 @@ The unit tests need no network: the scanner is tested against TLS servers starte
 
 Every pull request runs five checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Lint, Typecheck, Unit tests, E2E tests and Build. All five must pass before anything merges into `main`. The rules for `main` are in [`.github/rulesets/main.json`](.github/rulesets/main.json).
 
+How the pieces fit together, and which way the imports go, is in [`docs/architecture.md`](docs/architecture.md).
+
 ## How the data gets here
 
-[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json` and `data/history.json`. A second job then sends the same scan to [platform](https://github.com/mitthoma/platform), which keeps every scan in Postgres. That job is skipped until the repository variable `PLATFORM_URL` is set, and if it fails the committed files are unaffected. Last, [`scanner/report.ts`](scanner/report.ts) tells the platform whether the day's run worked, with a few counts from the scan, so a missed scan shows up there too. Without the secret `PLATFORM_REPORT_TOKEN` it prints the report instead of sending it, and it never fails the run.
+[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json`, `data/history.json` and `data/changes.json`. A second job then sends the same scan to [platform](https://github.com/mitthoma/platform), which keeps every scan in Postgres. That job is skipped until the repository variable `PLATFORM_URL` is set, and if it fails the committed files are unaffected. Last, [`scanner/report.ts`](scanner/report.ts) tells the platform whether the day's run worked, with a few counts from the scan, so a missed scan shows up there too. Without the secret `PLATFORM_REPORT_TOKEN` it prints the report instead of sending it, and it never fails the run.
 
 The site asks the platform for its numbers when the environment variable `PLATFORM_URL` is set, and re-checks at most once an hour. It uses the committed files instead whenever the platform is not set, does not answer, answers with something that is not a scan, or is behind the files. So the site needs no database to build or to stay up. The rule is in [`src/lib/source.ts`](src/lib/source.ts).
 
