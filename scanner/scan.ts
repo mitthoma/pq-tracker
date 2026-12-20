@@ -9,12 +9,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { probeHost, type ProbeResult } from './probe.ts';
 import { normalizeHost } from './host.ts';
-import { carryLastKnown, diffScans, type Change } from './changes.ts';
+import { carryLastKnown, diffScans, type Change, type Settled } from './changes.ts';
 import { countReasons, tally } from './summary.ts';
 
 interface Site { name: string; host: string }
 interface Sector { id: string; name: string; sites: Site[] }
-interface Row extends ProbeResult { sector: string; name: string; host: string; lastKnown?: 'pq' | 'classical' | null }
+interface Row extends ProbeResult { sector: string; name: string; host: string; lastKnown?: Settled | null }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITES = path.join(ROOT, 'data', 'sites.json');

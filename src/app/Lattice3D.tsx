@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Status } from '../../scanner/probe.ts';
 
 export interface LatticeLayer {
   id: string;
@@ -8,7 +9,7 @@ export interface LatticeLayer {
   name: string;
   pq: number;
   total: number;
-  points: Array<{ name: string; status: 'pq' | 'classical' | 'unreachable' }>;
+  points: Array<{ name: string; status: Status }>;
 }
 
 /*
@@ -58,7 +59,7 @@ interface Point {
   z: number;
   layer: number;
   name: string;
-  status: 'pq' | 'classical' | 'unreachable';
+  status: Status;
 }
 
 /**

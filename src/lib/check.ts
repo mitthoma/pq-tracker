@@ -17,7 +17,7 @@ export type CheckOutcome =
       status: 200;
       body: {
         host: string;
-        result: 'pq' | 'classical' | 'unreachable';
+        result: ProbeResult['status'];
         groups: string[];
         protocol: string | null;
         refusal: string | null;

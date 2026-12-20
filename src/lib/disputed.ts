@@ -7,10 +7,13 @@
 // result. It never turns anything into a "yes" or a "no", and it does nothing
 // while the scan agrees with what the second network saw.
 
+import type { Settled } from '../../scanner/changes.ts';
+import type { Status } from '../../scanner/probe.ts';
+
 export interface Dispute {
   host: string;
   /** What the second network saw. */
-  seen: 'pq' | 'classical';
+  seen: Settled;
   from: string;
   date: string;
   note: string;
@@ -18,7 +21,7 @@ export interface Dispute {
 
 interface Scanned {
   host: string;
-  status: 'pq' | 'classical' | 'unreachable';
+  status: Status;
 }
 
 /** Rows where the scan and a second network disagree, moved to "unreachable" and given the dispute's note. Other rows are returned as they are. */

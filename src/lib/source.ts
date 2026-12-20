@@ -9,18 +9,20 @@
 //
 // Nothing here imports Next or the data files, so it is tested without either.
 
+import type { Settled } from '../../scanner/changes.ts';
+import type { Status } from '../../scanner/probe.ts';
 import type { Change, Day } from './switches.ts';
 
 export interface ScanRow {
   sector: string;
   name: string;
   host: string;
-  status: 'pq' | 'classical' | 'unreachable';
+  status: Status;
   groups: string[];
   protocol: string | null;
   refusal?: string | null;
   error: string | null;
-  lastKnown?: 'pq' | 'classical' | null;
+  lastKnown?: Settled | null;
 }
 
 export interface Scan {

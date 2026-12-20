@@ -5,7 +5,10 @@
 // it was seen with (carried in `lastKnown`), and `unreachable` is never a
 // `from` or `to`.
 
-export type Settled = 'pq' | 'classical';
+import type { Status } from './probe.ts';
+
+/** A status that says something about the site: it answered, one way or the other. */
+export type Settled = Exclude<Status, 'unreachable'>;
 
 export interface Row {
   sector: string;
