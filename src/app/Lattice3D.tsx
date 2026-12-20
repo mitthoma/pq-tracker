@@ -245,6 +245,9 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
       className="stage"
       onPointerMove={onMove}
       onPointerDown={(e) => {
+        // A press on a sector label is a click on its link. Capturing the
+        // pointer here would send the click to the stage instead.
+        if ((e.target as Element).closest('a')) return;
         live.current.dragging = true;
         live.current.lastX = e.clientX;
         e.currentTarget.setPointerCapture(e.pointerId);

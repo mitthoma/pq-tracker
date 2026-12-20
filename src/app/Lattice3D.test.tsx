@@ -172,6 +172,24 @@ describe('Lattice3D', () => {
     fireEvent.pointerCancel(stage);
   });
 
+  test('a press on a sector label is left to the link, so the click reaches it', () => {
+    const { container } = render(<Lattice3D layers={LAYERS} />);
+    const stage = container.querySelector('.stage') as HTMLElement;
+    const link = screen.getByRole('link', { name: /States/ });
+    fireEvent.pointerDown(link, { clientX: 10, pointerId: 3 });
+    expect(stage.setPointerCapture).not.toHaveBeenCalled();
+    // And it does not start a drag either: moving now points, not turns.
+    show();
+    frame(0);
+    const before = dots(container).map((d) => d.getAttribute('cx'));
+    fireEvent.pointerMove(stage, { clientX: 300 });
+    frame(0);
+    const after = dots(container).map((d) => d.getAttribute('cx'));
+    // Without a drag the turn per frame is tiny; with one it would be over a radian.
+    const moved = after.map((cx, i) => Math.abs(Number(cx) - Number(before[i])));
+    expect(Math.max(...moved)).toBeLessThan(5);
+  });
+
   test('stops animating and watching when it leaves the page', () => {
     const { unmount } = render(<Lattice3D layers={LAYERS} />);
     const watcher = observed!;
