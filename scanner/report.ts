@@ -9,7 +9,8 @@
 // all. The committed files in data/ are what the site reads either way.
 
 import fs from 'node:fs';
-import { countReasons } from './summary.ts';
+import { postJson } from './post.ts';
+import { countReasons, tally } from './summary.ts';
 
 interface ScanRow { status: string; protocol: string | null; refusal?: string | null }
 interface LatestFile { scannedAt?: unknown; results?: unknown }
@@ -57,12 +58,12 @@ export function buildReport(input: ReportInput): Report {
   if (note) report.note = note.slice(0, 300);
 
   if (ok) {
-    const count = (status: string) => rows.filter((r) => r.status === status).length;
+    const { total, pq, classical, unreachable } = tally(rows);
     report.figures = {
-      hosts: rows.length,
-      pq: count('pq'),
-      classical: count('classical'),
-      unreachable: count('unreachable'),
+      hosts: total,
+      pq,
+      classical,
+      unreachable,
       ...Object.fromEntries(Object.entries(countReasons(rows)).map(([reason, n]) => [`reason.${reason}`, n])),
       // Sites this scan saw switch, as written to data/changes.json under the scan's own time.
       changes: (input.changes ?? []).filter((c) => c.date === scannedAt).length,
@@ -82,30 +83,19 @@ export interface PostOptions {
 
 /** Sends the report. Returns one line saying what happened. Never throws. */
 export async function postReport(options: PostOptions): Promise<string> {
-  const { base, token, report, attempts = 3 } = options;
-  const wait = options.wait ?? ((ms: number) => new Promise((done) => setTimeout(done, ms)));
-  const send = options.fetch ?? fetch;
-  const url = `${base.replace(/\/+$/, '')}/v1/products/pq-tracker/reports`;
-  let last = '';
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    try {
-      const response = await send(url, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-        body: JSON.stringify(report),
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (response.status === 201) return 'Sent. The platform saved the report.';
-      if (response.status === 200) return 'Sent. The platform already had this report.';
-      last = `the platform answered ${response.status} ${(await response.text()).slice(0, 200)}`;
-      // A 4xx will not get better by asking again: the token is wrong or the report was refused.
-      if (response.status >= 400 && response.status < 500) break;
-    } catch (error) {
-      last = `no answer (${error instanceof Error ? error.message : String(error)})`;
-    }
-    if (attempt < attempts) await wait(attempt * 5_000);
-  }
-  return `::warning::The report was not sent: ${last}`;
+  const { base, token, report, attempts = 3, wait, fetch } = options;
+  const posted = await postJson({
+    url: `${base.replace(/\/+$/, '')}/v1/products/pq-tracker/reports`,
+    token,
+    body: JSON.stringify(report),
+    attempts,
+    timeoutMs: 20_000,
+    answerer: 'the platform',
+    wait,
+    fetch,
+  });
+  if (!posted.ok) return `::warning::The report was not sent: ${posted.failure}`;
+  return posted.status === 201 ? 'Sent. The platform saved the report.' : 'Sent. The platform already had this report.';
 }
 
 const readJson = (file: string): unknown => {

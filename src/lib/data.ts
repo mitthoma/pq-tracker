@@ -4,35 +4,19 @@ import disputedFile from '../../data/disputed.json';
 import changesFile from '../../data/changes.json';
 import historyFile from '../../data/history.json';
 import { HYBRID_GROUPS } from '../../scanner/groups.ts';
+import type { Status } from '../../scanner/probe.ts';
 import { applyDisputes, type Dispute } from './disputed.ts';
 import { cache } from 'react';
 import { explainRefusal } from './refusal.ts';
-import { load, type Loaded } from './source.ts';
+import { load, type Loaded, type Scan, type ScanRow } from './source.ts';
 import { sortChanges, trend, type Change, type Day } from './switches.ts';
 
 export { explainRefusal };
 
-export type Status = 'pq' | 'classical' | 'unreachable';
-
-export interface Row {
-  sector: string;
-  name: string;
-  host: string;
-  status: Status;
-  groups: string[];
-  protocol: string | null;
-  refusal?: string | null;
-  error: string | null;
-  /** On an unreachable row: the last status seen when it did connect, or null. */
-  lastKnown?: 'pq' | 'classical' | null;
-  /** Set when a second network saw this site accept. The row is then shown as having no clear answer. */
+/** One scan result as the pages show it. */
+export interface Row extends ScanRow {
+  /** Set when a second network contradicted the scan. The row is then shown as having no clear answer. */
   disputed?: string;
-}
-
-interface Latest {
-  scannedAt: string | null;
-  scanner: { node: string; openssl: string } | null;
-  results: Row[];
 }
 
 export interface SectorView {
@@ -46,7 +30,7 @@ export interface SectorView {
 
 export interface Snapshot {
   scannedAt: string | null;
-  scanner: Latest['scanner'];
+  scanner: Scan['scanner'];
   total: number;
   pq: number;
   classical: number;
@@ -65,13 +49,13 @@ const ORDER: Record<Status, number> = { pq: 0, classical: 1, unreachable: 2 };
  */
 export const getData: () => Promise<Loaded> = cache(() =>
   load(
-    { latest: latestFile as unknown as Latest, history: historyFile as Day[], changes: changesFile as Change[] },
+    { latest: latestFile as unknown as Scan, history: historyFile as Day[], changes: changesFile as Change[] },
     process.env.PLATFORM_URL,
   ),
 );
 
 export async function getSnapshot(): Promise<Snapshot> {
-  const latest = (await getData()).latest as Latest;
+  const { latest } = await getData();
   // A result that a second network contradicts is shown as no clear answer. See src/lib/disputed.ts.
   const rows: Row[] = applyDisputes(latest.results, disputedFile as Dispute[]);
   const count = (list: Row[], status: Status) => list.filter((r) => r.status === status).length;
@@ -114,7 +98,7 @@ export function formatScanTime(iso: string): string {
 
 /** A day, written out: "December 8". The year is added only when it is not the year of the latest scan. */
 export function formatDay(iso: string): string {
-  const latest = (latestFile as unknown as Latest).scannedAt ?? iso;
+  const latest = (latestFile as unknown as Scan).scannedAt ?? iso;
   const sameYear = latest.slice(0, 4) === iso.slice(0, 4);
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: sameYear ? undefined : 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 }

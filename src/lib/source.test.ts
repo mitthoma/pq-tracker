@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { choose, load, onePerDay, problemWith, type Bundle } from './source.ts';
 
 const row = (host: string, status: 'pq' | 'classical' | 'unreachable' = 'pq') => ({ sector: 'banks', name: host, host, status, groups: status === 'pq' ? ['X25519MLKEM768'] : [], protocol: 'TLSv1.3', error: null });

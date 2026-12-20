@@ -1,6 +1,6 @@
-import { test } from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { countReasons, reasonFor } from './summary.ts';
+import { countReasons, reasonFor, tally } from './summary.ts';
 
 const classical = (protocol: string | null, refusal?: string | null) =>
   refusal === undefined ? { status: 'classical', protocol } : { status: 'classical', protocol, refusal };
@@ -50,4 +50,14 @@ test('countReasons counts classical rows by reason', () => {
     { status: 'unreachable', protocol: null, refusal: 'TIMEOUT' },
   ];
   assert.deepEqual(countReasons(rows), { tls12: 2, refused: 1, dropped: 1, timeout: 2, other: 1 });
+});
+
+test('tally counts every row and each status, with zeros for a status nobody has', () => {
+  const rows = [{ status: 'pq' }, { status: 'pq' }, { status: 'classical' }, { status: 'unreachable' }, { status: 'something else' }];
+  assert.deepEqual(tally(rows), { total: 5, pq: 2, classical: 1, unreachable: 1 });
+  assert.deepEqual(tally([]), { total: 0, pq: 0, classical: 0, unreachable: 0 });
+});
+
+test('tally lists the counts in the order the history file writes them', () => {
+  assert.deepEqual(Object.keys(tally([])), ['total', 'pq', 'classical', 'unreachable']);
 });

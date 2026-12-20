@@ -7,20 +7,22 @@
 // scan, or is behind the files. The files are never wrong, only possibly
 // older, so falling back is always safe.
 //
-// Nothing here imports Next or the data files, so it runs under node --test.
+// Nothing here imports Next or the data files, so it is tested without either.
 
+import type { Settled } from '../../scanner/changes.ts';
+import type { Status } from '../../scanner/probe.ts';
 import type { Change, Day } from './switches.ts';
 
 export interface ScanRow {
   sector: string;
   name: string;
   host: string;
-  status: 'pq' | 'classical' | 'unreachable';
+  status: Status;
   groups: string[];
   protocol: string | null;
   refusal?: string | null;
   error: string | null;
-  lastKnown?: 'pq' | 'classical' | null;
+  lastKnown?: Settled | null;
 }
 
 export interface Scan {
@@ -96,14 +98,13 @@ export function choose(files: Bundle, platform: unknown, failure?: string): Load
 }
 
 export const REVALIDATE_SECONDS = 3600;
-const PATHS = { latest: 'latest', history: 'history', changes: 'changes' } as const;
 
 /** Asks the platform for the three things the site shows. Throws with a plain reason when any of them fails. */
 export async function fetchBundle(base: string, send: typeof fetch = fetch): Promise<unknown> {
   const root = `${base.replace(/\/+$/, '')}/v1/checks/pq-key-exchange`;
-  const get = async (name: keyof typeof PATHS) => {
+  const get = async (name: 'latest' | 'history' | 'changes') => {
     // `next` is read by Next.js to cache the answer for an hour. Plain Node ignores it.
-    const response = await send(`${root}/${PATHS[name]}`, { signal: AbortSignal.timeout(5_000), next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
+    const response = await send(`${root}/${name}`, { signal: AbortSignal.timeout(5_000), next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
     if (!response.ok) throw new Error(`the platform answered ${response.status} for ${name}`);
     return response.json();
   };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { applyDisputes, type Dispute } from './disputed.ts';
 
 const dispute: Dispute = { host: 'a.example', seen: 'pq', from: 'a second network', date: '2026-12-05', note: 'Accepted from a second network.' };

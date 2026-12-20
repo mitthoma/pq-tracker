@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import type { Resolved } from '../../scanner/address.ts';
 import type { ProbeResult, Target } from '../../scanner/probe.ts';

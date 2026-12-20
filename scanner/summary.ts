@@ -1,5 +1,6 @@
-// Why a site said no, in one word, so the daily history can count each reason.
-// src/lib/refusal.ts turns these into the sentences shown on the site.
+// Counts over one scan's rows: how many landed in each column, and why a site
+// said no, in one word, so the daily history can count each reason.
+// src/lib/refusal.ts turns the reasons into the sentences shown on the site.
 
 export type Reason = 'tls12' | 'refused' | 'dropped' | 'timeout' | 'other';
 
@@ -24,4 +25,17 @@ export function countReasons(rows: ReasonRow[]): Record<Reason, number> {
     if (reason !== null) counts[reason]++;
   }
   return counts;
+}
+
+export interface Tally {
+  total: number;
+  pq: number;
+  classical: number;
+  unreachable: number;
+}
+
+/** How many rows there are, and how many have each status. */
+export function tally(rows: Array<{ status: string }>): Tally {
+  const count = (status: string) => rows.filter((row) => row.status === status).length;
+  return { total: rows.length, pq: count('pq'), classical: count('classical'), unreachable: count('unreachable') };
 }

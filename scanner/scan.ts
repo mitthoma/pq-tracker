@@ -9,12 +9,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { probeHost, type ProbeResult } from './probe.ts';
 import { normalizeHost } from './host.ts';
-import { carryLastKnown, diffScans, type Change } from './changes.ts';
-import { countReasons } from './summary.ts';
+import { carryLastKnown, diffScans, type Change, type Settled } from './changes.ts';
+import { countReasons, tally } from './summary.ts';
 
 interface Site { name: string; host: string }
 interface Sector { id: string; name: string; sites: Site[] }
-interface Row extends ProbeResult { sector: string; name: string; host: string; lastKnown?: 'pq' | 'classical' | null }
+interface Row extends ProbeResult { sector: string; name: string; host: string; lastKnown?: Settled | null }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITES = path.join(ROOT, 'data', 'sites.json');
@@ -66,19 +66,15 @@ async function main() {
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-  const count = (list: Row[], status: string) => list.filter((r) => r.status === status).length;
   const scannedAt = new Date().toISOString();
   const summary = {
     date: scannedAt,
-    total: rows.length,
-    pq: count(rows, 'pq'),
-    classical: count(rows, 'classical'),
-    unreachable: count(rows, 'unreachable'),
+    ...tally(rows),
     reasons: countReasons(rows),
     sectors: Object.fromEntries(
       sectors.map((s) => {
-        const mine = rows.filter((r) => r.sector === s.id);
-        return [s.id, { total: mine.length, pq: count(mine, 'pq') }];
+        const { total, pq } = tally(rows.filter((r) => r.sector === s.id));
+        return [s.id, { total, pq }];
       }),
     ),
   };
@@ -126,8 +122,8 @@ async function main() {
   for (const c of changes) console.log(`${'changed'.padEnd(11)} ${c.host}  ${c.from} -> ${c.to}`);
 
   // One history entry per UTC day. A second scan on the same day replaces the first.
-  // Entries written before reasons were recorded do not have the field.
-  const history: Array<Omit<typeof summary, 'reasons'> & Partial<Pick<typeof summary, 'reasons'>>> =JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
+  // Older entries may lack fields added since (reasons); only the date is read.
+  const history: Array<{ date: string }> = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
   const day = scannedAt.slice(0, 10);
   const kept = history.filter((entry) => entry.date.slice(0, 10) !== day);
   kept.push(summary);

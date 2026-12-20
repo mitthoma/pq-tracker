@@ -40,15 +40,34 @@ Needs Node 22.20 or newer on the 22 line, or 24.5 or newer. Older versions ship 
 ```bash
 node scanner/scan.ts --host example.com   # check one address, or several
 node scanner/scan.ts --dry                # scan the whole list, write nothing
-
-npm ci
-npm test         # scanner tests against local TLS servers
-npm run dev      # the site, on http://localhost:3000
 ```
+
+The scanner needs nothing installed. The site does; see below.
+
+## Development
+
+```bash
+npm ci                          # install
+npm run dev                     # the site, on http://localhost:3000
+npm run lint                    # ESLint (next/core-web-vitals)
+npm run typecheck               # tsc
+npm test                        # unit tests (Vitest): scanner, site code and components
+npm run test:watch              # the same, re-run on save
+npm run test:coverage           # with a coverage report in coverage/
+npx playwright install chromium # once, before the first end-to-end run
+npm run test:e2e                # end-to-end tests (Playwright) against a production build
+npm run build                   # production build
+```
+
+The unit tests need no network: the scanner is tested against TLS servers started on 127.0.0.1, and anything that would go out (DNS, the platform API, `fetch`) is replaced at the boundary. The end-to-end tests build the site, start it with `next start`, and drive every page in a desktop and a phone-sized Chromium. They fail on any console error and on any request to another site.
+
+Every pull request runs five checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Lint, Typecheck, Unit tests, E2E tests and Build. All five must pass before anything merges into `main`. The rules for `main` are in [`.github/rulesets/main.json`](.github/rulesets/main.json).
+
+How the pieces fit together, and which way the imports go, is in [`docs/architecture.md`](docs/architecture.md).
 
 ## How the data gets here
 
-[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json` and `data/history.json`. A second job then sends the same scan to [platform](https://github.com/mitthoma/platform), which keeps every scan in Postgres. That job is skipped until the repository variable `PLATFORM_URL` is set, and if it fails the committed files are unaffected. Last, [`scanner/report.ts`](scanner/report.ts) tells the platform whether the day's run worked, with a few counts from the scan, so a missed scan shows up there too. Without the secret `PLATFORM_REPORT_TOKEN` it prints the report instead of sending it, and it never fails the run.
+[`.github/workflows/scan.yml`](.github/workflows/scan.yml) runs the scanner daily and commits `data/latest.json`, `data/history.json` and `data/changes.json`. A second job then sends the same scan to [platform](https://github.com/mitthoma/platform), which keeps every scan in Postgres. That job is skipped until the repository variable `PLATFORM_URL` is set, and if it fails the committed files are unaffected. Last, [`scanner/report.ts`](scanner/report.ts) tells the platform whether the day's run worked, with a few counts from the scan, so a missed scan shows up there too. Without the secret `PLATFORM_REPORT_TOKEN` it prints the report instead of sending it, and it never fails the run.
 
 The site asks the platform for its numbers when the environment variable `PLATFORM_URL` is set, and re-checks at most once an hour. It uses the committed files instead whenever the platform is not set, does not answer, answers with something that is not a scan, or is behind the files. So the site needs no database to build or to stay up. The rule is in [`src/lib/source.ts`](src/lib/source.ts).
 

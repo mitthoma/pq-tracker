@@ -7,7 +7,9 @@
 // any site listed in data/disputed.json, where a second network has already
 // contradicted the scan.
 
-export type Settled = 'pq' | 'classical';
+import type { Settled } from '../../scanner/changes.ts';
+
+export type { Settled };
 
 export interface Change {
   /** ISO time of the scan that first saw the new status. */

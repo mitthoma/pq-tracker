@@ -19,7 +19,7 @@ on:
         type: string
         required: false
   schedule:
-    - cron: "17 7 * * *" # 07:17 UTC, a little after 1am in Nashville
+    - cron: "17 7 * * *" # 07:17 UTC every day
 
 permissions: {}
 
