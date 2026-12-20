@@ -42,11 +42,13 @@ export default defineConfig({
       autoAttachSubprocess: true,
       reporter: ['text', 'html', 'json-summary', 'lcov'],
       reportsDirectory: './coverage',
+      // About two points under what the suite reaches today (99.7% of lines,
+      // 97.4% of branches), so a change that drops coverage fails the run.
       thresholds: {
-        lines: 0,
-        statements: 0,
-        functions: 0,
-        branches: 0,
+        lines: 97,
+        statements: 97,
+        functions: 98,
+        branches: 95,
       },
     },
   },
