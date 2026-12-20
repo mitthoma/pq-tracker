@@ -29,15 +29,17 @@ export default defineConfig({
       include: ['scanner/**/*.ts', 'src/**/*.{ts,tsx}'],
       exclude: [
         '**/*.test.{ts,tsx}',
-        // Drawing code that only a browser can judge. The Playwright tests load
-        // every page that uses it and fail on any console error.
-        'src/app/Lattice3D.tsx',
-        'src/app/explained/HandshakeScene.tsx',
-        'src/app/opengraph-image.tsx',
-        // Server-rendered pages. Covered end to end by e2e/.
+        // Run by scanner/scan.test.ts as a child process from a temporary copy
+        // of scanner/, so its own data files are never touched. Coverage
+        // cannot follow it there.
+        'scanner/scan.ts',
+        // Server-rendered pages and the share image. Covered end to end by e2e/.
         'src/app/**/page.tsx',
         'src/app/layout.tsx',
+        'src/app/opengraph-image.tsx',
       ],
+      // The command-line entry points are tested by running them (scanner/cli.test.ts).
+      autoAttachSubprocess: true,
       reporter: ['text', 'html', 'json-summary', 'lcov'],
       reportsDirectory: './coverage',
       thresholds: {
