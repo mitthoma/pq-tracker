@@ -7,7 +7,7 @@
 // scan, or is behind the files. The files are never wrong, only possibly
 // older, so falling back is always safe.
 //
-// Nothing here imports Next or the data files, so it runs under node --test.
+// Nothing here imports Next or the data files, so it is tested without either.
 
 import type { Change, Day } from './switches.ts';
 

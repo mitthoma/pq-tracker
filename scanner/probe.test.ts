@@ -2,7 +2,7 @@
 // needs no network. Each server is configured to accept a known set of key
 // exchange groups, and the probe has to report exactly that.
 
-import { test, before, after } from 'node:test';
+import { afterAll, beforeAll, test } from 'vitest';
 import assert from 'node:assert/strict';
 import tls from 'node:tls';
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ let key: Buffer;
 let cert: Buffer;
 const servers: tls.Server[] = [];
 
-before(() => {
+beforeAll(() => {
   // A throwaway self-signed certificate, made fresh for each test run.
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pq-tracker-test-'));
   execFileSync('openssl', [
@@ -29,7 +29,7 @@ before(() => {
   cert = fs.readFileSync(path.join(dir, 'cert.pem'));
 });
 
-after(() => {
+afterAll(() => {
   for (const s of servers) s.close();
   fs.rmSync(dir, { recursive: true, force: true });
 });

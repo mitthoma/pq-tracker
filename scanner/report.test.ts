@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import test from 'node:test';
+import { test } from 'vitest';
 import { buildReport, postReport, type Report } from './report.ts';
 
 const latest = {
@@ -67,7 +67,7 @@ test('a commit or address the platform would refuse is left out instead of sinki
 });
 
 /** A local stand-in for the platform. `answers` are given out in order; the last one repeats. */
-async function api(t: { after: (fn: () => Promise<void>) => void }, answers: number[]) {
+async function api(t: { onTestFinished: (fn: () => Promise<void>) => void }, answers: number[]) {
   const seen: { url: string; auth: string; body: string }[] = [];
   const server = http.createServer((req, res) => {
     const chunks: Buffer[] = [];
@@ -78,7 +78,7 @@ async function api(t: { after: (fn: () => Promise<void>) => void }, answers: num
     });
   });
   await new Promise<void>((done) => server.listen(0, done));
-  t.after(() => new Promise<void>((done) => server.close(() => done())));
+  t.onTestFinished(() => new Promise<void>((done) => server.close(() => done())));
   return { base: `http://localhost:${(server.address() as { port: number }).port}`, seen };
 }
 
