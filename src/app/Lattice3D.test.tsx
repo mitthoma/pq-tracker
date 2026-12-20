@@ -88,9 +88,9 @@ describe('Lattice3D', () => {
 
   test('labels each layer with its sector, its count and a link to its list', () => {
     render(<Lattice3D layers={LAYERS} />);
-    const banks = screen.getByRole('link', { name: /Banks 2\/3 accept, Banks/ });
+    const banks = screen.getByRole('link', { name: /Banks\s*2\/3\s*accept, Banks/ });
     expect(banks).toHaveAttribute('href', '#banks');
-    expect(screen.getByRole('link', { name: /States 0\/2 accept, U\.S\. states/ })).toHaveAttribute('href', '#states');
+    expect(screen.getByRole('link', { name: /States\s*0\/2\s*accept, U\.S\. states/ })).toHaveAttribute('href', '#states');
   });
 
   test('focusing a layer label lights that layer and dims the others', () => {
