@@ -10,7 +10,7 @@
 
 import fs from 'node:fs';
 import { postJson } from './post.ts';
-import { countReasons } from './summary.ts';
+import { countReasons, tally } from './summary.ts';
 
 interface ScanRow { status: string; protocol: string | null; refusal?: string | null }
 interface LatestFile { scannedAt?: unknown; results?: unknown }
@@ -58,12 +58,12 @@ export function buildReport(input: ReportInput): Report {
   if (note) report.note = note.slice(0, 300);
 
   if (ok) {
-    const count = (status: string) => rows.filter((r) => r.status === status).length;
+    const { total, pq, classical, unreachable } = tally(rows);
     report.figures = {
-      hosts: rows.length,
-      pq: count('pq'),
-      classical: count('classical'),
-      unreachable: count('unreachable'),
+      hosts: total,
+      pq,
+      classical,
+      unreachable,
       ...Object.fromEntries(Object.entries(countReasons(rows)).map(([reason, n]) => [`reason.${reason}`, n])),
       // Sites this scan saw switch, as written to data/changes.json under the scan's own time.
       changes: (input.changes ?? []).filter((c) => c.date === scannedAt).length,
