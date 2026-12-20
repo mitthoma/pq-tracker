@@ -42,9 +42,27 @@ node scanner/scan.ts --host example.com   # check one address, or several
 node scanner/scan.ts --dry                # scan the whole list, write nothing
 
 npm ci
-npm test         # scanner tests against local TLS servers
 npm run dev      # the site, on http://localhost:3000
 ```
+
+## Development
+
+```bash
+npm ci                          # install
+npm run dev                     # the site, on http://localhost:3000
+npm run lint                    # ESLint (next/core-web-vitals)
+npm run typecheck               # tsc
+npm test                        # unit tests (Vitest): scanner, site code and components
+npm run test:watch              # the same, re-run on save
+npm run test:coverage           # with a coverage report in coverage/
+npx playwright install chromium # once, before the first end-to-end run
+npm run test:e2e                # end-to-end tests (Playwright) against a production build
+npm run build                   # production build
+```
+
+The unit tests need no network: the scanner is tested against TLS servers started on 127.0.0.1, and anything that would go out (DNS, the platform API, `fetch`) is replaced at the boundary. The end-to-end tests build the site, start it with `next start`, and drive every page in a desktop and a phone-sized Chromium. They fail on any console error and on any request to another site.
+
+Every pull request runs five checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Lint, Typecheck, Unit tests, E2E tests and Build. All five must pass before anything merges into `main`. The rules for `main` are in [`.github/rulesets/main.json`](.github/rulesets/main.json).
 
 ## How the data gets here
 

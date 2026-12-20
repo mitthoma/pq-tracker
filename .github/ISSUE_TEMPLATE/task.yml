@@ -23,7 +23,7 @@ body:
       description: A checklist someone else could verify without asking you anything.
       value: |
         - [ ]
-        - [ ] `npm run lint`, `npm test`, `npm run build` and `npm run typecheck` pass
+        - [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e` pass
     validations:
       required: true
   - type: textarea
