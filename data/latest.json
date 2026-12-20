@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-19T15:05:13.533Z",
+  "scannedAt": "2026-12-20T15:21:24.452Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2035,11 +2035,12 @@
       "sector": "states",
       "name": "Montana",
       "host": "mt.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -2306,11 +2307,12 @@
       "sector": "states",
       "name": "Wisconsin",
       "host": "www.wisconsin.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -2364,10 +2366,12 @@
       "sector": "payments",
       "name": "Stripe",
       "host": "stripe.com",
-      "status": "classical",
-      "groups": [],
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768"
+      ],
       "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "refusal": null,
       "error": null
     },
     {
@@ -5201,11 +5205,12 @@
       "sector": "universities",
       "name": "Duke",
       "host": "www.duke.edu",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "universities",

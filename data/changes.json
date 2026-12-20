@@ -70,5 +70,13 @@
     "host": "stripe.com",
     "from": "pq",
     "to": "classical"
+  },
+  {
+    "date": "2026-12-20T15:21:24.452Z",
+    "sector": "payments",
+    "name": "Stripe",
+    "host": "stripe.com",
+    "from": "classical",
+    "to": "pq"
   }
 ]
