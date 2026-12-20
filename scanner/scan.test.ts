@@ -134,11 +134,10 @@ describe('a full scan', () => {
       pq: 1,
       classical: 2,
       unreachable: 1,
-      reasons: { tls12: 1, refused: 0, dropped: 0, timeout: 0, other: expect.any(Number) },
+      // The TLS 1.2 server is "tls12"; the TLS 1.3 server with no hybrid group answers with a handshake failure alert.
+      reasons: { tls12: 1, refused: 1, dropped: 0, timeout: 0, other: 0 },
       sectors: { one: { total: 2, pq: 1 }, two: { total: 2, pq: 0 } },
     });
-    // The TLS 1.3 server's refusal is either a handshake failure or another alert, depending on OpenSSL.
-    expect(history[0].reasons.refused + history[0].reasons.other).toBe(1);
   });
 
   test('prints a line per site and a summary', async () => {
