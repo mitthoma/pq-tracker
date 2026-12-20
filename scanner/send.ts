@@ -8,6 +8,7 @@
 // is safe. The API answers 201 for a new scan and 200 for one it already has.
 
 import fs from 'node:fs';
+import { postJson } from './post.ts';
 
 export interface SendOptions {
   base: string;
@@ -22,30 +23,19 @@ export interface SendOptions {
 export type Sent = 'saved' | 'already there';
 
 export async function sendScan(options: SendOptions): Promise<Sent> {
-  const { base, token, body, attempts = 4 } = options;
-  const wait = options.wait ?? ((ms: number) => new Promise((done) => setTimeout(done, ms)));
-  const send = options.fetch ?? fetch;
-  const url = `${base.replace(/\/+$/, '')}/v1/checks/pq-key-exchange/runs`;
-  let last = '';
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    try {
-      const response = await send(url, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-        body,
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (response.status === 201) return 'saved';
-      if (response.status === 200) return 'already there';
-      last = `the API answered ${response.status} ${(await response.text()).slice(0, 200)}`;
-      // A 4xx will not get better by asking again: the token is wrong or the file was refused.
-      if (response.status >= 400 && response.status < 500) break;
-    } catch (error) {
-      last = `no answer (${error instanceof Error ? error.message : String(error)})`;
-    }
-    if (attempt < attempts) await wait(attempt * 5_000);
-  }
-  throw new Error(`The scan was not saved: ${last}`);
+  const { base, token, body, attempts = 4, wait, fetch } = options;
+  const posted = await postJson({
+    url: `${base.replace(/\/+$/, '')}/v1/checks/pq-key-exchange/runs`,
+    token,
+    body,
+    attempts,
+    timeoutMs: 30_000,
+    answerer: 'the API',
+    wait,
+    fetch,
+  });
+  if (posted.ok) return posted.status === 201 ? 'saved' : 'already there';
+  throw new Error(`The scan was not saved: ${posted.failure}`);
 }
 
 if (import.meta.main) {
