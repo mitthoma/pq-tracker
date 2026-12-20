@@ -4,19 +4,8 @@
 
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { buildReport, postReport, type Report } from './report.ts';
+import { scriptedFetch } from '../test/support.ts';
 import { sendScan } from './send.ts';
-
-/** A fetch that answers from a list (the last answer repeats) and records each call. */
-function answers(...replies: Array<number | Error | string>) {
-  const calls: Array<{ url: string; init: RequestInit }> = [];
-  const fetch = vi.fn(async (url: string, init: RequestInit) => {
-    calls.push({ url, init });
-    const reply = replies[Math.min(calls.length, replies.length) - 1];
-    if (typeof reply === 'number') return new Response('body', { status: reply });
-    throw reply;
-  }) as unknown as typeof globalThis.fetch;
-  return { fetch, calls };
-}
 
 const report: Report = { kind: 'scan', ranAt: '2026-12-20T15:21:24.452Z', ok: true, figures: {} };
 
@@ -29,7 +18,7 @@ afterEach(() => {
 
 describe('sendScan', () => {
   test('tries four times by default, waiting 5, 10 and 15 seconds between tries', async () => {
-    const { fetch, calls } = answers(503);
+    const { fetch, calls } = scriptedFetch(503);
     const sent = sendScan({ base: 'https://platform.example', token: 'tok', body: '{}', fetch });
     const settled = sent.catch((error: Error) => error);
     await vi.advanceTimersByTimeAsync(4_999);
@@ -46,7 +35,7 @@ describe('sendScan', () => {
   });
 
   test('a redirect or another unexpected answer is tried again, not taken as saved', async () => {
-    const { fetch, calls } = answers(302, 202, 201);
+    const { fetch, calls } = scriptedFetch(302, 202, 201);
     const sent = sendScan({ base: 'https://platform.example', token: 'tok', body: '{}', fetch });
     await vi.runAllTimersAsync();
     await expect(sent).resolves.toBe('saved');
@@ -54,7 +43,7 @@ describe('sendScan', () => {
   });
 
   test('every try is a POST with the token, a JSON type and a time limit', async () => {
-    const { fetch, calls } = answers(201);
+    const { fetch, calls } = scriptedFetch(201);
     await sendScan({ base: 'https://platform.example///', token: 'tok', body: '{"a":1}', fetch });
     expect(calls[0].url).toBe('https://platform.example/v1/checks/pq-key-exchange/runs');
     expect(calls[0].init).toMatchObject({ method: 'POST', headers: { authorization: 'Bearer tok', 'content-type': 'application/json' }, body: '{"a":1}' });
@@ -62,7 +51,7 @@ describe('sendScan', () => {
   });
 
   test('something thrown that is not an Error is still described', async () => {
-    const { fetch } = answers('just a string' as unknown as Error);
+    const { fetch } = scriptedFetch('just a string');
     const sent = sendScan({ base: 'https://platform.example', token: 'tok', body: '{}', attempts: 1, fetch });
     await expect(sent).rejects.toThrow('The scan was not saved: no answer (just a string)');
   });
@@ -76,7 +65,7 @@ describe('sendScan', () => {
 
 describe('postReport', () => {
   test('tries three times by default, waiting 5 and then 10 seconds', async () => {
-    const { fetch, calls } = answers(500);
+    const { fetch, calls } = scriptedFetch(500);
     const line = postReport({ base: 'https://platform.example', token: 'tok', report, fetch });
     await vi.advanceTimersByTimeAsync(5_000);
     expect(calls).toHaveLength(2);
@@ -86,12 +75,12 @@ describe('postReport', () => {
   });
 
   test('a report the platform already has counts as sent', async () => {
-    const { fetch } = answers(200);
+    const { fetch } = scriptedFetch(200);
     await expect(postReport({ base: 'https://platform.example', token: 'tok', report, fetch })).resolves.toBe('Sent. The platform already had this report.');
   });
 
   test('a server error and then a save is sent', async () => {
-    const { fetch, calls } = answers(502, 201);
+    const { fetch, calls } = scriptedFetch(502, 201);
     const line = postReport({ base: 'https://platform.example', token: 'tok', report, fetch });
     await vi.runAllTimersAsync();
     await expect(line).resolves.toBe('Sent. The platform saved the report.');
@@ -99,7 +88,7 @@ describe('postReport', () => {
   });
 
   test('a thrown value that is not an Error is still described', async () => {
-    const { fetch } = answers('down' as unknown as Error);
+    const { fetch } = scriptedFetch('down');
     await expect(postReport({ base: 'https://platform.example', token: 'tok', report, attempts: 1, fetch })).resolves.toBe('::warning::The report was not sent: no answer (down)');
   });
 });

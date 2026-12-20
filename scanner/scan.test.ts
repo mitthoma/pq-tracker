@@ -7,13 +7,12 @@
 // Everything else the scan does is the code that runs in the daily job.
 
 import fs from 'node:fs';
-import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import tls from 'node:tls';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import { cleanEnv, makeCert, runNode, type Cert } from '../test/support.ts';
+import { cleanEnv, makeCert, runNode, serveTls, type Cert } from '../test/support.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,14 +21,7 @@ let root: string;
 let routes: Record<string, number>;
 const servers: tls.Server[] = [];
 
-function serve(options: tls.TlsOptions): Promise<number> {
-  return new Promise((resolve) => {
-    const server = tls.createServer({ key: cert.key, cert: cert.cert, ...options }, (socket) => socket.end());
-    server.on('tlsClientError', () => {});
-    servers.push(server);
-    server.listen(0, '127.0.0.1', () => resolve((server.address() as AddressInfo).port));
-  });
-}
+const serve = (options: tls.TlsOptions) => serveTls(cert, servers, options);
 
 async function closedPort(): Promise<number> {
   const port = await serve({});

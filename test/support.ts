@@ -1,11 +1,15 @@
-// Helpers for tests that start servers on this machine and run the scanner's
-// scripts as child processes: a throwaway certificate for localhost, a clean
-// environment, and a way to run node without blocking the servers.
+// Helpers shared by the unit tests: a throwaway certificate for localhost,
+// TLS and HTTP servers on this machine, a fetch that answers from a script, a
+// clean environment, and a way to run node without blocking the servers.
 
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import tls from 'node:tls';
+import { vi } from 'vitest';
 
 export interface Cert {
   dir: string;
@@ -72,4 +76,52 @@ export function runNode(args: string[], options: { cwd: string; env: NodeJS.Proc
       resolve({ status, stdout, stderr });
     });
   });
+}
+
+/**
+ * Starts a TLS server on 127.0.0.1 that completes the handshake and hangs up.
+ * Resolves to its port. The server is added to `servers` for the caller to close.
+ */
+export function serveTls(cert: Pick<Cert, 'key' | 'cert'>, servers: tls.Server[], options: tls.TlsOptions = {}): Promise<number> {
+  return new Promise((resolve) => {
+    const server = tls.createServer({ key: cert.key, cert: cert.cert, ...options }, (socket) => socket.end());
+    server.on('tlsClientError', () => {});
+    servers.push(server);
+    server.listen(0, '127.0.0.1', () => resolve((server.address() as AddressInfo).port));
+  });
+}
+
+/**
+ * A local stand-in for the platform, over plain HTTP, closed when the test
+ * finishes. `answers` are status codes given out in order; the last one repeats.
+ */
+export async function fakePlatform(t: { onTestFinished: (fn: () => Promise<void>) => void }, answers: number[]) {
+  const seen: { url: string; auth: string; body: string }[] = [];
+  const server = http.createServer((req, res) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk) => chunks.push(chunk));
+    req.on('end', () => {
+      seen.push({ url: req.url ?? '', auth: req.headers.authorization ?? '', body: Buffer.concat(chunks).toString('utf8') });
+      res.writeHead(answers[Math.min(seen.length, answers.length) - 1]).end('{"error":"said why"}');
+    });
+  });
+  await new Promise<void>((done) => server.listen(0, done));
+  t.onTestFinished(() => new Promise<void>((done) => server.close(() => done())));
+  return { base: `http://localhost:${(server.address() as AddressInfo).port}`, seen };
+}
+
+/**
+ * A fetch that answers from a script and records each call. A number is
+ * answered as that status with the body "body"; anything else is thrown.
+ * The last reply repeats.
+ */
+export function scriptedFetch(...replies: unknown[]) {
+  const calls: Array<{ url: string; init: RequestInit }> = [];
+  const fetch = vi.fn(async (url: string, init: RequestInit) => {
+    calls.push({ url, init });
+    const reply = replies[Math.min(calls.length, replies.length) - 1];
+    if (typeof reply === 'number') return new Response('body', { status: reply });
+    throw reply;
+  }) as unknown as typeof globalThis.fetch;
+  return { fetch, calls };
 }

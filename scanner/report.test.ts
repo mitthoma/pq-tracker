@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import http from 'node:http';
 import { test } from 'vitest';
+import { fakePlatform } from '../test/support.ts';
 import { buildReport, postReport, type Report } from './report.ts';
 
 const latest = {
@@ -66,27 +66,11 @@ test('a commit or address the platform would refuse is left out instead of sinki
   assert.equal(report.figures.changes, 0);
 });
 
-/** A local stand-in for the platform. `answers` are given out in order; the last one repeats. */
-async function api(t: { onTestFinished: (fn: () => Promise<void>) => void }, answers: number[]) {
-  const seen: { url: string; auth: string; body: string }[] = [];
-  const server = http.createServer((req, res) => {
-    const chunks: Buffer[] = [];
-    req.on('data', (chunk) => chunks.push(chunk));
-    req.on('end', () => {
-      seen.push({ url: req.url ?? '', auth: req.headers.authorization ?? '', body: Buffer.concat(chunks).toString('utf8') });
-      res.writeHead(answers[Math.min(seen.length, answers.length) - 1]).end('{"error":"said why"}');
-    });
-  });
-  await new Promise<void>((done) => server.listen(0, done));
-  t.onTestFinished(() => new Promise<void>((done) => server.close(() => done())));
-  return { base: `http://localhost:${(server.address() as { port: number }).port}`, seen };
-}
-
 const wait = async () => {};
 const report: Report = { kind: 'scan', ranAt: '2026-12-20T15:21:24.452Z', ok: true, figures: { hosts: 1 } };
 
 test('the report goes to the pq-tracker product with its token', async (t) => {
-  const { base, seen } = await api(t, [201]);
+  const { base, seen } = await fakePlatform(t, [201]);
   assert.match(await postReport({ base: `${base}/`, token: 'tok', report, wait }), /^Sent/);
   assert.equal(seen.length, 1);
   assert.equal(seen[0].url, '/v1/products/pq-tracker/reports');
@@ -95,7 +79,7 @@ test('the report goes to the pq-tracker product with its token', async (t) => {
 });
 
 test('a refused report is a warning, not an error, and is not sent again', async (t) => {
-  const { base, seen } = await api(t, [401]);
+  const { base, seen } = await fakePlatform(t, [401]);
   const line = await postReport({ base, token: 'secret-token', report, wait });
   assert.match(line, /^::warning::The report was not sent: the platform answered 401/);
   assert.ok(!line.includes('secret-token'));

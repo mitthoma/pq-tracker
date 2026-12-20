@@ -4,44 +4,26 @@
 
 import { afterAll, beforeAll, test } from 'vitest';
 import assert from 'node:assert/strict';
-import tls from 'node:tls';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import type { AddressInfo } from 'node:net';
+import path from 'node:path';
+import tls from 'node:tls';
+import { makeCert, serveTls, type Cert } from '../test/support.ts';
 import { probeHost } from './probe.ts';
 
-let dir: string;
-let key: Buffer;
-let cert: Buffer;
+// A throwaway self-signed certificate, made fresh for each test run.
+let cert: Cert;
 const servers: tls.Server[] = [];
 
 beforeAll(() => {
-  // A throwaway self-signed certificate, made fresh for each test run.
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pq-tracker-test-'));
-  execFileSync('openssl', [
-    'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes',
-    '-keyout', path.join(dir, 'key.pem'), '-out', path.join(dir, 'cert.pem'),
-    '-days', '1', '-subj', '/CN=localhost',
-  ], { stdio: 'ignore' });
-  key = fs.readFileSync(path.join(dir, 'key.pem'));
-  cert = fs.readFileSync(path.join(dir, 'cert.pem'));
+  cert = makeCert();
 });
 
 afterAll(() => {
   for (const s of servers) s.close();
-  fs.rmSync(dir, { recursive: true, force: true });
+  cert.remove();
 });
 
-function serve(options: tls.TlsOptions): Promise<number> {
-  return new Promise((resolve) => {
-    const server = tls.createServer({ key, cert, ...options }, (socket) => socket.end());
-    server.on('tlsClientError', () => {});
-    servers.push(server);
-    server.listen(0, '127.0.0.1', () => resolve((server.address() as AddressInfo).port));
-  });
-}
+const serve = (options: tls.TlsOptions) => serveTls(cert, servers, options);
 
 const local = (port: number) => ({ host: '127.0.0.1', port, servername: 'localhost' });
 
