@@ -6,7 +6,6 @@
 // (redirect.mjs, written below) sends each test name to a local port instead.
 // Everything else the scan does is the code that runs in the daily job.
 
-import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
@@ -14,7 +13,7 @@ import path from 'node:path';
 import tls from 'node:tls';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import { cleanEnv, makeCert, type Cert } from '../test/tls.ts';
+import { cleanEnv, makeCert, runNode, type Cert } from '../test/support.ts';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -86,12 +85,11 @@ function sites(...hosts: string[]) {
 }
 
 function scan(args: string[], extraEnv: Record<string, string> = {}) {
-  const result = spawnSync(
-    process.execPath,
-    ['--import', pathToFileURL(path.join(root, 'redirect.mjs')).href, path.join(root, 'scanner', 'scan.ts'), ...args],
-    { cwd: root, encoding: 'utf8', env: cleanEnv({ PQ_TEST_ROUTES: JSON.stringify(routes), ...extraEnv }), timeout: 60_000 },
-  );
-  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+  return runNode(['--import', pathToFileURL(path.join(root, 'redirect.mjs')).href, path.join(root, 'scanner', 'scan.ts'), ...args], {
+    cwd: root,
+    env: cleanEnv({ PQ_TEST_ROUTES: JSON.stringify(routes), ...extraEnv }),
+    timeout: 60_000,
+  });
 }
 
 beforeEach(() => {
@@ -103,8 +101,8 @@ beforeEach(() => {
 });
 
 describe('a full scan', () => {
-  test('writes every result, in list order, with the scanner it ran on', () => {
-    const run = scan([]);
+  test('writes every result, in list order, with the scanner it ran on', async () => {
+    const run = await scan([]);
     expect(run.stderr).toBe('');
     expect(run.status).toBe(0);
 
@@ -126,8 +124,8 @@ describe('a full scan', () => {
     expect(down).toEqual({ sector: 'two', name: 'down', host: 'down.test', status: 'unreachable', groups: [], protocol: null, refusal: null, error: 'ECONNREFUSED', lastKnown: null });
   });
 
-  test('adds one history entry with the counts, the reasons and each sector', () => {
-    scan([]);
+  test('adds one history entry with the counts, the reasons and each sector', async () => {
+    await scan([]);
     const history = read('history.json');
     expect(history).toHaveLength(1);
     expect(history[0]).toEqual({
@@ -143,8 +141,8 @@ describe('a full scan', () => {
     expect(history[0].reasons.refused + history[0].reasons.other).toBe(1);
   });
 
-  test('prints a line per site and a summary', () => {
-    const { stdout } = scan([]);
+  test('prints a line per site and a summary', async () => {
+    const { stdout } = await scan([]);
     expect(stdout).toContain(`${'pq'.padEnd(11)} pq.test  X25519MLKEM768, SecP256r1MLKEM768`);
     expect(stdout).toMatch(new RegExp(`${'classical'.padEnd(11)} classical\\.test  refused: \\S+`));
     expect(stdout).toContain(`${'unreachable'.padEnd(11)} down.test  ECONNREFUSED`);
@@ -158,12 +156,12 @@ describe('a full scan', () => {
     expect(stdout).toContain('Wrote data/latest.json, data/history.json and data/changes.json.');
   });
 
-  test('with no earlier change log, starts one with nothing in it', () => {
-    scan([]);
+  test('with no earlier change log, starts one with nothing in it', async () => {
+    await scan([]);
     expect(read('changes.json')).toEqual([]);
   });
 
-  test('records a site that switched, carries the last status of a site that dropped out, and logs no change for it', () => {
+  test('records a site that switched, carries the last status of a site that dropped out, and logs no change for it', async () => {
     const before = '2026-12-01T09:00:00.000Z';
     write('latest.json', {
       scannedAt: before,
@@ -178,25 +176,25 @@ describe('a full scan', () => {
     const earlier = { date: '2026-11-30T09:00:00.000Z', sector: 'one', name: 'x', host: 'x.test', from: 'classical', to: 'pq' };
     write('changes.json', [earlier]);
 
-    const run = scan([]);
+    const run = await scan([]);
     const latest = read('latest.json');
     expect(read('changes.json')).toEqual([earlier, { date: latest.scannedAt, sector: 'one', name: 'pq', host: 'pq.test', from: 'classical', to: 'pq' }]);
     expect(latest.results[3]).toMatchObject({ host: 'down.test', status: 'unreachable', lastKnown: 'pq' });
     expect(run.stdout).toContain(`${'changed'.padEnd(11)} pq.test  classical -> pq`);
   });
 
-  test('keeps one history entry per UTC day: an earlier scan today is replaced, other days are kept', () => {
+  test('keeps one history entry per UTC day: an earlier scan today is replaced, other days are kept', async () => {
     const today = new Date().toISOString().slice(0, 10);
     const older = { date: '2026-01-01T09:00:00.000Z', total: 3, pq: 1, classical: 1, unreachable: 1, sectors: {} };
     write('history.json', [older, { date: `${today}T00:00:01.000Z`, total: 99, pq: 99, classical: 0, unreachable: 0, sectors: {} }]);
-    scan([]);
+    await scan([]);
     const history = read('history.json');
     expect(history).toHaveLength(2);
     expect(history[0]).toEqual(older);
     expect(history[1]).toMatchObject({ total: 4, pq: 1 });
   });
 
-  test('keeps only the last 1000 changes', () => {
+  test('keeps only the last 1000 changes', async () => {
     write('latest.json', {
       scannedAt: '2026-12-01T09:00:00.000Z',
       scanner: null,
@@ -204,23 +202,23 @@ describe('a full scan', () => {
     });
     const log = Array.from({ length: 1000 }, (_, i) => ({ date: `2026-01-01T00:00:${String(i % 60).padStart(2, '0')}.000Z`, sector: 'one', name: `n${i}`, host: `h${i}.test`, from: 'classical', to: 'pq' }));
     write('changes.json', log);
-    scan([]);
+    await scan([]);
     const changes = read('changes.json');
     expect(changes).toHaveLength(1000);
     expect(changes[0].host).toBe('h1.test');
     expect(changes[999].host).toBe('pq.test');
   });
 
-  test('a latest.json with no results list counts as no earlier scan', () => {
+  test('a latest.json with no results list counts as no earlier scan', async () => {
     write('latest.json', { scannedAt: null, scanner: null });
-    expect(scan([]).status).toBe(0);
+    expect((await scan([])).status).toBe(0);
     expect(read('changes.json')).toEqual([]);
   });
 
-  test('writes the summary to the GitHub job summary when there is one', () => {
+  test('writes the summary to the GitHub job summary when there is one', async () => {
     const summary = path.join(root, 'summary.md');
     fs.writeFileSync(summary, '# before\n');
-    scan([], { GITHUB_STEP_SUMMARY: summary });
+    await scan([], { GITHUB_STEP_SUMMARY: summary });
     const text = fs.readFileSync(summary, 'utf8');
     expect(text.startsWith('# before\n```\nScanned 4 hosts at ')).toBe(true);
     expect(text).toContain('  Sector Two: 0 of 2\n```\n');
@@ -228,8 +226,8 @@ describe('a full scan', () => {
 });
 
 describe('a dry run', () => {
-  test('writes scan-result.json and leaves the data files alone', () => {
-    const run = scan(['--dry']);
+  test('writes scan-result.json and leaves the data files alone', async () => {
+    const run = await scan(['--dry']);
     expect(run.status).toBe(0);
     expect(run.stdout).toContain('Dry run. Wrote scan-result.json only.');
     const result = JSON.parse(fs.readFileSync(path.join(root, 'scan-result.json'), 'utf8'));
@@ -242,31 +240,31 @@ describe('a dry run', () => {
 });
 
 describe('a bad day on the runner', () => {
-  test('more than a quarter of the list unreachable writes nothing and fails', () => {
+  test('more than a quarter of the list unreachable writes nothing and fails', async () => {
     write('sites.json', sites('pq.test', 'down2.test', 'old.test', 'down.test'));
-    const run = scan([]);
+    const run = await scan([]);
     expect(run.status).toBe(1);
     expect(run.stderr).toContain('Refusing to write: 2 of 4 hosts were unreachable.');
     expect(fs.existsSync(data('latest.json'))).toBe(false);
     expect(read('history.json')).toEqual([]);
   });
 
-  test('the same holds for a dry run', () => {
+  test('the same holds for a dry run', async () => {
     write('sites.json', sites('pq.test', 'down2.test', 'old.test', 'down.test'));
-    const run = scan(['--dry']);
+    const run = await scan(['--dry']);
     expect(run.status).toBe(1);
     expect(fs.existsSync(path.join(root, 'scan-result.json'))).toBe(false);
   });
 
-  test('exactly a quarter unreachable is still written', () => {
-    expect(scan([]).status).toBe(0);
+  test('exactly a quarter unreachable is still written', async () => {
+    expect((await scan([])).status).toBe(0);
     expect(fs.existsSync(data('latest.json'))).toBe(true);
   });
 });
 
 describe('--host', () => {
-  test('checks each name given and prints one line for each, writing nothing', () => {
-    const run = scan(['--host', 'https://PQ.test/path', 'old.test', 'down.test']);
+  test('checks each name given and prints one line for each, writing nothing', async () => {
+    const run = await scan(['--host', 'https://PQ.test/path', 'old.test', 'down.test']);
     expect(run.status).toBe(0);
     const lines = run.stdout.trim().split('\n');
     expect(lines).toHaveLength(3);
@@ -276,14 +274,14 @@ describe('--host', () => {
     expect(fs.readdirSync(path.join(root, 'data')).sort()).toEqual(['history.json', 'sites.json']);
   });
 
-  test('stops at the next flag', () => {
-    const run = scan(['--host', 'pq.test', '--dry', 'old.test']);
+  test('stops at the next flag', async () => {
+    const run = await scan(['--host', 'pq.test', '--dry', 'old.test']);
     expect(run.stdout.trim().split('\n')).toHaveLength(1);
     expect(fs.existsSync(path.join(root, 'scan-result.json'))).toBe(false);
   });
 
-  test('with no name after it, prints the usage and fails', () => {
-    const run = scan(['--host']);
+  test('with no name after it, prints the usage and fails', async () => {
+    const run = await scan(['--host']);
     expect(run.status).toBe(1);
     expect(run.stderr).toContain('Usage: node scanner/scan.ts --host example.com');
   });

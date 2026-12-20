@@ -1,7 +1,8 @@
-// A throwaway self-signed certificate for localhost, for tests that start
-// TLS or HTTPS servers on this machine. Made fresh for each test file.
+// Helpers for tests that start servers on this machine and run the scanner's
+// scripts as child processes: a throwaway certificate for localhost, a clean
+// environment, and a way to run node without blocking the servers.
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,4 +43,33 @@ export function cleanEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv 
     delete env[name];
   }
   return { ...env, ...extra };
+}
+
+export interface Ran {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+}
+
+/**
+ * Runs `node` with these arguments and waits for it without blocking this
+ * process, so servers that the test started here can still answer the child.
+ */
+export function runNode(args: string[], options: { cwd: string; env: NodeJS.ProcessEnv; timeout?: number }): Promise<Ran> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, args, { cwd: options.cwd, env: options.env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', (chunk: string) => (stdout += chunk));
+    child.stderr.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk));
+    const timer = setTimeout(() => child.kill('SIGKILL'), options.timeout ?? 30_000);
+    child.on('error', (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    child.on('close', (status) => {
+      clearTimeout(timer);
+      resolve({ status, stdout, stderr });
+    });
+  });
 }
