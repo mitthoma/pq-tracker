@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-20T15:21:24.452Z",
+  "scannedAt": "2026-12-21T19:12:14.184Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2035,12 +2035,11 @@
       "sector": "states",
       "name": "Montana",
       "host": "mt.gov",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "TIMEOUT",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "states",
@@ -2277,10 +2276,14 @@
       "sector": "states",
       "name": "Virginia",
       "host": "www.virginia.gov",
-      "status": "classical",
-      "groups": [],
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024"
+      ],
       "protocol": "TLSv1.3",
-      "refusal": "ECONNRESET",
+      "refusal": null,
       "error": null
     },
     {
@@ -2307,12 +2310,11 @@
       "sector": "states",
       "name": "Wisconsin",
       "host": "www.wisconsin.gov",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "TIMEOUT",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "states",
@@ -5205,12 +5207,11 @@
       "sector": "universities",
       "name": "Duke",
       "host": "www.duke.edu",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "TIMEOUT",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.3",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "universities",
