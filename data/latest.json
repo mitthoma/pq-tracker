@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-21T19:12:14.184Z",
+  "scannedAt": "2026-12-22T16:58:15.856Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2227,10 +2227,14 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "classical",
-      "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
       "error": null
     },
     {
@@ -2855,8 +2859,7 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768"
+        "X25519MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
@@ -5334,11 +5337,12 @@
       "sector": "universities",
       "name": "Indiana University",
       "host": "iu.edu",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "ETIMEDOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "universities",
