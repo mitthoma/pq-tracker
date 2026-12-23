@@ -142,9 +142,11 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
   const dots = useRef<Array<SVGCircleElement | null>>([]);
   const halos = useRef<Array<SVGCircleElement | null>>([]);
   const live = useRef({ yaw: START, held: false, dragging: false, lastX: 0, screen: first.projected });
-  const [hover, setHover] = useState<number | null>(null);
+  // The hovered point and where it was on screen when picked. The crystal stops
+  // turning while a point is held, so the spot stays right for the tooltip.
+  const [hover, setHover] = useState<{ i: number; sx: number; sy: number } | null>(null);
   const [layerHover, setLayerHover] = useState<number | null>(null);
-  const activeLayer = hover !== null ? points[hover].layer : layerHover;
+  const activeLayer = hover !== null ? points[hover.i].layer : layerHover;
 
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,10 +236,11 @@ export default function Lattice3D({ layers }: { layers: LatticeLayer[] }) {
       }
     });
     state.held = best !== -1;
-    setHover(best === -1 ? null : best);
+    const at = best === -1 ? null : { i: best, sx: state.screen[best].sx, sy: state.screen[best].sy };
+    setHover((prev) => (at === null ? null : prev?.i === at.i ? prev : at));
   };
 
-  const shown = hover === null ? null : { point: points[hover], at: live.current.screen[hover] };
+  const shown = hover === null ? null : { point: points[hover.i], at: hover };
   const accepted = layers.reduce((n, l) => n + l.pq, 0);
 
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import HandshakeScene from './HandshakeScene';
 import LatticeToy from './LatticeToy';
@@ -15,6 +15,14 @@ interface Stats {
 }
 
 const isWho = (v: string): v is Who => WHO.some((w) => w.id === v);
+
+// The address's #fragment, read on the client only. The server render has none.
+const onHashChange = (notify: () => void) => {
+  window.addEventListener('hashchange', notify);
+  return () => window.removeEventListener('hashchange', notify);
+};
+const readHash = () => window.location.hash.slice(1);
+const noHash = () => '';
 
 /** A claim's text, followed by the numbers of the sources it rests on. */
 function Sourced({ claim }: { claim: Claim }) {
@@ -40,14 +48,12 @@ function WhoPicker({ who, onChoose, label, showLabel = false }: { who: Who; onCh
 }
 
 export default function Explainer({ stats }: { stats: Stats }) {
-  const [who, setWho] = useState<Who>('person');
+  const [picked, setWho] = useState<Who | null>(null);
+  const fromHash = useSyncExternalStore(onHashChange, readHash, noHash);
   const [step, setStep] = useState(0);
 
   // A link can carry the reader's choice: /explained#developer
-  useEffect(() => {
-    const fromHash = window.location.hash.slice(1);
-    if (isWho(fromHash)) setWho(fromHash);
-  }, []);
+  const who: Who = picked ?? (isWho(fromHash) ? fromHash : 'person');
 
   const choose = (next: Who) => {
     setWho(next);
