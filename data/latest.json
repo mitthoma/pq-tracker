@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-22T16:58:15.856Z",
+  "scannedAt": "2026-12-23T16:45:52.528Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2859,7 +2859,8 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768"
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
@@ -5337,12 +5338,11 @@
       "sector": "universities",
       "name": "Indiana University",
       "host": "iu.edu",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "ETIMEDOUT",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.3",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "universities",
