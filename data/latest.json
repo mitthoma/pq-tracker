@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-23T16:45:52.528Z",
+  "scannedAt": "2026-12-24T16:39:37.521Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2035,11 +2035,12 @@
       "sector": "states",
       "name": "Montana",
       "host": "mt.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -2227,15 +2228,12 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "pq",
-      "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768",
-        "SecP384r1MLKEM1024"
-      ],
-      "protocol": "TLSv1.3",
+      "status": "unreachable",
+      "groups": [],
+      "protocol": null,
       "refusal": null,
-      "error": null
+      "error": "ECONNRESET",
+      "lastKnown": "pq"
     },
     {
       "sector": "states",
@@ -2859,8 +2857,7 @@
       "host": "www.amazon.com",
       "status": "pq",
       "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768"
+        "X25519MLKEM768"
       ],
       "protocol": "TLSv1.3",
       "refusal": null,
@@ -5211,11 +5208,12 @@
       "sector": "universities",
       "name": "Duke",
       "host": "www.duke.edu",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "universities",
