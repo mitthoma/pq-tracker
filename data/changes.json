@@ -94,5 +94,21 @@
     "host": "www.tn.gov",
     "from": "classical",
     "to": "pq"
+  },
+  {
+    "date": "2026-12-26T15:48:06.045Z",
+    "sector": "crypto",
+    "name": "KuCoin",
+    "host": "www.kucoin.com",
+    "from": "pq",
+    "to": "classical"
+  },
+  {
+    "date": "2026-12-26T15:48:06.045Z",
+    "sector": "states",
+    "name": "Tennessee",
+    "host": "www.tn.gov",
+    "from": "pq",
+    "to": "classical"
   }
 ]
