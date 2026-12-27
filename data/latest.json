@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-26T15:48:06.045Z",
+  "scannedAt": "2026-12-27T16:22:50.597Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -769,10 +769,13 @@
       "sector": "crypto",
       "name": "KuCoin",
       "host": "www.kucoin.com",
-      "status": "classical",
-      "groups": [],
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768"
+      ],
       "protocol": "TLSv1.3",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "refusal": null,
       "error": null
     },
     {
@@ -2033,11 +2036,12 @@
       "sector": "states",
       "name": "Montana",
       "host": "mt.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
@@ -2225,10 +2229,14 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "classical",
-      "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "status": "pq",
+      "groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024"
+      ],
+      "protocol": "TLSv1.3",
+      "refusal": null,
       "error": null
     },
     {
