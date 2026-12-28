@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-27T16:22:50.597Z",
+  "scannedAt": "2026-12-28T20:11:36.020Z",
   "scanner": {
     "node": "v24.24.0",
     "openssl": "3.5.10"
@@ -2036,12 +2036,11 @@
       "sector": "states",
       "name": "Montana",
       "host": "mt.gov",
-      "status": "unreachable",
+      "status": "classical",
       "groups": [],
-      "protocol": null,
-      "refusal": null,
-      "error": "TIMEOUT",
-      "lastKnown": "classical"
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
+      "error": null
     },
     {
       "sector": "states",
@@ -2229,14 +2228,10 @@
       "sector": "states",
       "name": "Tennessee",
       "host": "www.tn.gov",
-      "status": "pq",
-      "groups": [
-        "X25519MLKEM768",
-        "SecP256r1MLKEM768",
-        "SecP384r1MLKEM1024"
-      ],
-      "protocol": "TLSv1.3",
-      "refusal": null,
+      "status": "classical",
+      "groups": [],
+      "protocol": "TLSv1.2",
+      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
       "error": null
     },
     {
@@ -2316,11 +2311,12 @@
       "sector": "states",
       "name": "Wisconsin",
       "host": "www.wisconsin.gov",
-      "status": "classical",
+      "status": "unreachable",
       "groups": [],
-      "protocol": "TLSv1.2",
-      "refusal": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE",
-      "error": null
+      "protocol": null,
+      "refusal": null,
+      "error": "TIMEOUT",
+      "lastKnown": "classical"
     },
     {
       "sector": "states",
