@@ -150,5 +150,13 @@
     "host": "www.tn.gov",
     "from": "classical",
     "to": "pq"
+  },
+  {
+    "date": "2027-01-01T17:36:53.291Z",
+    "sector": "states",
+    "name": "Tennessee",
+    "host": "www.tn.gov",
+    "from": "pq",
+    "to": "classical"
   }
 ]
